@@ -95,7 +95,7 @@ def test_brief_without_llm_keeps_alerts(monkeypatch):
 def test_brief_facts_for_crash_day(monkeypatch):
     monkeypatch.setattr(agent, "chat", lambda *a, **k: (_ for _ in ()).throw(LLMError("x")))
     f = agent.morning_brief("2025-10-15")["facts"]
-    assert f["red_day"] is True and f["weakest_component"] in ("Availability", "Performance", "Quality")
+    assert f["red_day"] is True and f["weakest_component"] in ("Mövcudluq", "Performans", "Keyfiyyət")
     assert f["oee"] < f["baseline_oee"]
     assert len(f["top_stops"]) == 2 and f["top_stops"][0]["minutes"] >= f["top_stops"][1]["minutes"]
     assert all({"location", "minutes", "note_az"} <= set(s) for s in f["top_stops"])
@@ -115,3 +115,13 @@ def test_brief_lines_preformatted(monkeypatch):
     assert f["oee_line"] == "OEE 34.3% (normal 65.7%, \u221231.4 p.p.)"
     assert f["day_line"] == "Qırmızı gün: bəli"
     assert "CUTTER: erkən xəbərdarlıq 2025-10-14 → qırmızı gün 2025-10-15 (1 gün" in f["signal_lines"][0]
+
+
+def test_plain_strips_markdown_and_keys():
+    s = "**what_happened:** CUTTER dayandı.\n**evidence_ids:** EVT-159 göstərir."
+    assert agent._plain(s) == "CUTTER dayandı. EVT-159 göstərir."
+
+
+def test_brief_facts_translated():
+    f = agent.morning_brief("2025-10-16")["facts"]
+    assert f["weakest_component"] == "Mövcudluq" and f["stops_line"].startswith("Ən böyük plansız")

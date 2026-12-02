@@ -148,8 +148,14 @@ def investigate(date: str) -> Iterator[dict]:
     yield final
 
 
+def _plain(text: str) -> str:
+    text = text.replace("**", "").replace("__", "")
+    text = re.sub(r"(?m)^\s*(?:[-*•]\s*)?(?:what_happened|evidence_ids|causes|checklist|responsible|priority|reasoning|title|status)\s*:\s*", "", text)
+    return re.sub(r"[ \t]*\n+[ \t]*", " ", text).strip()
+
+
 def chat_answer(date: str, question: str, history: list[dict]) -> Iterator[dict]:
-    system = SYSTEM + f" İstifadəçi {date} tarixi haqqında soruşur. Qısa və dəqiq cavab ver, sübut üçün EVT- identifikatorlarını yaz."
+    system = SYSTEM + f" İstifadəçi {date} tarixi haqqında soruşur. Cavab 2-4 cümlədən ibarət sadə Azərbaycan nəsri olsun: markdown, ulduz, siyahı, JSON və sahə adları (what_happened, evidence_ids və s.) olmasın. Sübut üçün EVT- identifikatorlarını mətndə yaza bilərsən."
     f = CACHE / f"{date}.json"
     if f.exists():
         fin = [s for s in json.loads(f.read_text()) if s["type"] == "final"]
@@ -164,6 +170,7 @@ def chat_answer(date: str, question: str, history: list[dict]) -> Iterator[dict]
         yield {"type": "error", "message": "Cavab hazırda əlçatmazdır, bir az sonra yenidən cəhd edin."}
         return
     text = re.sub("[\u2010-\u2015]", "-", m.get("content") or "")  # model emits non-ASCII hyphens in ids
+    text = _plain(text)
     yield {"type": "answer", "text": text, "evidence_ids": [i for i in dict.fromkeys(re.findall(r"EVT-\d+", text)) if i in seen]}
 
 
@@ -191,22 +198,25 @@ def morning_brief(as_of: str) -> dict:
         sig.append({"date": r.date.strftime("%Y-%m-%d"), "location": r.location,
                     "lead_days": int((nxt.min() - r.date).days) if len(nxt) else None})
     facts = {"red_day": bool((reds == end).any()), "oee": k["today"]["OEE"], "baseline_oee": k["baseline_median_10d"]["OEE"],
-             "weakest_component": k["weakest_component"],
+             "weakest_component": {"Availability": "Mövcudluq", "Performance": "Performans", "Quality": "Keyfiyyət"}[k["weakest_component"]],
              "top_stops": [{"location": e["location"], "minutes": e["minutes"], "note_az": e["note_az"]} for e in stops],
              "signals": sig}
     d = (facts["oee"] - facts["baseline_oee"]) * 100
     facts["oee_line"] = f"OEE {facts['oee'] * 100:.1f}% (normal {facts['baseline_oee'] * 100:.1f}%, {d:+.1f} p.p.)".replace("-", "−")
+    facts["stops_line"] = "Ən böyük plansız dayanmalar: " + "; ".join(
+        f"{e['location']} {e['minutes']} dəq ({e['note_az']})" for e in facts["top_stops"])
     facts["day_line"] = "Qırmızı gün: bəli" if facts["red_day"] else "Qırmızı gün: xeyr"
     facts["signal_lines"] = [f"{s['location']}: erkən xəbərdarlıq {s['date']}" + (
         f" → qırmızı gün {(pd.Timestamp(s['date']) + pd.Timedelta(days=s['lead_days'])).strftime('%Y-%m-%d')} ({s['lead_days']} gün sonra, artıq baş verib)"
         if s["lead_days"] is not None else " (qırmızı gün olmayıb)") for s in sig]
     out = {"as_of": as_of, "alerts": alerts, "facts": facts, "text": None}
-    prompt = ("Zavod rəhbəri üçün səhər xülasəsi yaz: 3-5 qısa Azərbaycan dilində bənd, hər biri ayrı sətirdə: "
-              "dünən nə baş verdi (oee_line sətrini və day_line-ı olduğu kimi köçür, ən zəif komponent, ən böyük 2 plansız dayanma yer, dəqiqə və qeydlə), "
-              "əsas risk (signal_lines sətirlərini keçmiş zamanda köçür), və rolla başlayan bir tövsiyə olunan addım "
-              "(Mexanik, Elektrik-avtomatika, Texnoloq və ya Növbə rəisi). Rəqəmləri yalnız bu hazır sətirlərdən və JSON-dan köçür, "
-              "heç vaxt hesablama və ya yenidən ifadə etmə; faizlər onluq kəsr yox, % ilə qalsın. İngilis sözləri, meta cümlələr və sahə adları yazma.\n"
-              + json.dumps(facts, ensure_ascii=False))
+    prompt = ("Zavod rəhbəri üçün səhər xülasəsi yaz: 3-5 qısa Azərbaycan dilində ayrı bənd, hər biri ayrı sətirdə «- » ilə: "
+              "1) oee_line və day_line-ı olduğu kimi köçür; 2) ən zəif komponenti (weakest_component) yaz; 3) stops_line-ı köçür; "
+              "4) əsas risk: signal_lines sətirlərini keçmiş zamanda köçür; "
+              "5) bir konkret fiziki iş, rolla başlasın (Mexanik, Elektrik-avtomatika, Texnoloq və ya Növbə rəisi), adlı avadanlıq üzərində, "
+              "dayanma qeydlərinə əsaslanaraq, məsələn «Mexanik: HACKING STATION-də soba çıxışı konveyerinin itələyicisini yoxla»; analiz/plan yazma. "
+              "Rəqəmləri yalnız bu hazır sətirlərdən köçür, heç vaxt hesablama və ya yenidən ifadə etmə; faizlər % ilə qalsın. "
+              "İngilis sözləri, meta cümlələr və sahə adları yazma.\n" + json.dumps(facts, ensure_ascii=False))
     try:
         out["text"] = chat([{"role": "user", "content": prompt}]).get("content")
     except LLMError:
