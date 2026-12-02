@@ -18,20 +18,20 @@ export default function DayPanel({ day, days, running, onRun }: { day?: Day; day
   return (
     <section className="card p-5">
       <Title right={
-        <button onClick={onRun} disabled={running || !mounted} className="rounded bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50">
-          {running ? <><span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent align-[-1px]" />Araşdırılır…</> : "Araşdır"}
+        <button onClick={onRun} disabled={running || !mounted} className="rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-lime transition hover:bg-ink-2 disabled:opacity-50">
+          {running ? <><span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-lime border-t-transparent align-[-1px]" />Araşdırılır…</> : "Araşdır"}
         </button>}>
         Seçilmiş gün: <span className="num">{day.date}</span>
-        {day.red && <span className="ml-2 rounded border border-bad px-2 py-0.5 text-xs text-bad">qırmızı gün</span>}
+        {day.red && <span className="ml-2 label ml-2 rounded-full border border-bad px-2.5 py-0.5 !text-bad">qırmızı gün</span>}
       </Title>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {tiles.map((t) => {
           const diff = t.rel ? (t.v - t.base) / (t.base || 1) * 100 : (t.v - t.base) * 100;
           const worse = t.rel ? diff > 0 : diff < 0;
           return (
-            <div key={t.label} className="rounded border border-line bg-bg p-3">
-              <div className="text-xs text-dim">{t.label}</div>
-              <div className="num mt-1 text-3xl font-medium">{t.fmt(t.v)}</div>
+            <div key={t.label} className="rounded-[10px] border border-line bg-ink/5 p-4">
+              <div className="label">{t.label}</div>
+              <div className="disp mt-2 text-5xl font-semibold">{t.fmt(t.v)}</div>
               <div className={`num mt-1 text-xs ${worse ? "text-fg font-medium" : "text-dim"}`}>
                 {t.rel ? `normalın ${(t.v / (t.base || 1)).toFixed(1)}×` : `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(1)} p.p.`} <span className="text-dim">{t.rel ? "" : "bazaya nisbətən"}</span>
               </div>

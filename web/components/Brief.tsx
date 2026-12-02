@@ -13,7 +13,7 @@ export default function Brief({ asOf }: { asOf?: string }) {
   useEffect(load, [load]);
   return (
     <section className="card flex h-full flex-col p-5">
-      <Title right={<button onClick={load} className="rounded border border-line px-3 py-1 text-xs text-accent hover:bg-bg">Yenilə</button>}>
+      <Title right={<button onClick={load} className="rounded-full border border-line-2 px-3 py-1 text-xs hover:bg-lime">Yenilə</button>}>
         Səhər brifinqi{items?.as_of ? <> · <span className="num">{items.as_of}</span></> : ""}
       </Title>
       {err ? <ErrorBox>{err}</ErrorBox> : !items ? <p className="text-sm text-dim">Yüklənir…</p> : (

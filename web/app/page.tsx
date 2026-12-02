@@ -51,8 +51,12 @@ export default function Home() {
       <Header ov={ov} selected={sel} onPick={pick} />
       {err && <div className="mb-4"><ErrorBox>{err}</ErrorBox></div>}
       {selDay?.red && selDay.lead && (
-        <div className="mb-4 rounded border border-warn bg-card px-5 py-4 text-lg font-semibold">
-          <span className="text-warn">⏱ Erkən xəbərdarlıq:</span> <span className="num">{selDay.lead.date}</span> ({selDay.lead.location}) → <span className="num">{sel}</span> qəza — {selDay.lead.days} gün əvvəl
+        <div className="step-in mb-4 flex flex-wrap items-end justify-between gap-6 rounded-[30px] bg-ink px-8 py-7 text-paper">
+          <div>
+            <div className="label !text-on-ink">Erkən xəbərdarlıq</div>
+            <div className="disp mt-3 text-7xl font-semibold text-lime md:text-8xl">{selDay.lead.days} gün</div>
+          </div>
+          <p className="max-w-md pb-2 text-lg text-on-ink">əvvəl <span className="num text-paper">{selDay.lead.date}</span> ({selDay.lead.location}) siqnalı verildi → <span className="num text-paper">{sel}</span> qəza</p>
         </div>
       )}
       <div className="grid gap-4 lg:grid-cols-12">

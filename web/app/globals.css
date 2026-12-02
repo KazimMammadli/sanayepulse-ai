@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #E4E6E9; --card: #FFFFFF; --line: #C9CDD3; --text: #1B1F24; --text-2: #5A6069;
-  --data: #5F6B7A; --crit: #C4161C; --warn: #D97706; --accent: #1F5FAD; --ok: #2E7D32; --audit: #6B4FBB;
-}
-:root[data-theme="dark"] {
-  --bg: #0F1318; --card: #1A1F26; --line: #2C333D; --text: #E6E9ED; --text-2: #8B95A3;
-  --data: #9FB0C3; --crit: #FF5C5C; --warn: #FFB224; --accent: #3B8EEA; --ok: #4CC38A; --audit: #A08BFF;
+  --stage-bg:#DEDCD4; --slide-bg:#ECEBE4; --paper:#FAF9F5; --ink:#0C0C0D; --ink-2:#2B2B2D; --muted:#5F5E59;
+  --line:rgba(12,12,13,.14); --line-2:rgba(12,12,13,.26); --lime:#D9FF5C; --lime-2:#C8F03A;
+  --run:#1F9D57; --warn:#E3A008; --alarm:#D2263B; --on-ink:rgba(250,249,245,.74); --tint:rgba(12,12,13,.05);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  /* legacy names used by components */
+  --bg:var(--stage-bg); --card:var(--paper); --text:var(--ink); --text-2:var(--muted);
+  --data:var(--ink-2); --crit:var(--alarm); --accent:var(--ink); --ok:var(--run); --audit:var(--ink);
 }
 
 @theme inline {
   --color-bg: var(--bg); --color-card: var(--card); --color-line: var(--line);
   --color-fg: var(--text); --color-dim: var(--text-2); --color-data: var(--data);
   --color-bad: var(--crit); --color-warn: var(--warn); --color-accent: var(--accent);
-  --color-ok: var(--ok); --color-audit: var(--audit);
-  --font-sans: var(--font-sans-x), system-ui, sans-serif;
+  --color-ok: var(--ok); --color-audit: var(--audit); --color-lime: var(--lime); --color-ink: var(--ink); --color-paper: var(--paper);
+  --font-sans: var(--font-text-x), system-ui, sans-serif;
+  --font-display: var(--font-display-x), var(--font-text-x), sans-serif;
   --font-mono: var(--font-mono-x), ui-monospace, monospace;
   --text-xs: 0.8125rem; --text-xs--line-height: 1.25rem;
   --text-sm: 0.9375rem; --text-sm--line-height: 1.5rem;
@@ -22,9 +24,15 @@
 
 html { font-size: 16px; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(12,12,13,.05), 0 22px 44px -32px rgba(12,12,13,.4); animation: rise .6s var(--ease-out) both; }
+.label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.disp { font-family: var(--font-display); letter-spacing: -.035em; line-height: .95; }
+.step-in { animation: rise .5s var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+::selection { background: var(--lime); color: var(--ink); }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 @keyframes pulse-dot { 50% { opacity: .35; } }
 .live { animation: pulse-dot 1.2s infinite; }
-@media (prefers-reduced-motion: reduce) { .live { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .live, .card, .step-in { animation: none; } }
+@theme inline{ --color-on-ink: var(--on-ink); --color-line-2: var(--line-2); --color-lime-2: var(--lime-2); --color-ink-2: var(--ink-2); }

@@ -31,16 +31,16 @@ export default function Chat({ date }: { date: string }) {
       <Title>Sual ver</Title>
       <div className="mb-3 space-y-3">
         {msgs.map((m, i) => m.error ? <ErrorBox key={i}>{m.text}</ErrorBox> : (
-          <div key={i} className={m.role === "user" ? "ml-auto max-w-[80%] rounded bg-accent/15 px-3 py-2 text-sm" : "max-w-[90%] text-sm leading-relaxed"}>
+          <div key={i} className={m.role === "user" ? "ml-auto max-w-[80%] rounded-[10px] bg-lime px-3 py-2 text-sm" : "max-w-[90%] text-sm leading-relaxed"}>
             {m.text}{m.ids && <Evidence ids={m.ids} />}
           </div>
         ))}
-        {busy && <p className="live text-xs text-accent">● cavab hazırlanır</p>}
+        {busy && <p className="live text-xs text-ink">● cavab hazırlanır</p>}
       </div>
       <form onSubmit={send} className="flex gap-2">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Məsələn: Niyə bu gün bu qədər kərpic itirildi?"
-          className="min-w-0 flex-1 rounded border border-line bg-bg px-3 py-2 text-sm placeholder:text-dim" aria-label="Sual" />
-        <button disabled={busy || !q.trim()} className="rounded bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Göndər</button>
+          className="min-w-0 flex-1 rounded-full border border-line-2 bg-paper px-4 py-2 text-sm placeholder:text-dim" aria-label="Sual" />
+        <button disabled={busy || !q.trim()} className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-lime disabled:opacity-40">Göndər</button>
       </form>
     </section>
   );
