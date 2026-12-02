@@ -9,10 +9,8 @@ type P = { cx?: number; cy?: number; payload?: Day & { onset?: string; good?: bo
 export default function OeeChart({ days, onsets, selected, onPick }: { days: Day[]; onsets: Onset[]; selected: string; onPick: (d: string) => void }) {
   const onsetBy: Record<string, string> = {};
   for (const o of onsets) onsetBy[o.date] = onsetBy[o.date] ? `${onsetBy[o.date]}, ${o.location}` : o.location; // several places can signal on one day
-  // good day = OEE at or above BOTH its 10-day normal and the whole-period median (a bad streak drags the 10-day median down)
-  const sorted = days.map((d) => d.OEE).sort((x, y) => x - y);
-  const overall = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
-  const data = days.map((d) => ({ ...d, onset: onsetBy[d.date], good: !d.red && !!d.normal && d.OEE >= Math.max(d.normal.OEE, overall) }));
+  const GOOD = 0.7; // fixed, easy-to-explain target: a day at or above 70% OEE is a good day
+  const data = days.map((d) => ({ ...d, onset: onsetBy[d.date], good: !d.red && d.OEE >= GOOD }));
   const Dot = ({ cx, cy, payload }: P) => {
     if (cx == null || cy == null || !payload) return <g />;
     const sel = payload.date === selected;
@@ -30,7 +28,7 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
     <section className="card p-6">
       <Title right={
         <div className="flex items-center gap-4 text-[13px] text-dim">
-          <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: "var(--run)" }} />Yaxşı gün</span>
+          <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: "var(--run)" }} />Yaxşı gün (≥70%)</span>
           <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span>
           <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rotate-45 bg-warn" />Diqqət siqnalı</span>
           <Calendar days={days} onsets={onsets} selected={selected} onPick={onPick} />
@@ -50,10 +48,11 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
                   <div className="text-base text-fg">OEE {(d.OEE * 100).toFixed(1)}%</div>
                   {d.onset && <div className="text-warn">Diqqət siqnalı: {d.onset}</div>}
                   {d.red && <div className="text-bad">Qırmızı gün</div>}
-                  {d.good && <div style={{ color: "var(--run)" }}>Yaxşı gün · zavod üzrə normal {(overall * 100).toFixed(1)}%</div>}
+                  {d.good && <div style={{ color: "var(--run)" }}>Yaxşı gün · hədəf ≥70%</div>}
                 </div>
               );
             }} />
+            <ReferenceLine y={GOOD} stroke="var(--run)" strokeDasharray="6 4" strokeOpacity={0.7} label={{ value: "Hədəf 70%", position: "insideTopRight", fill: "var(--run)", fontSize: 12 }} />
             {selected && <ReferenceLine x={selected} stroke="var(--lime-2)" strokeWidth={2} strokeDasharray="3 3" />}
             <Line type="monotone" dataKey="OEE" stroke="var(--ink-2)" strokeWidth={1.75} dot={Dot} activeDot={false} isAnimationActive={false} />
           </LineChart>
