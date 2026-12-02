@@ -14,10 +14,10 @@ export default function Trace({ steps, running }: { steps: Step[]; running: bool
           if (s.type === "tool_result")
             return (
               <li key={i} className="num pl-5 text-xs text-dim">→ {String(s.summary ?? s.result ?? "")}
-                {s.cached && <span className="ml-2 rounded bg-warn/15 px-1.5 py-0.5 text-warn">keş</span>}
+                {s.cached && <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-dim">keş</span>}
               </li>
             );
-          if (s.type === "final") return <li key={i} className="text-xs text-accent">✓ Hesabat hazırdır{s.cached && <span className="ml-2 rounded bg-warn/15 px-1.5 py-0.5 text-warn">keş</span>}</li>;
+          if (s.type === "final") return <li key={i} className="text-xs text-ok">✓ Hesabat hazırdır{s.cached && <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-dim">keş</span>}</li>;
           return null;
         })}
         {!steps.length && !running && <li className="text-xs text-dim">“Araşdır” düyməsinə basın.</li>}

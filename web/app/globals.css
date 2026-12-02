@@ -1,45 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0a0d0e;
-  --panel: #11161823;
-  --panel-solid: #101517;
-  --line: #1e2a2d;
-  --fg: #e4ecea;
-  --dim: #8a9a97;
-  --accent: #2dd4a7;
-  --bad: #ef4444;
-  --warn: #f5b73b;
+  --bg: #E4E6E9; --card: #FFFFFF; --line: #C9CDD3; --text: #1B1F24; --text-2: #5A6069;
+  --data: #5F6B7A; --crit: #C4161C; --warn: #D97706; --accent: #1F5FAD; --ok: #2E7D32; --audit: #6B4FBB;
+}
+:root[data-theme="dark"] {
+  --bg: #0F1318; --card: #1A1F26; --line: #2C333D; --text: #E6E9ED; --text-2: #8B95A3;
+  --data: #9FB0C3; --crit: #FF5C5C; --warn: #FFB224; --accent: #3B8EEA; --ok: #4CC38A; --audit: #A08BFF;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-panel: var(--panel-solid);
-  --color-line: var(--line);
-  --color-fg: var(--fg);
-  --color-dim: var(--dim);
-  --color-accent: var(--accent);
-  --color-bad: var(--bad);
-  --color-warn: var(--warn);
+  --color-bg: var(--bg); --color-card: var(--card); --color-line: var(--line);
+  --color-fg: var(--text); --color-dim: var(--text-2); --color-data: var(--data);
+  --color-bad: var(--crit); --color-warn: var(--warn); --color-accent: var(--accent);
+  --color-ok: var(--ok); --color-audit: var(--audit);
   --font-sans: var(--font-sans-x), system-ui, sans-serif;
   --font-mono: var(--font-mono-x), ui-monospace, monospace;
+  --text-xs: 0.8125rem; --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem; --text-sm--line-height: 1.5rem;
 }
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-  background-attachment: fixed;
-}
-body::before { /* fade the grid so cards read cleanly */
-  content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 0%, transparent 0%, var(--bg) 85%); pointer-events: none; z-index: -1;
-}
-
+html { font-size: 16px; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.card { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 6px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 @keyframes pulse-dot { 50% { opacity: .35; } }
 .live { animation: pulse-dot 1.2s infinite; }

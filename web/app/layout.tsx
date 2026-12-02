@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="az" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="az" data-theme="light" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}` }} /></head>
       <body>{children}</body>
     </html>
   );

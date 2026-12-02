@@ -23,7 +23,7 @@ export default function Home() {
   const stop = useRef<() => void>(() => {});
 
   useEffect(() => {
-    getOverview().then((o) => { setOv(o); setSel(o.red_days[o.red_days.length - 1] ?? o.days.at(-1)?.date ?? ""); })
+    getOverview().then((o) => { setOv(o); setSel(o.red_days.includes("2025-10-15") ? "2025-10-15" : o.red_days.at(-1) ?? o.days.at(-1)?.date ?? ""); })
       .catch(() => setErr("API ilə əlaqə qurulmadı. Serverin işlədiyini yoxlayın (uvicorn api:app --port 8000)."));
     return () => stop.current();
   }, []);
@@ -37,19 +37,25 @@ export default function Home() {
     }, () => setRunning(false));
   };
 
+  const selDay = ov?.days.find((d) => d.date === sel);
   return (
     <main className="mx-auto w-full max-w-[1360px] px-5 py-6 lg:px-8">
       <Header ov={ov} selected={sel} onPick={pick} />
       {err && <div className="mb-4"><ErrorBox>{err}</ErrorBox></div>}
+      {selDay?.red && selDay.lead && (
+        <div className="mb-4 rounded border border-warn bg-card px-5 py-4 text-lg font-semibold">
+          <span className="text-warn">⏱ Erkən xəbərdarlıq:</span> <span className="num">{selDay.lead.date}</span> ({selDay.lead.location}) → <span className="num">{sel}</span> qəza — {selDay.lead.days} gün əvvəl
+        </div>
+      )}
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="lg:col-span-8">{ov && <OeeChart days={ov.days} onsets={ov.onsets} selected={sel} onPick={pick} />}</div>
         <div className="lg:col-span-4"><Brief /></div>
         <div className="lg:col-span-12">{ov && <DayPanel day={ov.days.find((d) => d.date === sel)} days={ov.days} running={running} onRun={run} />}</div>
-        <div className="lg:col-span-4"><Trace steps={steps} running={running} /></div>
-        <div className="space-y-4 lg:col-span-8">
+        <div className="lg:col-span-5"><Trace steps={steps} running={running} /></div>
+        <div className="space-y-4 lg:col-span-7">
           <Report date={sel} r={result} />
-          {result && <Chat date={sel} />}
         </div>
+        <div className="lg:col-span-12">{result && <Chat date={sel} />}</div>
       </div>
       <footer className="mt-10 border-t border-line pt-4 text-xs text-dim">{ov?.source ?? CREDIT}</footer>
     </main>

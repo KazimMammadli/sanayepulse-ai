@@ -7,8 +7,8 @@ export const pct = (v: number) => `${(v * 100).toFixed(v < 0.995 ? 1 : 0)}%`;
 
 export function ErrorBox({ children }: { children: React.ReactNode }) {
   return (
-    <div role="alert" className="rounded-md border border-bad/40 bg-bad/10 px-4 py-3 text-sm text-red-200">
-      <span className="mr-2 font-semibold text-bad">Xəta</span>{children}
+    <div role="alert" className="rounded border border-line bg-bg px-4 py-3 text-sm text-fg">
+      <span className="mr-2 font-semibold text-accent">Xəta</span>{children}
     </div>
   );
 }
@@ -41,12 +41,12 @@ export function Evidence({ ids }: { ids: string[] }) {
         const e = rows?.find((r) => r.id === id);
         const showAz = e && !empty(e.note_az) && e.note_az !== e.note;
         return (
-          <li key={id} className="num flex flex-wrap items-baseline gap-x-2 rounded border border-line bg-black/30 px-2.5 py-1.5 text-xs text-dim">
-            <span className="text-accent">{id}</span>
+          <li key={id} className="num flex flex-wrap items-baseline gap-x-2 rounded border border-line bg-bg px-2.5 py-1.5 text-xs text-dim">
+            <span className="text-data">{id}</span>
             {e && !empty(e.location) && <span>· {e.location}</span>}
             {e && <span>· {e.minutes} dəq</span>}
             {e && !empty(e.note) && (
-              <span className="font-sans text-fg/90">
+              <span className="font-sans text-fg">
                 · {showAz ? <>🇬🇷 {e.note} → 🇦🇿 {e.note_az}</> : e.note}
               </span>
             )}

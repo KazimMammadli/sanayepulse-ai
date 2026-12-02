@@ -12,12 +12,10 @@ const get = async <T,>(path: string): Promise<T> => {
 
 export const getOverview = (): Promise<Overview> => (MOCK ? Promise.resolve(MOCK_OVERVIEW) : get("/api/overview"));
 
-// Brief shape is not pinned by the contract: accept {bullets}, {brief:[..]} or a plain array/string.
-export async function getBrief(asOf?: string): Promise<string[]> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const b: any = MOCK ? MOCK_BRIEF : await get(`/api/brief${asOf ? `?as_of=${asOf}` : ""}`);
-  const x = Array.isArray(b) ? b : b?.bullets ?? b?.brief ?? b?.text ?? [];
-  return (Array.isArray(x) ? x : String(x).split("\n")).map(String).filter(Boolean);
+export type Brief = { as_of: string; alerts: Record<string, unknown>[]; text: string | null };
+export async function getBrief(asOf?: string): Promise<Brief> {
+  if (MOCK) return { as_of: "", alerts: [], text: MOCK_BRIEF.bullets.join("\n") };
+  return get(`/api/brief${asOf ? `?as_of=${asOf}` : ""}`);
 }
 
 export async function getEvents(ids: string[]): Promise<EventRow[]> {

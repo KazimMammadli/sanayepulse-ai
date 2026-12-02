@@ -2,8 +2,8 @@
 import type { Result } from "@/lib/types";
 import { Evidence, Title } from "./ui";
 
-const ICON = { "təsdiqləndi": "✅", "rədd edildi": "❌", "ehtimal": "❓" } as const;
-const PRIO = { "Təcili": "border-bad/50 text-red-300", "Planlı": "border-warn/50 text-amber-300", "Müşahidə": "border-line text-dim" } as const;
+const ICON = { "təsdiqləndi": "✓", "rədd edildi": "✕", "ehtimal": "?" } as const;
+const PRIO = { "Təcili": "border-fg text-fg font-semibold", "Planlı": "border-data text-data", "Müşahidə": "border-line text-dim" } as const;
 
 function markdown(date: string, r: Result) {
   return [
@@ -35,12 +35,12 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
         {r && !r.causes.length && <p className="text-sm text-dim">Səbəb müəyyən etmək üçün məlumat kifayət deyil.</p>}
         <div className="space-y-4">
           {r?.causes.map((c, i) => (
-            <article key={i} className={`border-l-2 pl-4 ${c.status === "təsdiqləndi" ? "border-accent" : c.status === "rədd edildi" ? "border-line opacity-70" : "border-warn"}`}>
+            <article key={i} className={`border-l-2 pl-4 ${c.status === "təsdiqləndi" ? "border-ok" : c.status === "rədd edildi" ? "border-line opacity-70" : "border-data"}`}>
               <h3 className="font-medium">{ICON[c.status]} {c.title} <span className="text-xs font-normal text-dim">({c.status})</span></h3>
-              <p className="mt-1 text-sm leading-relaxed text-fg/80">{c.reasoning}</p>
+              <p className="mt-1 text-sm leading-relaxed text-fg">{c.reasoning}</p>
               <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                {c.audit != null && <span className="num rounded border border-accent/40 px-2 py-0.5 text-accent">Müstəqil yoxlama (HAL-X): {Math.round(c.audit * 100)}%</span>}
-                {c.audit_disagrees && <span className="rounded border border-warn/50 px-2 py-0.5 text-amber-300">⚠ auditor razı deyil</span>}
+                {c.audit != null && <span className="num rounded border border-audit px-2 py-0.5 text-audit">Müstəqil yoxlama (HAL-X): {Math.round(c.audit * 100)}%</span>}
+                {c.audit_disagrees && <span className="rounded border border-audit px-2 py-0.5 text-audit">⚠ auditor razı deyil</span>}
               </div>
               <Evidence ids={c.evidence_ids} />
             </article>

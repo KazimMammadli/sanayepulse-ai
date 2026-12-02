@@ -12,9 +12,9 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
     if (cx == null || cy == null || !payload) return <g />;
     const sel = payload.date === selected;
     const hit = <circle cx={cx} cy={cy} r={10} fill="transparent" style={{ cursor: "pointer" }} onClick={() => onPick(payload.date)} />;
-    if (payload.onset) return <g>{hit}<path d={`M${cx} ${cy - 7}L${cx + 7} ${cy}L${cx} ${cy + 7}L${cx - 7} ${cy}Z`} fill="#f5b73b" stroke={sel ? "#fff" : "#0a0d0e"} strokeWidth={1.5} pointerEvents="none" /></g>;
-    if (payload.red) return <g>{hit}<circle cx={cx} cy={cy} r={sel ? 6 : 5} fill="#ef4444" stroke={sel ? "#fff" : "#0a0d0e"} strokeWidth={1.5} pointerEvents="none" /></g>;
-    return <g>{hit}<circle cx={cx} cy={cy} r={sel ? 5 : 2} fill={sel ? "#2dd4a7" : "#2dd4a7aa"} pointerEvents="none" /></g>;
+    if (payload.onset) return <g>{hit}<path d={`M${cx} ${cy - 7}L${cx + 7} ${cy}L${cx} ${cy + 7}L${cx - 7} ${cy}Z`} style={{ fill: "var(--warn)", stroke: sel ? "var(--text)" : "var(--card)", strokeWidth: 1.5 }} pointerEvents="none" /></g>;
+    if (payload.red) return <g>{hit}<circle cx={cx} cy={cy} r={sel ? 6 : 5} style={{ fill: "var(--crit)", stroke: sel ? "var(--text)" : "var(--card)", strokeWidth: 1.5 }} pointerEvents="none" /></g>;
+    return <g>{hit}<circle cx={cx} cy={cy} r={sel ? 5 : 2} style={{ fill: "var(--data)", fillOpacity: sel ? 1 : 0.7 }} pointerEvents="none" /></g>;
   };
   return (
     <section className="card p-5">
@@ -26,14 +26,14 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
-            <CartesianGrid stroke="#1e2a2d" vertical={false} />
-            <XAxis dataKey="date" tick={{ fill: "#8a9a97", fontSize: 11 }} tickFormatter={(d: string) => d.slice(5)} minTickGap={28} stroke="#1e2a2d" />
-            <YAxis domain={[0, 1]} tick={{ fill: "#8a9a97", fontSize: 11 }} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} stroke="#1e2a2d" />
-            <Tooltip cursor={{ stroke: "#2dd4a7", strokeOpacity: 0.3 }} content={({ payload }) => {
+            <CartesianGrid stroke="var(--line)" vertical={false} />
+            <XAxis dataKey="date" tick={{ fill: "var(--text-2)", fontSize: 12 }} tickFormatter={(d: string) => d.slice(5)} minTickGap={28} stroke="var(--line)" />
+            <YAxis domain={[0, 1]} tick={{ fill: "var(--text-2)", fontSize: 12 }} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} stroke="var(--line)" />
+            <Tooltip cursor={{ stroke: "var(--accent)", strokeOpacity: 0.3 }} content={({ payload }) => {
               const d = payload?.[0]?.payload as (Day & { onset?: string }) | undefined;
               if (!d) return null;
               return (
-                <div className="num rounded border border-line bg-black/90 px-3 py-2 text-xs">
+                <div className="num rounded border border-line bg-card px-3 py-2 text-xs">
                   <div className="text-dim">{d.date}</div>
                   <div className="text-base text-fg">OEE {(d.OEE * 100).toFixed(1)}%</div>
                   {d.onset && <div className="text-warn">Erkən siqnal: {d.onset}</div>}
@@ -41,8 +41,8 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
                 </div>
               );
             }} />
-            {selected && <ReferenceLine x={selected} stroke="#2dd4a7" strokeDasharray="3 3" />}
-            <Line type="monotone" dataKey="OEE" stroke="#2dd4a7" strokeWidth={1.75} dot={Dot} activeDot={false} isAnimationActive={false} />
+            {selected && <ReferenceLine x={selected} stroke="var(--accent)" strokeDasharray="3 3" />}
+            <Line type="monotone" dataKey="OEE" stroke="var(--data)" strokeWidth={1.75} dot={Dot} activeDot={false} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>

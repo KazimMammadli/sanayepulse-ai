@@ -39,8 +39,8 @@ export default function Chat({ date }: { date: string }) {
       </div>
       <form onSubmit={send} className="flex gap-2">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Məsələn: Niyə bu gün bu qədər kərpic itirildi?"
-          className="min-w-0 flex-1 rounded border border-line bg-black/40 px-3 py-2 text-sm placeholder:text-dim" aria-label="Sual" />
-        <button disabled={busy || !q.trim()} className="rounded bg-accent px-4 py-2 text-sm font-semibold text-black disabled:opacity-40">Göndər</button>
+          className="min-w-0 flex-1 rounded border border-line bg-bg px-3 py-2 text-sm placeholder:text-dim" aria-label="Sual" />
+        <button disabled={busy || !q.trim()} className="rounded bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Göndər</button>
       </form>
     </section>
   );
