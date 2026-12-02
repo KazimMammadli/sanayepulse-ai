@@ -107,3 +107,11 @@ def test_what_happened_has_no_unplanned(monkeypatch, tmp_path):
     good = {**GOOD, "what_happened": "unplanned dayanma"}
     monkeypatch.setattr(agent, "chat", lambda m, tools=None, response_format=None, timeout=30: msg(json.dumps(good)))
     assert list(agent.investigate("2025-10-15"))[-1]["result"]["what_happened"] == "plansız dayanma"
+
+
+def test_brief_lines_preformatted(monkeypatch):
+    monkeypatch.setattr(agent, "chat", lambda *a, **k: (_ for _ in ()).throw(LLMError("x")))
+    f = agent.morning_brief("2025-10-16")["facts"]
+    assert f["oee_line"] == "OEE 34.3% (normal 65.7%, \u221231.4 p.p.)"
+    assert f["day_line"] == "Qırmızı gün: bəli"
+    assert "CUTTER: erkən xəbərdarlıq 2025-10-14 → qırmızı gün 2025-10-15 (1 gün" in f["signal_lines"][0]

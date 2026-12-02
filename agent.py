@@ -194,14 +194,19 @@ def morning_brief(as_of: str) -> dict:
              "weakest_component": k["weakest_component"],
              "top_stops": [{"location": e["location"], "minutes": e["minutes"], "note_az": e["note_az"]} for e in stops],
              "signals": sig}
+    d = (facts["oee"] - facts["baseline_oee"]) * 100
+    facts["oee_line"] = f"OEE {facts['oee'] * 100:.1f}% (normal {facts['baseline_oee'] * 100:.1f}%, {d:+.1f} p.p.)".replace("-", "−")
+    facts["day_line"] = "Qırmızı gün: bəli" if facts["red_day"] else "Qırmızı gün: xeyr"
+    facts["signal_lines"] = [f"{s['location']}: erkən xəbərdarlıq {s['date']}" + (
+        f" → qırmızı gün {(pd.Timestamp(s['date']) + pd.Timedelta(days=s['lead_days'])).strftime('%Y-%m-%d')} ({s['lead_days']} gün sonra, artıq baş verib)"
+        if s["lead_days"] is not None else " (qırmızı gün olmayıb)") for s in sig]
     out = {"as_of": as_of, "alerts": alerts, "facts": facts, "text": None}
     prompt = ("Zavod rəhbəri üçün səhər xülasəsi yaz: 3-5 qısa Azərbaycan dilində bənd, hər biri ayrı sətirdə: "
-              "dünən nə baş verdi (OEE bazadan nə qədər aşağı/yuxarı, ən zəif komponent, ən böyük 2 plansız dayanma yer, dəqiqə və qeydlə), "
-              "əsas risk (aktiv erkən siqnallar və qırmızı günə qədər neçə gün qaldığı), və rolla başlayan bir tövsiyə olunan addım. "
-              "Yalnız JSON faktlarından istifadə et, rəqəm hesablama. İngilis sözləri işlətmə. Meta cümlələr və sahə adları yazma "
-              "(məsələn «siqnal tipindədir», «məlumat yenilənib», red_day, lead_days). Son bəndi zavod rolu ilə başlat "
-              "(Mexanik, Elektrik-avtomatika, Texnoloq və ya Növbə rəisi), «rol:» sözünü yazma. Gün haqqında «dünən» de. "
-              "lead_days null-dursa qırmızı gün gözlənilmir; sayı varsa siqnaldan həmin qədər gün sonra qırmızı gün qeydə alınıb (keçmişdə, gələcək zaman işlətmə).\n" + json.dumps(facts, ensure_ascii=False))
+              "dünən nə baş verdi (oee_line sətrini və day_line-ı olduğu kimi köçür, ən zəif komponent, ən böyük 2 plansız dayanma yer, dəqiqə və qeydlə), "
+              "əsas risk (signal_lines sətirlərini keçmiş zamanda köçür), və rolla başlayan bir tövsiyə olunan addım "
+              "(Mexanik, Elektrik-avtomatika, Texnoloq və ya Növbə rəisi). Rəqəmləri yalnız bu hazır sətirlərdən və JSON-dan köçür, "
+              "heç vaxt hesablama və ya yenidən ifadə etmə; faizlər onluq kəsr yox, % ilə qalsın. İngilis sözləri, meta cümlələr və sahə adları yazma.\n"
+              + json.dumps(facts, ensure_ascii=False))
     try:
         out["text"] = chat([{"role": "user", "content": prompt}]).get("content")
     except LLMError:
