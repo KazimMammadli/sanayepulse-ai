@@ -3,6 +3,18 @@ import { useCallback, useEffect, useState } from "react";
 import { getBrief, type Brief as B } from "@/lib/api";
 import { ErrorBox, Title } from "./ui";
 
+const LABELS: [RegExp, string][] = [[/^(OEE|Ən zəif|Qırmızı)/, "Vəziyyət"], [/^Ən böyük/, "Əsas problem"], [/xəbərdarlıq/, "Xəbərdarlıq"], [/./, "Tövsiyə"]];
+function rows(text: string): [string, string][] {
+  const out = new Map<string, string[]>();
+  for (const raw of text.split("\n")) {
+    const l = raw.replace(/^\s*[-*•]\s*/, "").replace(/\s*\|\s*/g, ". ").replace(/p\.p\./g, "faiz bəndi").replace(/^Ən böyük plansız dayanmalar:\s*/, "").trim();
+    if (!l) continue;
+    const k = LABELS.find(([re]) => re.test(raw.replace(/^\s*[-*•]\s*/, "")))![1];
+    out.set(k, [...(out.get(k) ?? []), l]);
+  }
+  return [...out].map(([k, v]) => [k, v.join(" · ")]);
+}
+
 export default function Brief({ asOf }: { asOf?: string }) {
   const [items, setItems] = useState<B | null>(null);
   const [err, setErr] = useState("");
@@ -18,11 +30,11 @@ export default function Brief({ asOf }: { asOf?: string }) {
       </Title>
       {err ? <ErrorBox>{err}</ErrorBox> : !items ? <p className="text-[15px] text-dim">Yüklənir…</p> : (
         <div className="space-y-3 text-[15px] leading-normal">
-          {items.text ? <ul className="max-w-[70ch] space-y-3 leading-normal">{items.text.split("\n").map((l) => l.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean).reduce<string[]>((a, l) => (/\s/.test(l) || !a.length ? a.push(l) : (a[a.length - 1] += ` · ${l}`), a), []).map((l, i) => <li key={i} className="flex gap-2"><span className="text-dim">•</span><span>{l}</span></li>)}</ul> : (
+          {items.text ? <dl className="max-w-[70ch] divide-y divide-line">{rows(items.text).map(([k, v]) => <div key={k} className="py-2.5 first:pt-0 last:pb-0"><dt className="label">{k}</dt><dd className="mt-1">{v}</dd></div>)}</dl> : (
             <ul className="max-w-[70ch] space-y-3">
               {(items.alerts ?? []).map((a, i) => (
-                <li key={i} className="flex gap-2">
-                  <span className={`mt-2 h-2 w-2 shrink-0 ${a.kind === "red_day" ? "rounded-full bg-bad" : "rotate-45 bg-warn"}`} />
+                <li key={i} className="flex items-center gap-2">
+                  <span className={`h-2 w-2 shrink-0 ${a.kind === "red_day" ? "rounded-full bg-bad" : "rotate-45 bg-warn"}`} />
                   <span className="num">{String(a.date)} {a.kind === "red_day" ? `qırmızı gün, OEE ${Math.round(Number(a.oee) * 100)}%` : `erkən siqnal ${a.location}`}</span>
                 </li>
               ))}

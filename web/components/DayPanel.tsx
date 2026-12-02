@@ -4,6 +4,7 @@ import type { Day } from "@/lib/types";
 import { pct, Title } from "./ui";
 
 const KEYS = ["OEE", "Availability", "Performance", "Quality"] as const;
+const NAME = { OEE: "Ümumi səmərəlilik (OEE)", Availability: "Mövcudluq", Performance: "Performans", Quality: "Keyfiyyət" };
 
 export default function DayPanel({ day, days, running, onRun }: { day?: Day; days: Day[]; running: boolean; onRun: () => void }) {
   const [mounted, setMounted] = useState(false);
@@ -12,7 +13,7 @@ export default function DayPanel({ day, days, running, onRun }: { day?: Day; day
   const ok = days.filter((d) => !d.red);
   const avg = (f: (d: Day) => number) => ok.reduce((s, d) => s + f(d), 0) / (ok.length || 1);
   const tiles = [
-    ...KEYS.map((k) => ({ label: k, v: day[k], base: avg((d) => d[k]), fmt: pct, rel: false })),
+    ...KEYS.map((k) => ({ label: NAME[k], v: day[k], base: avg((d) => d[k]), fmt: pct, rel: false })),
     { label: "Potensial itki (kərpic)", v: day.lost_bricks, base: avg((d) => d.lost_bricks), fmt: (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "), rel: true },
   ];
   return (
@@ -30,10 +31,10 @@ export default function DayPanel({ day, days, running, onRun }: { day?: Day; day
           const worse = t.rel ? diff > 0 : diff < 0;
           return (
             <div key={t.label} className="rounded-[10px] border border-line bg-ink/5 p-4">
-              <div className="label">{t.label}</div>
+              <div className="label min-h-8">{t.label}</div>
               <div className="disp mt-2 text-5xl font-semibold">{t.fmt(t.v)}</div>
-              <div className={`num mt-1 text-[13px] ${worse ? "text-fg font-medium" : "text-dim"}`}>
-                {t.rel ? `normalın ${(t.v / (t.base || 1)).toFixed(1)}×` : `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(1)} p.p.`} <span className="text-dim">{t.rel ? "" : "bazaya nisbətən"}</span>
+              <div className={`mt-1 text-[13px] ${worse ? "font-medium text-fg" : "text-dim"}`}>
+                {t.rel ? `adi gündən ${(t.v / (t.base || 1)).toFixed(1)}× çox` : `adi gündə ${pct(t.base)}`}
               </div>
             </div>
           );

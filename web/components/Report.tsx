@@ -12,6 +12,8 @@ function markdown(date: string, r: Result) {
   ].join("\n");
 }
 
+const clean = (t: string) => t.replace(/EVT-\d+/g, "jurnal qeydi").replace(/find_recurring_signals/gi, "təkrar problem axtarışı");
+
 const WAIT = <p className="rounded-[10px] border border-dashed border-line-2 p-4 text-[15px] text-dim">Araşdırma başlayanda nəticə burada görünəcək.</p>;
 
 export default function Report({ date, r }: { date: string; r: Result | null }) {
@@ -27,7 +29,7 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
     <div className="space-y-5">
       <section className="card p-6">
         <Title>1. Nə baş verdi?</Title>
-        {r ? <p className="max-w-[70ch] leading-normal">{r.what_happened}</p> : WAIT}
+        {r ? <p className="max-w-[70ch] leading-normal">{clean(r.what_happened)}</p> : WAIT}
       </section>
       <section className="card p-6">
         <Title>2. Mümkün səbəb nədir?</Title>
@@ -37,7 +39,7 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
           {r?.causes.map((c, i) => (
             <article key={i} className={`border-l-2 pl-4 ${c.status === "təsdiqləndi" ? "border-ok" : c.status === "rədd edildi" ? "border-line opacity-70" : "border-data"}`}>
               <h3 className="flex flex-wrap items-center gap-2 font-semibold">{c.title}<span className={`label rounded-full border px-2.5 py-0.5 ${c.status === "təsdiqləndi" ? "!border-run !text-run" : ""}`}>{ICON[c.status]} {c.status}</span></h3>
-              <p className="mt-2 max-w-[70ch] text-[15px] leading-normal text-fg">{c.reasoning}</p>
+              <p className="mt-2 max-w-[70ch] text-[15px] leading-normal text-fg">{clean(c.reasoning)}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {c.audit != null && <span className="num inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-lime"><i className="h-1.5 w-1.5 rounded-full bg-lime" />Müstəqil yoxlama (HAL-X): {Math.round(c.audit * 100)}%</span>}
                 {c.audit_disagrees && <span className="rounded-full border border-warn px-2.5 py-0.5 text-warn">⚠ auditor razı deyil</span>}

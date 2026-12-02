@@ -36,20 +36,18 @@ export function Evidence({ ids }: { ids: string[] }) {
   }, [key]);
   if (!ids.length) return null;
   return (
-    <ul className="mt-2 space-y-1.5">
+    <ul className="mt-3 space-y-1.5">
       {ids.map((id) => {
         const e = rows?.find((r) => r.id === id);
-        const showAz = e && !empty(e.note_az) && e.note_az !== e.note;
+        const main = e && (!empty(e.note_az) ? e.note_az : e.note);
+        const orig = e && !empty(e.note) && e.note !== main ? e.note : "";
         return (
-          <li key={id} className="num flex flex-wrap items-baseline gap-x-2 rounded-[10px] border border-line bg-ink/5 px-2.5 py-1.5 text-[13px] text-dim">
-            <span className="text-data">{id}</span>
-            {e && !empty(e.location) && <span>· {e.location}</span>}
-            {e && <span>· {e.minutes} dəq</span>}
-            {e && !empty(e.note) && (
-              <span className="font-sans text-fg">
-                {showAz ? <>· <span className="text-dim">Orijinal:</span> {e.note} <span className="text-dim">· AZ:</span> {e.note_az}</> : <>· <span className="text-dim">AZ:</span> {e.note_az && !empty(e.note_az) ? e.note_az : e.note}</>}
-              </span>
-            )}
+          <li key={id} title={id} className="rounded-[10px] border border-line bg-ink/5 px-3 py-2 text-[13px]">
+            <span className="label !text-[11px]">Jurnal qeydi</span>
+            {e && !empty(e.location) && <span className="ml-2 font-medium">{e.location}</span>}
+            {e && <span className="ml-2 text-dim">{Math.round(e.minutes)} dəq</span>}
+            {main && <span className="ml-2">{main}</span>}
+            {orig && <div className="mt-0.5 text-[12px] text-dim">Orijinal: {orig}</div>}
           </li>
         );
       })}

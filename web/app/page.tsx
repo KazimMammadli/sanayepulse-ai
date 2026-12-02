@@ -70,7 +70,7 @@ export default function Home() {
         <div className="space-y-5 lg:col-span-7">
           <Report date={sel} r={result} />
         </div>
-        <div className="lg:col-span-12">{result && <Chat date={sel} />}</div>
+        <Chat date={sel} />
       </div>
       <footer className="mt-10 border-t border-line pt-4 text-[13px] text-dim">{ov?.source ?? CREDIT}</footer>
     </main>
