@@ -56,7 +56,7 @@ export default function Home() {
 
   const selDay = ov?.days.find((d) => d.date === sel);
   return (
-    <main className="mx-auto w-full max-w-[1360px] px-5 py-6 lg:px-8">
+    <main className="mx-auto w-full max-w-[1560px] px-5 py-6 lg:px-8">
       <Header />
       {err && <div className="mb-5"><ErrorBox>{err}</ErrorBox></div>}
       <div className="grid gap-5 lg:grid-cols-12">

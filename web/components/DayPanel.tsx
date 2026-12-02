@@ -24,7 +24,7 @@ export default function DayPanel({ day, running, onRun }: { day?: Day; running: 
         Seçilmiş gün: <span className="num">{shortDate(day.date)}</span>
         {day.red && <span className="ml-2 label ml-2 rounded-full border border-bad px-2.5 py-0.5 !text-bad">qırmızı gün</span>}
       </Title>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-5">
         {tiles.map((t) => {
           const b = t.base;
           const worse = b != null && (t.rel ? t.v > b : t.v < b);
