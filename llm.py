@@ -41,23 +41,32 @@ def _short_wait(msg: str) -> float | None:
     return float(m[2])
 
 
-def chat(messages, tools=None, response_format=None, timeout=30) -> dict:
+def chat(messages, tools=None, response_format=None, timeout=30, deadline=25) -> dict:
+    """Try models x keys; whole call (requests + TPM sleeps) stays within `deadline` seconds."""
     global last_model
     body = {"messages": messages}
     if tools:
         body["tools"] = tools
     if response_format:
         body["response_format"] = response_format
+    end = time.monotonic() + deadline
+    err = None  # last model-specific failure (HTTP 400/404/413 or deadline); lets callers tell it from key exhaustion
     for model in MODELS:
-        for key in KEYS:
-            for attempt in range(2):
-                try:
-                    msg = _post(key, {**body, "model": model}, timeout)["choices"][0]["message"]
-                    last_model = model
-                    return msg
-                except RateLimited as e:
-                    wait = _short_wait(str(e))
-                    if attempt or wait is None:
-                        break
-                    time.sleep(wait + 1)
-    raise LLMError("all API keys failed")
+        try:
+            for key in KEYS:
+                for attempt in range(2):
+                    left = end - time.monotonic()
+                    if left <= 0:
+                        raise LLMError("deadline exceeded")
+                    try:
+                        msg = _post(key, {**body, "model": model}, min(timeout, left))["choices"][0]["message"]
+                        last_model = model
+                        return msg
+                    except RateLimited as e:
+                        wait = _short_wait(str(e))
+                        if attempt or wait is None or wait + 1 >= end - time.monotonic():
+                            break
+                        time.sleep(wait + 1)
+        except LLMError as e:  # non-429 HTTP errors are model-specific: go to the next model
+            err = e
+    raise err or LLMError("all API keys failed")

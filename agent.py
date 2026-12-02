@@ -12,6 +12,8 @@ from tools import TOOL_SPECS, run_tool
 
 CACHE = Path("cache")
 MAX_ROUNDS = 4
+CHAT_ROUNDS = 2  # chat is interactive: at most CHAT_ROUNDS + 1 LLM calls
+NO_ANSWER = "Cavab hazırlana bilmədi, bir az sonra yenidən cəhd edin."
 DELAYS = {"tool_call": 0.7, "tool_result": 0.5, "audit": 0.9, "final": 0.6}  # replay pacing, seconds
 COMP = {"Availability": "Mövcudluq", "Performance": "Performans", "Quality": "Keyfiyyət"}
 SYSTEM = (
@@ -80,9 +82,9 @@ def _summary(name: str, res: dict) -> str:
     return f"{len(ev)} hadisə, ən böyüyü {top['location'] or 'naməlum'} {top['minutes']} dəq"
 
 
-def _tool_rounds(messages, seen: dict) -> Iterator[dict]:
-    """Run tool calls for up to MAX_ROUNDS; returns the model's tool-free reply, or None if rounds ran out."""
-    for _ in range(MAX_ROUNDS):
+def _tool_rounds(messages, seen: dict, rounds: int = MAX_ROUNDS) -> Iterator[dict]:
+    """Run tool calls for up to `rounds`; returns the model's tool-free reply, or None if rounds ran out."""
+    for _ in range(rounds):
         m = chat(messages, tools=TOOL_SPECS)
         calls = m.get("tool_calls")
         if not calls:
@@ -115,7 +117,7 @@ def _final(messages) -> Result | None:
         r = _parse(chat(messages + [ask], response_format={
             "type": "json_schema", "json_schema": {"name": "result", "schema": schema}}))
     except LLMError as e:
-        if "all API keys" in str(e):
+        if "HTTP 400" not in str(e):
             raise
         r = None  # HTTP 400: schema mode unsupported
     if r:
@@ -195,14 +197,14 @@ def chat_answer(date: str, question: str, history: list[dict]) -> Iterator[dict]
     messages = [{"role": "system", "content": system}, *history, {"role": "user", "content": question}]
     seen = {}
     try:
-        m = yield from _tool_rounds(messages, seen)
+        m = yield from _tool_rounds(messages, seen, CHAT_ROUNDS)
         m = m or chat(messages + [{"role": "user", "content": "İndi tool çağırmadan cavabı yaz."}])
     except LLMError:
         yield {"type": "error", "message": "Cavab hazırda əlçatmazdır, bir az sonra yenidən cəhd edin."}
         return
     text = re.sub("[\u2010-\u2015]", "-", m.get("content") or "")  # model emits non-ASCII hyphens in ids
     ids = [i for i in dict.fromkeys(re.findall(r"EVT-\d+", text)) if i in seen]
-    yield {"type": "answer", "text": _clean(_plain(text)), "evidence_ids": ids}
+    yield {"type": "answer", "text": _clean(_plain(text)) or NO_ANSWER, "evidence_ids": ids}
 
 
 def morning_brief(as_of: str) -> dict:

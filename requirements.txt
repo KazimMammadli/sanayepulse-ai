@@ -1,4 +1,7 @@
-streamlit>=1.67
+fastapi
+uvicorn
+requests
+httpx
 pandas
 python-dotenv
 openpyxl

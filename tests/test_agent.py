@@ -83,6 +83,34 @@ def test_chat_answer_returns_text(monkeypatch, tmp_path):
     assert a["type"] == "answer" and a["evidence_ids"] == ["EVT-159"] and "Bəli" in a["text"] and "EVT-99999" not in a["evidence_ids"]
 
 
+def test_chat_answer_empty_text_falls_back(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path)
+    monkeypatch.setattr(agent, "chat", lambda *a, **k: msg(""))
+    a = list(agent.chat_answer("2025-10-15", "Sual?", []))[-1]
+    assert a["type"] == "answer" and a["text"] == "Cavab hazırlana bilmədi, bir az sonra yenidən cəhd edin."
+
+
+def test_chat_answer_tool_rounds_capped(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path)
+    calls = []
+    monkeypatch.setattr(agent, "chat", lambda *a, **k: calls.append(1) or tool_msg("get_downtime_events", {"date": "2025-10-15"}))
+    a = list(agent.chat_answer("2025-10-15", "Sual?", []))[-1]
+    assert len(calls) == agent.CHAT_ROUNDS + 1 <= 3 and a["type"] == "answer" and a["text"]
+
+
+def test_final_does_not_retry_on_deadline(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path / "none")
+    calls = []
+
+    def fake(messages, tools=None, response_format=None, timeout=30):
+        if response_format:
+            calls.append(1)
+            raise LLMError("deadline exceeded")
+        return msg("hazır")
+    monkeypatch.setattr(agent, "chat", fake)
+    assert list(agent.investigate("2025-10-15"))[-1]["type"] == "error" and len(calls) == 1
+
+
 def test_brief_without_llm_keeps_alerts(monkeypatch):
     def boom(*a, **k):
         raise LLMError("x")
