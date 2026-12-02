@@ -28,6 +28,11 @@ def test_verify_evidence_drops_unseen():
     assert v.causes[2].status == "rədd edildi"
 
 
+def test_verify_normalises_hyphens():
+    r = agent.Result(**{**GOOD, "causes": [{**GOOD["causes"][0], "evidence_ids": ["EVT\u20111"]}]})
+    assert agent.verify_evidence(r, {"EVT-1"}).causes[0].evidence_ids == ["EVT-1"]
+
+
 def test_loop_runs_tool_then_final(monkeypatch, tmp_path):
     monkeypatch.setattr(agent, "CACHE", tmp_path)
     seq = [tool_msg("get_downtime_events", {"date": "2025-10-15"}), msg("hazır")]

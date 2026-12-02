@@ -16,7 +16,7 @@ SYSTEM = (
     "Özün qərar ver hansı aləti çağırasan. Ən azı iki hipotez qur və ən azı birini alətlə yoxlayıb rədd et. "
     "Rəqəm hesablamırsan, rəqəmləri yalnız alət nəticələrindən götür. `note_az` sahəsini işlət, tərcümə etmə. "
     "Planlı dayanmalar (`type`) səbəb deyil, kontekstdir. Sübut kimi yalnız alətdən gələn EVT- identifikatorlarını göstər. "
-    "Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
+    "Yekun nəticədə checklist 3-5 konkret fiziki iş olsun, adlı avadanlıq üzərində, hər biri rol ilə başlasın, məsələn «Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla»; analiz və ya monitorinq tapşırığı yazma. responsible zavod rolu olsun: Mexanik, Elektrik-avtomatika, Texnoloq, Növbə rəisi və ya Təchizat. find_recurring_signals həmin günə qədər erkən siqnal tarixləri və ya təkrarlanan dayanmalar göstərirsə, onları «erkən xəbərdarlıq» kimi what_happened-də və ya təsdiqlənmiş səbəbin izahında qeyd et (tarixi və təkrar sayını alətdən götür). «unplanned» əvəzinə «plansız» yaz. Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
 
 
 class Cause(BaseModel):
@@ -46,7 +46,7 @@ def _schema() -> dict:
 def verify_evidence(result: Result, seen_ids) -> Result:
     r = result.model_copy(deep=True)
     for c in r.causes:
-        c.evidence_ids = [i for i in c.evidence_ids if i in seen_ids]
+        c.evidence_ids = [i for i in (re.sub("[\u2010-\u2015]", "-", x) for x in c.evidence_ids) if i in seen_ids]
         if not c.evidence_ids and c.status != "rədd edildi":
             c.status = "ehtimal"
     return r

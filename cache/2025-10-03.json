@@ -1,6 +1,19 @@
 [
  {
   "type": "tool_call",
+  "name": "get_kpi",
+  "args": {
+   "end_date": "2025-10-03",
+   "start_date": "2025-09-18"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_kpi",
+  "summary": "9 günün göstəriciləri"
+ },
+ {
+  "type": "tool_call",
   "name": "get_downtime_events",
   "args": {
    "date": "2025-10-03"
@@ -10,6 +23,20 @@
   "type": "tool_result",
   "name": "get_downtime_events",
   "summary": "11 hadisə, ən böyüyü HACKING STATION 185.8 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "find_recurring_signals",
+  "args": {
+   "before_date": "2025-10-03",
+   "days": 14,
+   "location": "HACKING STATION"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "find_recurring_signals",
+  "summary": "25 hadisə, ən böyüyü HACKING STATION 46.0 dəq"
  },
  {
   "type": "tool_call",
@@ -26,44 +53,43 @@
  {
   "type": "final",
   "result": {
-   "what_happened": "2025-10-03 tarixində OEE 0.338 səviyyəsinə düşdü. Müqayisədə ən zəif komponent Availability (0.371) olub, bu da planlaşdırılmamış dayanmaların artması ilə izah olunur.",
+   "what_happened": "2025-10-03 tarixində OEE 0.338 səviyyəsinə düşdü, ən zəif komponent Availability (0.371) oldu. Ümumi 265.2 dəqiqə plansız dayanmalar qeydə alındı, bunların əsas hissəsi HACKING STATION-də avtomatlaşdırma nasazlıqları (EVT-080, EVT-079) idi. Keçmiş 14 gündə HACKING STATION-də təkrarlanan avtomatika nasazlıqları (məsələn, 2025-09-25 EVT-034, 2025-09-29 EVT-047) erkən xəbərdarlıq kimi qeyd olunur.",
    "causes": [
     {
-     "title": "Planlaşdırılmamış dayanmaların artması",
-     "reasoning": "Bu tarixdə ümumilikdə 265.4 dəqiqəlik planlaşdırılmamış dayanma qeydə alınıb. Ən uzun dayanma arxa bar itələyicidə pnevmatik nasazlıq (EVT-080) və bar itələyici (robot öncəsi) (EVT-079) kimi kritik avadanlıq nasazlıqlarıdır. Bu, Availability göstəricisinin düşməsinə birbaşa təsir edib.",
+     "title": "HACKING STATION avtomatlaşdırma nasazlıqları",
+     "reasoning": "İki böyük avtomatika nasazlığı (EVT-080 – 185.8 dəq, EVT-079 – 27 dəq) ümumi plansız dayanmaların 80%-dən çoxunu təşkil edir, bu da Availability-nı kəskin azaldır. Təkrarlanan nasazlıqların tarixi (EVT-034, EVT-047) erkən xəbərdarlıq kimi göstərilib.",
      "evidence_ids": [
       "EVT-080",
       "EVT-079",
-      "EVT-077",
-      "EVT-084",
-      "EVT-078",
-      "EVT-082",
-      "EVT-083",
-      "EVT-085",
-      "EVT-076",
-      "EVT-081"
+      "EVT-034",
+      "EVT-047"
      ],
      "status": "təsdiqləndi",
      "audit": null,
      "audit_disagrees": false
     },
     {
-     "title": "Performansın aşağı düşməsi",
-     "reasoning": "Performans göstəricisi 0.922 olub, bazal median 0.929-dan azdır, lakin ən zəif komponent kimi qeyd olunmayıb. Bu, OEE düşüşünün əsas səbəbi deyil.",
-     "evidence_ids": [],
+     "title": "Kərpic qırılması və əl ilə idarəetmə",
+     "reasoning": "Qırılmış kərpiclər (EVT-084, EVT-083, EVT-085, EVT-081) yalnız 31 dəqiqəlik dayanmalar yaratdı, bu ümumi plansız dayanmaların 12%-dən azdır və OEE düşüşünə əsas səbəb deyil.",
+     "evidence_ids": [
+      "EVT-084",
+      "EVT-083",
+      "EVT-085",
+      "EVT-081"
+     ],
      "status": "rədd edildi",
      "audit": null,
      "audit_disagrees": false
     }
    ],
    "checklist": [
-    "Planlaşdırılmamış dayanmaların səbəblərini detallı analiz et",
-    "Təmir və dəyişdirilməli avadanlıqları (pnevmatik sistem, konveyer) planlaşdır",
-    "Material handling prosedurlarını (kərpic qırılmaları) yenilə",
-    "Avadanlıq monitorinqi və proqnozlaşdırıcı bakım sistemini gücləndir",
-    "Nəticələri izləyərək OEE göstəricisinin bərpasını yoxla"
+    "Mexanik: HACKING STATION sensorlarını təmizlə və mexaniki vəziyyətini yoxla",
+    "Elektrik-avtomatika: HACKING STATION PLC və sürücü parametrlərini analiz et, ehtiyac varsa yenilə",
+    "Texnoloq: Kərpic giriş materialının keyfiyyətini və qırılma səbəbini araşdır",
+    "Növbə rəisi: HACKING STATION üçün təmir planı və ehtiyat hissələri siyahısını hazırla",
+    "Təchizat: Qırılmış sensor və klapan üçün ehtiyat hissələri sifariş et"
    ],
-   "responsible": "İstehsalat üzrə Analitik",
+   "responsible": "Növbə rəisi",
    "priority": "Təcili"
   }
  }

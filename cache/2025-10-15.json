@@ -1,16 +1,16 @@
 [
  {
   "type": "tool_call",
-  "name": "get_downtime_events",
+  "name": "get_kpi",
   "args": {
-   "date": "2025-10-15",
-   "location": "CUTTER"
+   "end_date": "2025-10-15",
+   "start_date": "2025-10-01"
   }
  },
  {
   "type": "tool_result",
-  "name": "get_downtime_events",
-  "summary": "2 hadisə, ən böyüyü CUTTER 276.8 dəq"
+  "name": "get_kpi",
+  "summary": "10 günün göstəriciləri"
  },
  {
   "type": "tool_call",
@@ -25,13 +25,38 @@
   "summary": "Ən zəif komponent: Availability"
  },
  {
+  "type": "tool_call",
+  "name": "get_downtime_events",
+  "args": {
+   "date": "2025-10-15"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_downtime_events",
+  "summary": "5 hadisə, ən böyüyü CUTTER 276.8 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "find_recurring_signals",
+  "args": {
+   "before_date": "2025-10-15",
+   "location": "CUTTER"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "find_recurring_signals",
+  "summary": "10 hadisə, ən böyüyü CUTTER 18.2 dəq"
+ },
+ {
   "type": "final",
   "result": {
-   "what_happened": "2025-10-15 tarixində OEE 0.141 səviyyəsinə düşdü. Analiz göstərdi ki, bu, əsasən planlanmamış dayanma vaxtının (EVT-159, EVT-158) 280 dəqiqəyə yüksəlməsi ilə əlaqədardır, bu da mövcudluq (Availability) göstəricisinin kəskin azalmasına səbəb oldu.",
+   "what_happened": "2025-10-15 tarixində OEE 0.141‑ə düşüb, əsasən Availability‑nin 0.161‑ə enməsi ilə. Gün ərzində 292.9 dəqiqə plansız dayanmalar qeydə alınıb. CUTTER‑də baş verən iki böyük mexaniki nasazlıq (EVT-159 276.8 dəq, EVT-158 3.4 dəq) OEE‑nin çöküşünə əsas səbəb oldu. HACKING STATION‑dəki avtomatika nasazlığı (EVT-157 12.7 dəq) isə OEE‑yə az təsir göstərib. CUTTER‑də 2025‑10‑09 və 2025‑10‑14 tarixlərində təkrarlanan siqnallar (find_recurring_signals) erkən xəbərdarlıq kimi qeyd olunub.",
    "causes": [
     {
-     "title": "Artıq planlanmamış dayanmalar",
-     "reasoning": "CUTTER bölməsində 2025-10-15 tarixində qeydə alınan iki planlanmamış dayanma hadisəsi (EVT-159, EVT-158) ümumilikdə 280.2 dəqiqə dayanma yaradır. Bu, bazal median (65 dəq) ilə müqayisədə çox yüksəkdir və mövcudluq (Availability) göstəricisinin aşağı düşməsinə, nəticədə OEE-nin azalmasına gətirib çıxarır.",
+     "title": "CUTTER‑də mexaniki nasazlıq",
+     "reasoning": "CUTTER‑dəki iki böyük plansız dayanma (EVT-159, EVT-158) cəmi 280+ dəqiqə tutaraq Availability‑ni dramatik azaltdı və OEE‑nin əsas zəif komponenti oldu",
      "evidence_ids": [
       "EVT-159",
       "EVT-158"
@@ -41,21 +66,24 @@
      "audit_disagrees": false
     },
     {
-     "title": "Keyfiyyət problemi",
-     "reasoning": "Keyfiyyət göstəricisi (Quality) 0.993 olaraq qalır və bazal median ilə eyni səviyyədədir, buna görə də itirilən kərpic sayı və keyfiyyətlə bağlı digər faktorlarda artım müşahidə olunmadı. Bu səbəbdən keyfiyyət problemi OEE düşüşünə təsir etməyib.",
-     "evidence_ids": [],
+     "title": "HACKING STATION‑də avtomatika nasazlığı",
+     "reasoning": "EVT-157 yalnız 12.7 dəqiqə dayandırma yaratdı, ümumi 292.9 dəqiqə plansız dayanmadan <5 % olduğu üçün OEE‑nin əsas səbəbi deyil",
+     "evidence_ids": [
+      "EVT-157"
+     ],
      "status": "rədd edildi",
      "audit": null,
      "audit_disagrees": false
     }
    ],
    "checklist": [
-    "Konveyer (CUTTER) dayanmalarının kök səbəblərini araşdır və düzəlt",
-    "Planlanmamış dayanma riskini azaltmaq üçün preventive baxım planını yenilə",
-    "Mövcudluq göstəricilərini gündəlik izləmək üçün monitorinq sistemini gücləndir",
-    "Keyfiyyət göstəricilərini eyni səviyyədə saxlamaq üçün mövcud keyfiyyət monitorinqini davam etdir"
+    "Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla",
+    "Elektrik-avtomatika: CUTTER motorunun kontaktor və sensorlarını test et",
+    "Texnoloq: CUTTER kəsim parametrlərini kalibrlə və proqramını yenilə",
+    "Növbə rəisi: CUTTER üçün təmir planını tərtib et və material ehtiyatını yoxla",
+    "Təchizat: Zədələnmiş məftil və konveyer hissələrini ehtiyatla dəyiş"
    ],
-   "responsible": "İstehsalat üzrə menecer",
+   "responsible": "Növbə rəisi",
    "priority": "Təcili"
   }
  }
