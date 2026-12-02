@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 import agent
 from api import app
+from tools import run_tool
 
 c = TestClient(app)
 
@@ -62,3 +63,12 @@ def test_overview_lead_ratio():
     d = {x["date"]: x for x in c.get("/api/overview").json()["days"]}
     lead = d["2025-10-15"]["lead"]
     assert lead["location"] == "Kəsici" and lead["days"] == 6 and isinstance(lead.get("ratio"), float)
+
+
+def test_overview_one_normal_and_one_ratio():
+    j = c.get("/api/overview").json()
+    d = {x["date"]: x for x in j["days"]}
+    assert d["2025-09-22"]["normal"] is None
+    assert d["2025-10-15"]["normal"] == run_tool("compare_with_baseline", {"date": "2025-10-15"})["baseline_median_10d"]
+    lead = d["2025-10-15"]["lead"]  # the lead's ratio is the onset's ratio
+    assert [o["ratio"] for o in j["onsets"] if (o["date"], o["location"]) == (lead["date"], lead["location"])] == [lead["ratio"]]

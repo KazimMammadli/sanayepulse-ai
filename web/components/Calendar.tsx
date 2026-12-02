@@ -43,10 +43,10 @@ export default function Calendar({ days, onsets, selected, onPick }: { days: Day
               if (!d) return <span key={date} className="py-1.5 text-[13px] text-dim/40">{i + 1}</span>;
               const cls = d.red ? "bg-bad/15 text-bad font-semibold" : sig.has(date) ? "bg-warn/20 font-semibold" : "hover:bg-ink/10";
               return <button key={date} onClick={() => { onPick(date); setOpen(false); }} aria-pressed={selected === date}
-                className={`num rounded-full py-1.5 text-[13px] ${cls} ${selected === date ? "!bg-lime ring-2 ring-ink" : ""}`}>{i + 1}</button>;
+                className={`num relative rounded-full py-1.5 text-[13px] ${cls} ${selected === date ? "!bg-lime ring-2 ring-ink" : ""}`}>{i + 1}{sig.has(date) && <i className="absolute right-0.5 top-0.5 h-1.5 w-1.5 rotate-45 bg-warn" />}</button>;
             })}
           </div>
-          <div className="mt-3 flex gap-4 text-[12px] text-dim"><span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span><span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-warn" />Diqqət siqnalı</span></div>
+          <div className="mt-3 flex gap-4 text-[12px] text-dim"><span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span><span><i className="mr-1.5 inline-block h-2 w-2 rotate-45 bg-warn" />Diqqət siqnalı</span></div>
         </div>
       </>}
     </div>

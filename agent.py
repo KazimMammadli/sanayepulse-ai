@@ -5,7 +5,7 @@ from typing import Iterator, Literal
 import pandas as pd
 from pydantic import BaseModel, ValidationError
 
-from detect import lead_time_days, load_events, load_oee, red_days, signal_onsets
+from detect import load_events, load_oee, onset_ratio, red_days, signal_onsets
 from verifier import audit
 from llm import LLMError, chat
 from tools import TOOL_SPECS, run_tool
@@ -21,7 +21,7 @@ SYSTEM = (
     "Özün qərar ver hansı aləti çağırasan. Ən azı iki hipotez qur və ən azı birini alətlə yoxlayıb rədd et. "
     "Rəqəm hesablamırsan, rəqəmləri yalnız alət nəticələrindən götür. `note_az` sahəsini işlət, tərcümə etmə. "
     "Planlı dayanmalar (`type`) səbəb deyil, kontekstdir. Sübut identifikatorlarını (EVT-...) yalnız evidence_ids sahəsində göstər, heç bir mətn sahəsində (what_happened, title, reasoning) EVT- yazma; avadanlıq adlarını alət nəticəsindəki kimi (Azərbaycanca) yaz. "
-    "Yekun nəticədə checklist 3-5 konkret fiziki iş olsun, adlı avadanlıq üzərində, hər biri rol ilə başlasın, məsələn «Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla»; analiz və ya monitorinq tapşırığı yazma. responsible zavod rolu olsun: Mexanik, Elektrik-avtomatika, Texnoloq, Növbə rəisi və ya Təchizat. erkən siqnal alətı həmin günə qədər erkən siqnal tarixləri və ya təkrarlanan dayanmalar göstərirsə, onları «diqqət siqnalı» kimi what_happened-də və ya təsdiqlənmiş səbəbin izahında qeyd et (tarixi və təkrar sayını alətdən götür). Üç çıxış üst-üstə düşməsin: what_happened yalnız günün faktlarıdır (hansı göstərici normaldan nə qədər düşüb, ən böyük dayanma harada və neçə dəqiqə), səbəb və tövsiyə YOXDUR, ən çox 2 qısa cümlə; səbəbin reasoning sahəsi yalnız niyə (sübuta əsaslanan izah), hərəkət tövsiyəsi YOXDUR; checklist yalnız işlərdir. what_happened ən çox ~45 söz, ingilis sözü olmadan; heç bir mətndə (reasoning daxil) alət adı (get_..., find_..., compare_...) yazma; komponentləri Mövcudluq, Performans, Keyfiyyət adlandır (Availability/Performance/Quality yazma); təfərrüatı səbəbin reasoning sahəsinə yaz. «unplanned» əvəzinə «plansız» yaz. Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
+    "Yekun nəticədə checklist 3-5 konkret YOXLAMA olsun (yalnız «yoxla», «test et», «ölç» tipli baxış işləri), adlı avadanlıq üzərində, hər biri rol ilə başlasın, məsələn «Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla»; sifariş, dəyişdirmə, izah, planlaşdırma, analiz və ya monitorinq işlərini checklist-ə yazma, belə lazımi iş varsa səbəbin reasoning sahəsində bir cümlə ilə qeyd et. responsible zavod rolu olsun: Mexanik, Elektrik-avtomatika, Texnoloq, Növbə rəisi və ya Təchizat. təkrarlanan dayanmaları axtaran alət həmin günə qədər diqqət siqnalı tarixləri və ya təkrar dayanmalar göstərirsə, onları «diqqət siqnalı» kimi what_happened-də və ya təsdiqlənmiş səbəbin izahında qeyd et (tarixi və təkrar sayını alətdən götür). Üç çıxış üst-üstə düşməsin: what_happened yalnız günün faktlarıdır (hansı göstərici normaldan nə qədər düşüb, ən böyük dayanma harada və neçə dəqiqə), səbəb və tövsiyə YOXDUR, ən çox 2 qısa cümlə; səbəbin reasoning sahəsi yalnız niyə (sübuta əsaslanan izah), yoxlama siyahısındakı işləri təkrarlama; checklist yalnız yoxlamalardır. what_happened ən çox ~45 söz, ingilis sözü olmadan; heç bir mətndə (reasoning daxil) alət adı (get_..., find_..., compare_...) yazma; komponentləri Mövcudluq, Performans, Keyfiyyət adlandır (Availability/Performance/Quality yazma); təfərrüatı səbəbin reasoning sahəsinə yaz. «unplanned» əvəzinə «plansız» yaz. Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
 
 
 class Cause(BaseModel):
@@ -79,7 +79,7 @@ def _summary(name: str, res: dict) -> str:
     if not ev:
         return "Hadisə tapılmadı"
     top = max(ev, key=lambda e: e["minutes"])
-    return f"{len(ev)} hadisə, ən böyüyü {top['location'] or 'naməlum'} {top['minutes']} dəq"
+    return f"{len(ev)} hadisə, ən böyüyü {top['location'] or 'naməlum'} {round(top['minutes'])} dəq"
 
 
 def _tool_rounds(messages, seen: dict, rounds: int = MAX_ROUNDS) -> Iterator[dict]:
@@ -215,10 +215,8 @@ def morning_brief(as_of: str) -> dict:
     alerts = []
     for _, r in red_days(oee).iterrows():
         if lo <= r.date <= end:
-            leads = {l: lead_time_days(on, l, r.date) for l in on.location.unique()}
             alerts.append({"kind": "red_day", "date": r.date.strftime("%Y-%m-%d"), "oee": round(float(r.OEE), 3),
-                           "drop": round(float(r["drop"]), 3),
-                           "erken_xeberdarliq_gun": [{"location": l, "days": d} for l, d in leads.items() if d is not None]})
+                           "drop": round(float(r["drop"]), 3)})
     for _, r in on[(on.date >= lo) & (on.date <= end)].iterrows():
         alerts.append({"kind": "signal", "date": r.date.strftime("%Y-%m-%d"), "location": r.location, "last7": r.last7})
     alerts.sort(key=lambda a: a["date"])
@@ -230,10 +228,10 @@ def morning_brief(as_of: str) -> dict:
         nxt = reds[(reds > r.date) & (reds <= end)]
         sig.append({"date": r.date.strftime("%Y-%m-%d"), "location": r.location,
                     "lead_days": int((nxt.min() - r.date).days) if len(nxt) else None,
-                    "ratio": round(float(r.last7 / r.baseline_weekly), 1) if r.baseline_weekly > 0 else None})
+                    "ratio": onset_ratio(r)})
     facts = {"red_day": bool((reds == end).any()), "oee": k["today"]["OEE"], "baseline_oee": k["baseline_median_10d"]["OEE"],
              "weakest_component": {"Availability": "Mövcudluq", "Performance": "Performans", "Quality": "Keyfiyyət"}[k["weakest_component"]],
-             "top_stops": [{"location": e["location"], "minutes": e["minutes"], "note_az": e["note_az"]} for e in stops],
+             "top_stops": [{"location": e["location"], "minutes": round(e["minutes"]), "note_az": e["note_az"]} for e in stops],
              "signals": sig}
     d = (facts["oee"] - facts["baseline_oee"]) * 100
     facts["oee_line"] = f"OEE {facts['oee'] * 100:.1f}% (normal {facts['baseline_oee'] * 100:.1f}%, {d:+.1f} p.p.)".replace("-", "−")

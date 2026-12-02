@@ -33,6 +33,15 @@ def get_kpi(start_date, end_date):
     return {"days": [{"date": r.date.strftime("%Y-%m-%d"), **_day(r)} for _, r in o.iterrows()]}
 
 
+def baseline(o, i):
+    """Median of the 10 days before row i (the day's "normal")."""
+    prev = o.iloc[max(0, i - 10):i]
+    base = {k: round(float(prev[k].median()), 3) for k in KPIS}
+    base["unplanned_stop_min"] = round(float(prev.unplanned_stop_min.median()), 1)
+    base["lost_bricks"] = round(float(prev.apply(_lost, axis=1).median()))
+    return base
+
+
 def compare_with_baseline(date):
     o = load_oee().reset_index(drop=True)
     i = o.index[o.date == date]
@@ -40,9 +49,7 @@ def compare_with_baseline(date):
         raise ValueError("no OEE data for this date")
     i = i[0]
     today = _day(o.loc[i])
-    base = {k: round(float(v), 3) for k, v in o.loc[max(0, i - 10):i - 1].median(numeric_only=True).items() if k in KPIS}
-    base["unplanned_stop_min"] = round(float(o.loc[max(0, i - 10):i - 1].unplanned_stop_min.median()), 1)
-    base["lost_bricks"] = round(float(o.loc[max(0, i - 10):i - 1].apply(_lost, axis=1).median()))
+    base = baseline(o, i)
     weakest = max(KPIS[1:], key=lambda k: base[k] - today[k])
     return {"date": date, "today": today, "baseline_median_10d": base, "weakest_component": weakest}
 
@@ -85,7 +92,7 @@ TOOL_SPECS = [
           {"date": _D}, ["date"]),
     _spec("get_downtime_events", "Günün planlaşdırılmamış və OEE-yə daxil planlı dayanmaları (dəqiqəyə görə azalan, ən çox 25).",
           {"date": _D, "location": _L}, ["date"]),
-    _spec("find_recurring_signals", "Verilən tarixdən əvvəlki günlərdə avadanlıq yerində təkrarlanan dayanmalar və erkən siqnal tarixləri.",
+    _spec("find_recurring_signals", "Verilən tarixdən əvvəlki günlərdə avadanlıq yerində təkrarlanan dayanmalar və diqqət siqnalı tarixləri.",
           {"location": _L, "before_date": _D, "days": {"type": "integer", "description": "Neçə gün geriyə baxılsın, standart 14"}},
           ["location", "before_date"]),
 ]

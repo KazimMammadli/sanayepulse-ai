@@ -7,8 +7,8 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 import agent
-from detect import lead_time_days, load_events, load_oee, red_days, signal_onsets
-from tools import _lost
+from detect import lead_time_days, load_events, load_oee, onset_ratio, red_days, signal_onsets
+from tools import _lost, baseline
 
 SOURCE = "Data: P. Ntoas, University of Cyprus / Kakoyiannis Bricks Ltd — zenodo.org/records/17855209 (CC BY 4.0)"
 ERR = {"type": "error", "message": "Gözlənilməz xəta baş verdi. Yenidən cəhd edin."}
@@ -38,10 +38,7 @@ def _lead(r, ev, on):
         return None
     day = r.date - pd.Timedelta(days=d)
     o = on[(on.location == loc) & (on.date == day)].iloc[0]
-    out = {"days": d, "location": loc, "date": day.strftime("%Y-%m-%d")}
-    if o.baseline_weekly > 0:
-        out["ratio"] = round(float(o.last7 / o.baseline_weekly), 1)
-    return out
+    return {"days": d, "location": loc, "date": day.strftime("%Y-%m-%d"), "ratio": onset_ratio(o)}
 
 
 @app.get("/api/overview")
@@ -50,14 +47,14 @@ def overview():
     red, on = red_days(oee), signal_onsets(ev, oee)
     reds = set(red.date)
     days = []
-    for _, o in oee.iterrows():
+    for i, o in oee.iterrows():
         d = {"date": o.date.strftime("%Y-%m-%d"), **{k: round(float(o[k]), 3) for k in ["OEE", "Availability", "Performance", "Quality"]},
-             "lost_bricks": _lost(o), "red": o.date in reds}
+             "lost_bricks": _lost(o), "normal": baseline(oee, i) if i else None, "red": o.date in reds}
         if d["red"]:
             d["lead"] = _lead(o, ev, on)
         days.append(d)
     return {"days": days, "red_days": [d["date"] for d in days if d["red"]],
-            "onsets": [{"date": r.date.strftime("%Y-%m-%d"), "location": r.location, "last7": int(r.last7)} for _, r in on.iterrows()],
+            "onsets": [{"date": r.date.strftime("%Y-%m-%d"), "location": r.location, "last7": int(r.last7), "ratio": onset_ratio(r)} for _, r in on.iterrows()],
             "source": SOURCE}
 
 

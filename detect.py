@@ -84,6 +84,11 @@ def signal_onsets(events, oee):
     return pd.DataFrame(rows, columns=["date", "location", "last7", "baseline_weekly"])
 
 
+def onset_ratio(r):
+    """Last 7 days vs the location's usual weekly count; None when it had no baseline."""
+    return round(float(r.last7 / r.baseline_weekly), 1) if r.baseline_weekly > 0 else None
+
+
 def lead_time_days(onsets, location, red_date, lookback=14):
     o = onsets[(onsets.location == location) & (onsets.date >= red_date - pd.Timedelta(days=lookback))
                & (onsets.date < red_date)]

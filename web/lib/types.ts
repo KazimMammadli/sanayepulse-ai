@@ -1,10 +1,12 @@
 export type Day = {
   date: string; OEE: number; Availability: number; Performance: number; Quality: number;
   lost_bricks: number; red: boolean;
-  // Task 5 must add this to /api/overview per red day (null/absent when no early signal)
-  lead?: { days: number; location: string; date: string; ratio?: number } | null;
+  // "normal" = median of the 10 days before (null on the first day): the single source for tiles and brief
+  normal?: { OEE: number; Availability: number; Performance: number; Quality: number; lost_bricks: number } | null;
+  // earliest attention signal within 14 days before a red day (null/absent when none)
+  lead?: { days: number; location: string; date: string; ratio?: number | null } | null;
 };
-export type Onset = { date: string; location: string; last7: number };
+export type Onset = { date: string; location: string; last7: number; ratio?: number | null };
 export type Overview = { days: Day[]; red_days: string[]; onsets: Onset[]; source: string };
 export type Cause = {
   title: string; reasoning: string; evidence_ids: string[];

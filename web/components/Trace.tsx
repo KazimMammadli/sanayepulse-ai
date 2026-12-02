@@ -1,10 +1,10 @@
 "use client";
 import type { Step } from "@/lib/types";
-import { ErrorBox, Title } from "./ui";
+import { ErrorBox, Title, whole } from "./ui";
 
 const AUDIT = <span className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-[13px] font-semibold text-lime"><i className="h-1.5 w-1.5 rounded-full bg-lime" />Müstəqil yoxlama (HAL-X)</span>;
 const human = (name: string, loc?: string) => ({
-  compare_with_baseline: "Göstəricilər adi günlərlə müqayisə edilir",
+  compare_with_baseline: "Göstəricilər normalla (son 10 gün) müqayisə edilir",
   get_kpi: "Son günlərin göstəricilərinə baxılır",
   get_downtime_events: "Günün dayanma jurnalı oxunur",
   find_recurring_signals: `${loc ?? "Xətt"}: son 2 həftədə təkrarlanan problemlər axtarılır`,
@@ -23,9 +23,9 @@ export default function Trace({ steps, running }: { steps: Step[]; running: bool
           if (s.type === "error") return <li key={i}><ErrorBox>{String(s.message ?? "Naməlum xəta")}</ErrorBox></li>;
           const hx = String(s.name ?? "").startsWith("HAL-X");
           if (hx && s.type === "tool_call" && steps[i + 1]?.type === "tool_result") return null;
-          if (hx) return <li key={i} className="step-in">{AUDIT}{s.type === "tool_result" && <div className="mt-1 text-[13px] text-dim">{String(s.summary ?? "")}</div>}</li>;
+          if (hx) return <li key={i} className="step-in">{AUDIT}{s.type === "tool_result" && <div className="mt-1 text-[13px] text-dim">{whole(String(s.summary ?? ""))}</div>}</li>;
           if (s.type === "tool_call") return <li key={i} className="step-in font-medium">{human(String(s.name), s.args?.location)}</li>;
-          if (s.type === "tool_result") return <li key={i} className="step-in -mt-2 text-[13px] text-dim">{String(s.summary ?? s.result ?? "")}</li>;
+          if (s.type === "tool_result") return <li key={i} className="step-in -mt-2 text-[13px] text-dim">{whole(String(s.summary ?? s.result ?? ""))}</li>;
           if (s.type === "final") return <li key={i} className="step-in space-y-2">
             {!steps.some((x) => String(x.name ?? "").startsWith("HAL-X")) && s.result?.causes?.some((c: { audit: number | null }) => c.audit != null) && AUDIT}
             <div className="font-semibold">Hesabat hazırdır</div></li>;

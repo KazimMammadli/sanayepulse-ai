@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { chat } from "@/lib/api";
 import type { Step } from "@/lib/types";
-import { clean, Evidence, ErrorBox } from "./ui";
+import { clean, Evidence, ErrorBox, shortDate } from "./ui";
 
 type Msg = { role: "user" | "assistant"; text: string; ids?: string[]; error?: boolean };
 
@@ -40,7 +40,7 @@ export default function Chat({ date }: { date: string }) {
       {open && (
         <section role="dialog" aria-label="Sİ köməkçi" className="card fixed bottom-24 right-6 z-50 flex h-[520px] max-h-[calc(100vh-7rem)] w-[380px] max-w-[calc(100vw-3rem)] flex-col !p-0 shadow-[0_28px_56px_-20px_rgba(12,12,13,.55)]">
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-            <h2 className="disp text-xl font-semibold">Sİ köməkçi <span className="label ml-1">{date}</span></h2>
+            <h2 className="disp text-xl font-semibold">Sİ köməkçi <span className="label ml-1">{shortDate(date)}</span></h2>
             <button onClick={() => setOpen(false)} aria-label="Bağla" className="grid h-8 w-8 place-items-center rounded-full border border-line-2 hover:bg-lime">✕</button>
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">

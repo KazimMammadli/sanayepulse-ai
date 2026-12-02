@@ -9,21 +9,21 @@ import Report from "@/components/Report";
 import Trace from "@/components/Trace";
 import { ErrorBox, shortDate } from "@/components/ui";
 import { getOverview, investigate } from "@/lib/api";
-import type { Onset, Overview, Result, Step } from "@/lib/types";
+import type { Overview, Result, Step } from "@/lib/types";
 
 const CREDIT = "Data: P. Ntoas, University of Cyprus / Kakoyiannis Bricks Ltd — zenodo.org/records/17855209 (CC BY 4.0)";
 
 function Risk({ ov, sel }: { ov: Overview | null; sel: string }) {
   if (!ov || !sel) return null;
   const from = new Date(new Date(sel + "T12:00:00Z").getTime() - 6 * 864e5).toISOString().slice(0, 10);
-  const ratioOf = (d: string, loc: string) => ov.days.find((x) => x.lead?.date === d && x.lead.location === loc)?.lead?.ratio;
-  const o0 = ov.onsets.filter((x) => x.date >= from && x.date <= sel).sort((a, b) => b.date.localeCompare(a.date))[0] as Onset | undefined;
-  const o = o0 && { ...o0, ratio: ratioOf(o0.date, o0.location) };
+  // a red day shows the signal the API ties to it (same location/date/ratio as the lead); otherwise the latest signal of the last 7 days
+  const o: { date: string; location: string; ratio?: number | null } | undefined = ov.days.find((x) => x.date === sel)?.lead
+    ?? ov.onsets.filter((x) => x.date >= from && x.date <= sel).sort((a, b) => b.date.localeCompare(a.date))[0];
   if (!o) return <p className="mb-4 rounded-[10px] border border-line px-4 py-3 text-[15px] text-dim">Aktiv diqqət siqnalı yoxdur</p>;
   return (
     <div className="mb-4 rounded-[10px] border border-warn bg-warn/10 px-4 py-3 text-[15px]">
-      <div className="font-semibold">⚠ Diqqət siqnalı · {o.location}</div>
-      <p className="mt-1 leading-normal">Son 7 gündə təkrarlanan kiçik dayanmalar normadan {o.ratio ? <b>{o.ratio}× </b> : ""}çoxdur.</p>
+      <div className="font-semibold">⚠ Diqqət siqnalı · {o.location} · <span className="num whitespace-nowrap">{shortDate(o.date)}</span></div>
+      <p className="mt-1 leading-normal">O gün son 7 gündə təkrarlanan kiçik dayanmalar normadan {o.ratio ? <b>{o.ratio.toFixed(1)}× </b> : "xeyli "}çox idi.</p>
       <p className="mt-1 text-dim">Tövsiyə: bu avadanlığa ilk növbədə baxış keçirin.</p>
     </div>
   );
@@ -62,7 +62,7 @@ export default function Home() {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="min-w-0 space-y-5 lg:col-span-8">
           {ov && <OeeChart days={ov.days} onsets={ov.onsets} selected={sel} onPick={pick} />}
-          {ov && <DayPanel day={selDay} days={ov.days} running={running} onRun={run} />}
+          {ov && <DayPanel day={selDay} running={running} onRun={run} />}
           <div className="pt-3">
             <h2 className="disp text-3xl font-semibold">Dərin araşdırma: {shortDate(sel)} niyə pisləşdi?</h2>
             <p className="label mt-2">Seçilmiş gün üzrə Sİ araşdırması</p>

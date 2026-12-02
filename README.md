@@ -10,7 +10,7 @@ Bu, zavod göstəricisinin (OEE) pisləşməsini özü aşkarlayan bir Sİ agent
 2. **Agent (Groq `openai/gpt-oss-120b`, tool calling).** Agentin 4 aləti var və hamısı yalnız oxuyur. Hansı aləti çağıracağına agent özü qərar verir, hipotezləri təsdiq və ya rədd edir. Bütün rəqəmləri Python hesablayır. Sübut kimi göstərilən hər ID Python tərəfindən yoxlanılır. Groq limitə düşəndə sistem əvvəl digər açarlara, sonra ehtiyat modellərə keçir.
 3. **Müstəqil auditor (HAL-X THX-02).** Bu, Azərbaycan istehsalı olan qərar modelidir. LLM-in irəli sürdüyü hər səbəbin sübutla dəstəklənib-dəstəklənmədiyini ayrıca qiymətləndirir. Bal yalnız nişan kimi göstərilir, rədd edilmiş səbəblər yoxlanmır.
 4. **Operator qeydləri.** Yunanca operator qeydləri əvvəlcədən, sahə lüğəti ilə Azərbaycan dilinə tərcümə olunub (`data/notes_az.csv`).
-5. **UI (Next.js).** UI bunları göstərir: OEE qrafiki və təqvim, sabit paneldə səhər brifinqi (diqqət siqnalı və yaxşı gedənlərlə birlikdə), dərin araşdırma (Sİ-nin addımları, 3 cavab, Work Order .md formatında yükləmək olur) və üzən Sİ köməkçi (chat).
+5. **UI (Next.js).** UI bunları göstərir: OEE qrafiki və təqvim, sabit paneldə gündəlik vəziyyət (diqqət siqnalı və yaxşı gedənlərlə birlikdə), dərin araşdırma (Sİ-nin addımları, 3 cavab, iş tapşırığını çap dialoqundan PDF kimi saxlamaq olur) və üzən Sİ köməkçi (chat).
 
 ## İşə salmaq
 

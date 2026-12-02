@@ -128,6 +128,7 @@ def test_brief_facts_for_crash_day(monkeypatch):
     assert len(f["top_stops"]) == 2 and f["top_stops"][0]["minutes"] >= f["top_stops"][1]["minutes"]
     assert all({"location", "minutes", "note_az"} <= set(s) for s in f["top_stops"])
     assert all({"date", "location", "lead_days"} <= set(s) for s in f["signals"])
+    assert "277 dəq" in f["stops_line"] and "276" not in f["stops_line"]  # whole minutes, like the evidence rows
 
 
 def test_what_happened_has_no_unplanned(monkeypatch, tmp_path):
@@ -165,3 +166,4 @@ def test_clean_prose():
 
 def test_prompt_separates_outputs():
     assert "səbəb və tövsiyə YOXDUR" in agent.SYSTEM and "heç bir mətn sahəsində" in agent.SYSTEM
+    assert "checklist 3-5 konkret YOXLAMA" in agent.SYSTEM and "checklist-ə yazma" in agent.SYSTEM  # checks only

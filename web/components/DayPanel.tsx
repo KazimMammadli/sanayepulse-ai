@@ -1,20 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Day } from "@/lib/types";
-import { median, pct, shortDate, Title } from "./ui";
+import { pct, pp, shortDate, Title } from "./ui";
 
 const KEYS = ["OEE", "Availability", "Performance", "Quality"] as const;
 const NAME = { OEE: "Ümumi səmərəlilik (OEE)", Availability: "Mövcudluq", Performance: "Performans", Quality: "Keyfiyyət" };
 
-export default function DayPanel({ day, days, running, onRun }: { day?: Day; days: Day[]; running: boolean; onRun: () => void }) {
+export default function DayPanel({ day, running, onRun }: { day?: Day; running: boolean; onRun: () => void }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!day) return <section className="card p-6 text-[15px] text-dim">Qrafikdən gün seçin.</section>;
-  const prev = days.filter((d) => d.date < day.date).slice(-10); // same "normal" as the brief: median of the previous 10 days
-  const avg = (f: (d: Day) => number) => median(prev.map(f));
+  const n = day.normal; // "normal" = median of the previous 10 days, computed once by the API (the brief uses the same numbers)
   const tiles = [
-    ...KEYS.map((k) => ({ label: NAME[k], v: day[k], base: avg((d) => d[k]), fmt: pct, rel: false })),
-    { label: "Potensial itki (kərpic)", v: day.lost_bricks, base: avg((d) => d.lost_bricks), fmt: (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "), rel: true },
+    ...KEYS.map((k) => ({ label: NAME[k], v: day[k], base: n?.[k], fmt: pct, rel: false })),
+    { label: "Potensial itki (kərpic)", v: day.lost_bricks, base: n?.lost_bricks, fmt: (x: number) => Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "), rel: true },
   ];
   return (
     <section className="card p-6">
@@ -27,15 +26,15 @@ export default function DayPanel({ day, days, running, onRun }: { day?: Day; day
       </Title>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         {tiles.map((t) => {
-          const diff = t.rel ? (t.v - t.base) / (t.base || 1) * 100 : (t.v - t.base) * 100;
-          const worse = t.rel ? diff > 0 : diff < 0;
+          const b = t.base;
+          const worse = b != null && (t.rel ? t.v > b : t.v < b);
           return (
             <div key={t.label} className="rounded-[10px] border border-line bg-ink/5 p-4">
               <div className="label min-h-8">{t.label}</div>
               <div className="disp mt-2 text-5xl font-semibold">{t.fmt(t.v)}</div>
-              <div className={`mt-1 text-[13px] ${worse ? "font-medium text-fg" : "text-dim"}`}>
-                {t.rel ? `adi gündən ${(t.v / (t.base || 1)).toFixed(1)}× çox` : `adi gündə ${pct(t.base)}`}
-              </div>
+              {b != null && <div title="Əvvəlki 10 günün medianı" className={`mt-1 text-[13px] ${worse ? "font-medium text-fg" : "text-dim"}`}>
+                normal {t.fmt(b)} · {t.rel ? (t.v > b ? `${(t.v / b).toFixed(1)}× çox` : "normaldan az") : pp(t.v, b)}
+              </div>}
             </div>
           );
         })}

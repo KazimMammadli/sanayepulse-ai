@@ -3,17 +3,22 @@ import { useEffect, useState } from "react";
 import { getEvents } from "@/lib/api";
 import type { EventRow } from "@/lib/types";
 
-export const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-export const pct = (v: number) => `${(v * 100).toFixed(v < 0.995 ? 1 : 0)}%`;
+export const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
+export const pp = (v: number, m: number) => `${v >= m ? "+" : "−"}${Math.abs((v - m) * 100).toFixed(1)} faiz bəndi`;
+// one convention for durations in text: whole minutes
+export const whole = (t: string) => t.replace(/(\d+(?:[.,]\d+)?)(\s*dəq)/g, (_, n, u) => Math.round(parseFloat(n.replace(",", "."))) + u);
 
-// AI prose for managers: drop event ids (with their brackets) and English KPI words.
-export const clean = (t: string) => t
+// AI prose for managers: drop event ids (with their brackets), English KPI words, long dates; one wording for (un)planned.
+export const clean = (t: string) => whole(t
+  .replace(/(\d{4})[-\u2010-\u2015](\d{2})[-\u2010-\u2015](\d{2})(?![-\u2010-\u2015]\d)/g, (_, y, m, d) => shortDate(`${y}-${m}-${d}`))
+  .replace(/planla(?:nma|şdırılma)mış/gi, (m) => (m[0] === "P" ? "Plansız" : "plansız"))
+  .replace(/planlaşdırılmış/gi, (m) => (m[0] === "P" ? "Planlı" : "planlı"))
   .replace(/(^|[.!?]\s+)EVT-\d+\s+(?:ilə\s+)?(\S)/g, (_, p, c) => p + c.toLocaleUpperCase("az"))
   .replace(/\s*[(\[]\s*(?:EVT-\d+\s*[,;и]?\s*)+[)\]]/g, "")
   .replace(/\s*\bEVT-\d+\b/g, "")
   .replace(/(^|[.!?]\s+)find_recurring_signals/gi, "$1Təkrar problem axtarışı").replace(/find_recurring_signals/gi, "təkrar problem axtarışı")
   .replace(/\bAvailability\b/g, "Mövcudluq").replace(/\bPerformance\b/g, "Performans").replace(/\bQuality\b/g, "Keyfiyyət").replace(/\bunplanned\b/gi, "plansız")
-  .replace(/\s+([,.;:])/g, "$1").replace(/ {2,}/g, " ").trim();
+  .replace(/\s+([,.;:])/g, "$1").replace(/ {2,}/g, " ").trim());
 
 export function ErrorBox({ children }: { children: React.ReactNode }) {
   return (
@@ -55,7 +60,7 @@ export function Evidence({ ids }: { ids: string[] }) {
         const main = e && (!empty(e.note_az) ? e.note_az : e.note);
         const orig = e && !empty(e.note) && e.note !== main ? e.note : "";
         return (
-          <li key={id} title={id} className="rounded-[10px] border border-line bg-ink/5 px-3 py-2 text-[13px]">
+          <li key={id} className="rounded-[10px] border border-line bg-ink/5 px-3 py-2 text-[13px]">
             <span className="label !text-[11px]">Jurnal qeydi</span>
             {e && !empty(e.location) && <span className="ml-2 font-medium">{e.location}</span>}
             {e && <span className="ml-2 text-dim">{Math.round(e.minutes)} dəq</span>}
