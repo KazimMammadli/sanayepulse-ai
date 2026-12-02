@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import OeeChart from "@/components/OeeChart";
 import Report from "@/components/Report";
 import Trace from "@/components/Trace";
-import { ErrorBox } from "@/components/ui";
+import { ErrorBox, shortDate } from "@/components/ui";
 import { getOverview, investigate } from "@/lib/api";
 import type { Onset, Overview, Result, Step } from "@/lib/types";
 
@@ -16,7 +16,9 @@ const CREDIT = "Data: P. Ntoas, University of Cyprus / Kakoyiannis Bricks Ltd �
 function Risk({ ov, sel }: { ov: Overview | null; sel: string }) {
   if (!ov || !sel) return null;
   const from = new Date(new Date(sel + "T12:00:00Z").getTime() - 6 * 864e5).toISOString().slice(0, 10);
-  const o = ov.onsets.filter((x) => x.date >= from && x.date <= sel).sort((a, b) => b.date.localeCompare(a.date))[0] as (Onset & { ratio?: number }) | undefined;
+  const ratioOf = (d: string, loc: string) => ov.days.find((x) => x.lead?.date === d && x.lead.location === loc)?.lead?.ratio;
+  const o0 = ov.onsets.filter((x) => x.date >= from && x.date <= sel).sort((a, b) => b.date.localeCompare(a.date))[0] as Onset | undefined;
+  const o = o0 && { ...o0, ratio: ratioOf(o0.date, o0.location) };
   if (!o) return <p className="mb-4 rounded-[10px] border border-line px-4 py-3 text-[15px] text-dim">Aktiv diqqət siqnalı yoxdur</p>;
   return (
     <div className="mb-4 rounded-[10px] border border-warn bg-warn/10 px-4 py-3 text-[15px]">
@@ -27,14 +29,6 @@ function Risk({ ov, sel }: { ov: Overview | null; sel: string }) {
   );
 }
 
-
-// selected day + 1 working day (skips weekend)
-const briefDay = (d: string) => {
-  if (!d) return undefined;
-  const t = new Date(d + "T12:00:00Z");
-  do t.setUTCDate(t.getUTCDate() + 1); while ([0, 6].includes(t.getUTCDay()));
-  return t.toISOString().slice(0, 10);
-};
 
 export default function Home() {
   const [ov, setOv] = useState<Overview | null>(null);
@@ -47,7 +41,7 @@ export default function Home() {
 
   useEffect(() => {
     getOverview().then((o) => { setOv(o); setSel(o.red_days.includes("2025-10-15") ? "2025-10-15" : o.red_days.at(-1) ?? o.days.at(-1)?.date ?? ""); })
-      .catch(() => setErr("API ilə əlaqə qurulmadı. Serverin işlədiyini yoxlayın (uvicorn api:app --port 8000)."));
+      .catch(() => setErr("Serverlə əlaqə yoxdur. Serverin işlədiyini yoxlayın."));
     return () => stop.current();
   }, []);
 
@@ -70,7 +64,7 @@ export default function Home() {
           {ov && <OeeChart days={ov.days} onsets={ov.onsets} selected={sel} onPick={pick} />}
           {ov && <DayPanel day={selDay} days={ov.days} running={running} onRun={run} />}
           <div className="pt-3">
-            <h2 className="disp text-3xl font-semibold">Dərin araşdırma: {sel} niyə pisləşdi?</h2>
+            <h2 className="disp text-3xl font-semibold">Dərin araşdırma: {shortDate(sel)} niyə pisləşdi?</h2>
             <p className="label mt-2">Seçilmiş gün üzrə Sİ araşdırması</p>
           </div>
           <div className="grid items-start gap-5 xl:grid-cols-5">
@@ -78,7 +72,7 @@ export default function Home() {
             <div className="xl:col-span-3"><Report date={sel} r={result} /></div>
           </div>
         </div>
-        <div className="lg:col-span-4"><Brief asOf={briefDay(sel)} risk={<Risk ov={ov} sel={sel} />} /></div>
+        <div className="lg:col-span-4"><Brief asOf={sel || undefined} days={ov?.days} risk={<Risk ov={ov} sel={sel} />} /></div>
         <Chat date={sel} />
       </div>
       <footer className="mt-10 border-t border-line pt-4 text-[13px] text-dim">{ov?.source ?? CREDIT}</footer>

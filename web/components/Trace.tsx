@@ -13,7 +13,7 @@ const human = (name: string, loc?: string) => ({
 export default function Trace({ steps, running }: { steps: Step[]; running: boolean }) {
   return (
     <section className="card p-6">
-      <Title right={running ? <span className="label flex items-center gap-1.5 !text-ink"><i className="live h-2 w-2 rounded-full bg-lime ring-1 ring-ink" />canlı</span> : null}>Sİ necə araşdırdı</Title>
+      <Title right={running ? <span className="label">Araşdırma gedir…</span> : null}>Sİ necə araşdırdı</Title>
       <ol className="space-y-3 text-[15px]">
         {steps.filter((s, i) => { // the agent sometimes repeats a call: show each once
           if (s.type !== "tool_call" && s.type !== "tool_result") return true;

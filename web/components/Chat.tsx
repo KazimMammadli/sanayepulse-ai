@@ -6,6 +6,7 @@ import { clean, Evidence, ErrorBox } from "./ui";
 
 type Msg = { role: "user" | "assistant"; text: string; ids?: string[]; error?: boolean };
 
+const UNAVAILABLE = "Cavab hazırda əlçatmazdır, bir az sonra yenidən cəhd edin.";
 const SUGGEST = ["Bu kəsici əvvəl də xarab olubmu?", "Nəyi birinci yoxlamalıyıq?", "Bu ay ən çox harada dayanma olub?"];
 
 export default function Chat({ date }: { date: string }) {
@@ -21,7 +22,7 @@ export default function Chat({ date }: { date: string }) {
     const history = msgs.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.text }));
     setMsgs((m) => [...m, { role: "user", text: question }]); setQ(""); setBusy(true);
     cancel.current = chat(date, question, history, (s: Step) => {
-      if (s.type === "answer") setMsgs((m) => [...m, { role: "assistant", text: String(s.text ?? s.answer ?? s.content ?? ""), ids: s.evidence_ids ?? [] }]);
+      if (s.type === "answer") setMsgs((m) => [...m, { role: "assistant", text: String(s.text ?? s.answer ?? s.content ?? "").trim() || UNAVAILABLE, ids: s.evidence_ids ?? [] }]);
       else if (s.type === "error") setMsgs((m) => [...m, { role: "assistant", text: String(s.message ?? "Naməlum xəta"), error: true }]);
     }, () => setBusy(false));
   };

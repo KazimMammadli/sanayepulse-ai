@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { getEvents } from "@/lib/api";
 import type { EventRow } from "@/lib/types";
 
+export const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 export const pct = (v: number) => `${(v * 100).toFixed(v < 0.995 ? 1 : 0)}%`;
 
 // AI prose for managers: drop event ids (with their brackets) and English KPI words.
@@ -22,10 +23,13 @@ export function ErrorBox({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Title({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+const MON = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avq", "sen", "okt", "noy", "dek"];
+export const shortDate = (d: string) => (d ? `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}` : "");
+
+export function Title({ children, right, nowrap }: { children: React.ReactNode; right?: React.ReactNode; nowrap?: boolean }) {
   return (
     <div className="mb-4 flex min-h-9 items-center justify-between gap-3">
-      <h2 className="disp text-xl font-semibold">{children}</h2>
+      <h2 className={`disp text-xl font-semibold ${nowrap ? "whitespace-nowrap" : ""}`}>{children}</h2>
       {right}
     </div>
   );

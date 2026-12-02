@@ -4,8 +4,9 @@ import type { EventRow, Overview, Step } from "./types";
 export const API = process.env.NEXT_PUBLIC_API ?? "http://localhost:8000";
 const MOCK = process.env.NEXT_PUBLIC_MOCK === "1";
 
+const NO_SERVER = "Serverlə əlaqə yoxdur";
 const get = async <T,>(path: string): Promise<T> => {
-  const r = await fetch(API + path);
+  const r = await fetch(API + path).catch(() => { throw new Error(NO_SERVER); });
   if (!r.ok) throw new Error(`Server cavabı: ${r.status}`);
   return r.json();
 };
@@ -34,13 +35,15 @@ export function investigate(date: string, onStep: (s: Step) => void, onEnd: () =
   const finish = () => { if (!done) { done = true; es.close(); onEnd(); } };
   es.onmessage = (e) => { try { onStep(JSON.parse(e.data)); } catch { onStep(errStep("Cavab oxunmadı")); } };
   es.addEventListener("end", finish);
-  es.onerror = () => { if (!done) onStep(errStep("API ilə əlaqə kəsildi")); finish(); };
+  es.onerror = () => { if (!done) onStep(errStep(NO_SERVER)); finish(); };
   return () => { done = true; es.close(); };
 }
 
 export function chat(date: string, question: string, history: unknown[], onStep: (s: Step) => void, onEnd: () => void): () => void {
   if (MOCK) return mockChat(onStep, onEnd);
   const ctl = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; ctl.abort(); }, 25000);
   (async () => {
     try {
       const r = await fetch(`${API}/api/chat`, {
@@ -62,9 +65,11 @@ export function chat(date: string, question: string, history: unknown[], onStep:
         }
       }
     } catch (e) {
-      if (!ctl.signal.aborted) onStep(errStep("API ilə əlaqə qurula bilmədi"));
+      if (timedOut) onStep(errStep("Cavab hazırda əlçatmazdır, bir az sonra yenidən cəhd edin."));
+      else if (!ctl.signal.aborted) onStep(errStep(NO_SERVER));
     }
+    clearTimeout(timer);
     onEnd();
   })();
-  return () => ctl.abort();
+  return () => { clearTimeout(timer); ctl.abort(); };
 }

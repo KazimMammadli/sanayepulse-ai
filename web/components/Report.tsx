@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Result } from "@/lib/types";
 import { clean, Evidence, Title } from "./ui";
 
@@ -9,7 +9,7 @@ const PRIO = { "Təcili": "border-ink bg-lime text-ink font-semibold", "Planlı"
 function markdown(date: string, r: Result) {
   return [
     `# İş order: ${date}`, "", `**Prioritet:** ${r.priority}`, `**Məsul:** ${r.responsible}`, "",
-    "## Nə baş verdi?", r.what_happened, "", "## Yoxlama siyahısı", ...r.checklist.map((c) => `- [ ] ${c}`), "",
+    "## Nə baş verdi?", clean(r.what_happened), "", "## Yoxlama siyahısı", ...r.checklist.map((c) => `- [ ] ${clean(c)}`), "",
   ].join("\n");
 }
 
@@ -20,6 +20,14 @@ const WAIT = <p className="rounded-[10px] border border-dashed border-line-2 p-4
 export default function Report({ date, r }: { date: string; r: Result | null }) {
   const [more, setMore] = useState(false);
   const text = r ? clean(r.what_happened) : "";
+  const p = useRef<HTMLParagraphElement>(null);
+  const [clamped, setClamped] = useState(false);
+  useEffect(() => {
+    setMore(false);
+    const check = () => { const e = p.current; if (e && !more) setClamped(e.scrollHeight > e.clientHeight + 1); };
+    check(); window.addEventListener("resize", check); return () => window.removeEventListener("resize", check);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text]);
   const download = () => {
     if (!r) return;
     const a = document.createElement("a");
@@ -34,7 +42,7 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
     <div className="space-y-5">
       <section className="card !bg-ink/5 p-5">
         <Title><Num n={1} />Nə baş verdi?</Title>
-        {r ? <><p className={`max-w-[70ch] leading-normal ${more ? "" : "line-clamp-3"}`}>{text}</p>{text.length > 200 && <button onClick={() => setMore(!more)} className="mt-2 text-[13px] font-semibold underline">{more ? "Daha az" : "Ətraflı"}</button>}</> : WAIT}
+        {r ? <><p ref={p} className={`max-w-[70ch] leading-normal ${more ? "" : "line-clamp-3"}`}>{text}</p>{(clamped || more) && <button onClick={() => setMore(!more)} className="mt-2 text-[13px] font-semibold underline">{more ? "Daha az" : "Ətraflı"}</button>}</> : WAIT}
       </section>
       <section className="card p-6">
         <Title><Num n={2} />Mümkün səbəb nədir?</Title>
