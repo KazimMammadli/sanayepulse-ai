@@ -52,7 +52,7 @@ def red_days(oee):
 def signal_onsets(events, oee):
     first = oee.date.min()
     days = oee.date.sort_values().tolist()
-    un = events[events.type == "Unplanned"]
+    un = events[(events.type == "Unplanned") & (events.location != "")]
     rows = []
     for loc, g in un.groupby("location"):
         dates = g.date
@@ -60,9 +60,9 @@ def signal_onsets(events, oee):
         for d in days:
             sig, last7, base = False, 0, 0.0
             if (d - first).days >= 14:
-                last7 = ((dates >= d - pd.Timedelta(days=7)) & (dates < d)).sum()
+                last7 = ((dates > d - pd.Timedelta(days=7)) & (dates <= d)).sum()
                 lo, hi = max(d - pd.Timedelta(days=35), first), d - pd.Timedelta(days=7)
-                base = ((dates >= lo) & (dates < hi)).sum() / max(1, (hi - lo).days / 7)
+                base = ((dates >= lo) & (dates <= hi)).sum() / max(1, (hi - lo).days / 7)
                 sig = last7 >= 5 and last7 >= 2 * base
             if sig and not prev:
                 rows.append({"date": d, "location": loc, "last7": int(last7), "baseline_weekly": base})
