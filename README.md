@@ -3,6 +3,8 @@
 > **İstehsal göstəricisi (OEE) pisləşəndə səbəbi saatlarla deyil, saniyələrlə, sübutla tapan Sİ agenti.**
 > Sənaye 4.0 Hakatonu 2026: Çağırış 05, *"Göstəricinin niyə pisləşdiyini gec anlamaq"*.
 
+**🌐 Canlı demo:** https://sanayepulse-ai.vercel.app (statik demo rejimi; "Araşdır" 7 qırmızı gün üçün işləyir, ən yaxşı nümunə 15 okt-dur)
+
 ![SənayePulse AI dashboard](docs/img/dashboard.png)
 
 ## Problem
