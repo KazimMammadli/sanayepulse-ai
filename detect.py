@@ -14,6 +14,7 @@ def load_oee():
     out = pd.DataFrame({
         "date": pd.to_datetime(d.shiftDate, format="%m/%d/%y"),
         **{c: d[c] for c in ["OEE", "Availability", "Performance", "Quality"]},
+        "ideal_qty": d["Sumof idealProductionQuantity"], "good_qty": d["Sum of goodQty"],
         "planned_stop_min": (d["Sum of plannedStopsTimeSec"] / 60).round(1),
         "unplanned_stop_min": (d["Sum of unplannedStopsTimeSec"] / 60).round(1),
     })
