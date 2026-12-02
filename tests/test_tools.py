@@ -39,3 +39,11 @@ def test_kpi_clipped_and_lost_bricks():
 def test_specs():
     assert {s["function"]["name"] for s in TOOL_SPECS} == {
         "get_kpi", "compare_with_baseline", "get_downtime_events", "find_recurring_signals"}
+
+
+def test_lost_bricks_includes_availability_loss():
+    from detect import load_oee
+    r = run_tool("compare_with_baseline", {"date": "2025-10-15"})
+    row = load_oee().set_index("date").loc["2025-10-15"]
+    assert r["today"]["lost_bricks"] == round(row.good_qty * (1 - row.OEE) / row.OEE)
+    assert r["today"]["lost_bricks"] > r["baseline_median_10d"]["lost_bricks"]

@@ -6,10 +6,15 @@ KPIS = ["OEE", "Availability", "Performance", "Quality"]
 MAX_EVT = 25
 
 
+def _lost(o):
+    # units missing vs 100% OEE over planned time
+    return round(float(o.good_qty * (1 - o.OEE) / o.OEE)) if o.OEE > 0 else None
+
+
 def _day(o):
     r = {k: round(float(o[k]), 3) for k in KPIS}
     r["unplanned_stop_min"] = round(float(o["unplanned_stop_min"]), 1)
-    r["lost_bricks"] = round(float(o["ideal_qty"] - o["good_qty"]))
+    r["lost_bricks"] = _lost(o)
     return r
 
 
@@ -37,7 +42,7 @@ def compare_with_baseline(date):
     today = _day(o.loc[i])
     base = {k: round(float(v), 3) for k, v in o.loc[max(0, i - 10):i - 1].median(numeric_only=True).items() if k in KPIS}
     base["unplanned_stop_min"] = round(float(o.loc[max(0, i - 10):i - 1].unplanned_stop_min.median()), 1)
-    base["lost_bricks"] = round(float((o.ideal_qty - o.good_qty).loc[max(0, i - 10):i - 1].median()))
+    base["lost_bricks"] = round(float(o.loc[max(0, i - 10):i - 1].apply(_lost, axis=1).median()))
     weakest = max(KPIS[1:], key=lambda k: base[k] - today[k])
     return {"date": date, "today": today, "baseline_median_10d": base, "weakest_component": weakest}
 
