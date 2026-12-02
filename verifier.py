@@ -35,7 +35,7 @@ def audit(result, date: str, kpi: dict, events: dict):
     if "today" not in kpi:  # calm/unknown day: no baseline facts
         return r
     with ThreadPoolExecutor(max(1, len(r.causes))) as ex:
-        scores = list(ex.map(lambda c: score_claim(c.title, _facts(date, kpi, c, events), timeout=4), r.causes))
+        scores = list(ex.map(lambda c: None if c.status == "rədd edildi" else score_claim(c.title, _facts(date, kpi, c, events), timeout=4), r.causes))
     for c, s in zip(r.causes, scores):
         c.audit = s
         c.audit_disagrees = c.status == "təsdiqləndi" and s is not None and s < 0.5

@@ -25,6 +25,8 @@ def test_api_down_leaves_result(monkeypatch):
     c = verifier.audit(res("təsdiqləndi"), "d", KPI, {}).causes[0]
     assert c.audit is None and c.status == "təsdiqləndi"
 
-def test_rejected_cause_not_upgraded(monkeypatch):
-    monkeypatch.setattr(verifier, "_post", lambda *a, **k: {"answers": {"h": {"noul": 0.9}}})
-    assert verifier.audit(res("rədd edildi"), "d", KPI, {}).causes[0].status == "rədd edildi"
+def test_rejected_cause_not_audited(monkeypatch):
+    def boom(*a, **k): raise AssertionError("_post called")
+    monkeypatch.setattr(verifier, "_post", boom)
+    c = verifier.audit(res("rədd edildi"), "d", KPI, {}).causes[0]
+    assert c.audit is None and c.status == "rədd edildi"
