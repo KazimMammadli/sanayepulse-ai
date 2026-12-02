@@ -1,19 +1,6 @@
 [
  {
   "type": "tool_call",
-  "name": "get_kpi",
-  "args": {
-   "end_date": "2025-10-03",
-   "start_date": "2025-10-03"
-  }
- },
- {
-  "type": "tool_result",
-  "name": "get_kpi",
-  "summary": "1 günün göstəriciləri"
- },
- {
-  "type": "tool_call",
   "name": "compare_with_baseline",
   "args": {
    "date": "2025-10-03"
@@ -41,6 +28,7 @@
   "name": "find_recurring_signals",
   "args": {
    "before_date": "2025-10-03",
+   "days": 14,
    "location": "HACKING STATION"
   }
  },
@@ -52,45 +40,40 @@
  {
   "type": "final",
   "result": {
-   "what_happened": "HACKING STATION-də arxa itələyici pnevmatik nasazlığı (EVT-080) 185 dəqiqə plansız dayanmağa səbəb oldu, bu da Availability-ni kəskin azaltdı. Eyni zamanda kərpic qırılması hadisələri (EVT-079, EVT-084) təkrarlanır.",
+   "what_happened": "HACKING STATION‑da arxa bar itələyicisində pnevmatik nasazlıq (EVT-080) 185 dəqiqə davam etdi və eyni zamanda kərpic qırılmaları (EVT-084) çoxlu plansız dayanmalara səbəb oldu.",
    "causes": [
     {
-     "title": "Pnevmatik nasazlıq arxa itələyicidə",
-     "reasoning": "EVT-080 185.8 dəqiqə plansız dayanma, ən uzun unplanned, Availability-ni aşağı saldı.",
+     "title": "Pnevmatik nasazlıq",
+     "reasoning": "EVT-080 arxa bar itələyicisində 185.8 dəqiqəlik plansız dayanma yaradır, lakin find_recurring_signals‑də bu tip siqnal əvvəlki 14 gündə təkrarlanmır, yəni izolyasiya olunmuş hadisədir.",
      "evidence_ids": [
       "EVT-080"
-     ],
-     "status": "təsdiqləndi",
-     "audit": 0.8900742066612881,
-     "audit_disagrees": false
-    },
-    {
-     "title": "Material changeover planlı dayanıqlar",
-     "reasoning": "Planlı dəyişikliklər (EVT-077) cəmi 20.5 dəq, OEE düşüşünə təsiri azdır; unplanned dayanmalara nisbətən kiçik.",
-     "evidence_ids": [
-      "EVT-077"
      ],
      "status": "rədd edildi",
      "audit": null,
      "audit_disagrees": false
     },
     {
-     "title": "Kərpic qırılması",
-     "reasoning": "EVT-079, EVT-084 kimi kərpic qırılması hadisələri bir neçə dəqiqəlik plansız dayanmalara səbəb olur, təsiri orta səviyyədədir.",
+     "title": "Kərpic qırılmaları",
+     "reasoning": "HACKING STATION‑da bir neçə planlaşdırılmamış dayanma (EVT-084, EVT-083, EVT-085, EVT-081, EVT-015, EVT-009) kərpiclərin qırılması ilə əlaqədardır, bu isə ümumi Availability‑ni aşağı salaraq OEE‑nin düşməsinə təsir edir.",
      "evidence_ids": [
-      "EVT-079",
-      "EVT-084"
+      "EVT-084",
+      "EVT-083",
+      "EVT-085",
+      "EVT-081",
+      "EVT-015",
+      "EVT-009"
      ],
      "status": "ehtimal",
-     "audit": 0.9824002523720147,
+     "audit": 0.9599775648103693,
      "audit_disagrees": false
     }
    ],
    "checklist": [
-    "Meksanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla",
-    "Elektrik-avtomatika: HACKING STATION arxa itələyici pnevmatik sistemini təftiş et",
-    "Növbə rəisi: HACKING STATION-də kərpic qırılması halları üçün operatora təlimat ver",
-    "Texnoloq: DRYER konveyer girişinin yüklənmə səviyyəsini kalibrlə"
+    "Mexanik: HACKING STATION arxa bar itələyicisini və pnevmatik klapanını yoxla",
+    "Elektrik-avtomatika: HACKING STATION sensor və kontrol panelini diaqnoz et",
+    "Texnoloq: Kərpic keyfiyyətini və daşınma sürətini tənzimlə",
+    "Növbə rəisi: Material girişində qırılma riskini izləmək üçün monitorinq planını yenilə",
+    "Təchizat: Qırılmış kərpic ehtiyatlarını sürətli təchiz etmək üçün sifariş ver"
    ],
    "responsible": "Növbə rəisi",
    "priority": "Təcili"
