@@ -13,13 +13,13 @@ export default function Brief({ asOf }: { asOf?: string }) {
   useEffect(load, [load]);
   return (
     <section className="card flex h-full flex-col p-5">
-      <Title right={<button onClick={load} className="rounded-full border border-line-2 px-3 py-1 text-xs hover:bg-lime">Yenilə</button>}>
+      <Title right={<button onClick={load} className="rounded-full border border-line-2 px-3 py-1 text-[13px] hover:bg-lime">Yenilə</button>}>
         Səhər brifinqi{items?.as_of ? <> · <span className="num">{items.as_of}</span></> : ""}
       </Title>
-      {err ? <ErrorBox>{err}</ErrorBox> : !items ? <p className="text-sm text-dim">Yüklənir…</p> : (
-        <div className="space-y-3 text-sm leading-relaxed">
-          {items.text ? <ul className="space-y-2">{items.text.split("\n").map((l) => l.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean).reduce<string[]>((a, l) => (/\s/.test(l) || !a.length ? a.push(l) : (a[a.length - 1] += ` · ${l}`), a), []).map((l, i) => <li key={i} className="flex gap-2"><span className="text-dim">•</span><span>{l}</span></li>)}</ul> : (
-            <ul className="space-y-2">
+      {err ? <ErrorBox>{err}</ErrorBox> : !items ? <p className="text-[15px] text-dim">Yüklənir…</p> : (
+        <div className="space-y-3 text-[15px] leading-normal">
+          {items.text ? <ul className="max-w-[70ch] space-y-3 leading-normal">{items.text.split("\n").map((l) => l.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean).reduce<string[]>((a, l) => (/\s/.test(l) || !a.length ? a.push(l) : (a[a.length - 1] += ` · ${l}`), a), []).map((l, i) => <li key={i} className="flex gap-2"><span className="text-dim">•</span><span>{l}</span></li>)}</ul> : (
+            <ul className="max-w-[70ch] space-y-3">
               {(items.alerts ?? []).map((a, i) => (
                 <li key={i} className="flex gap-2">
                   <span className={`mt-2 h-2 w-2 shrink-0 ${a.kind === "red_day" ? "rounded-full bg-bad" : "rotate-45 bg-warn"}`} />

@@ -8,7 +8,7 @@ const KEYS = ["OEE", "Availability", "Performance", "Quality"] as const;
 export default function DayPanel({ day, days, running, onRun }: { day?: Day; days: Day[]; running: boolean; onRun: () => void }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  if (!day) return <section className="card p-5 text-sm text-dim">Qrafikdən gün seçin.</section>;
+  if (!day) return <section className="card p-6 text-[15px] text-dim">Qrafikdən gün seçin.</section>;
   const ok = days.filter((d) => !d.red);
   const avg = (f: (d: Day) => number) => ok.reduce((s, d) => s + f(d), 0) / (ok.length || 1);
   const tiles = [
@@ -16,9 +16,9 @@ export default function DayPanel({ day, days, running, onRun }: { day?: Day; day
     { label: "Potensial itki (kərpic)", v: day.lost_bricks, base: avg((d) => d.lost_bricks), fmt: (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "), rel: true },
   ];
   return (
-    <section className="card p-5">
+    <section className="card p-6">
       <Title right={
-        <button onClick={onRun} disabled={running || !mounted} className="rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-lime transition hover:bg-ink-2 disabled:opacity-50">
+        <button onClick={onRun} disabled={running || !mounted} className="rounded-full bg-ink px-6 py-2.5 text-[15px] font-semibold text-lime transition hover:bg-ink-2 disabled:opacity-50">
           {running ? <><span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-lime border-t-transparent align-[-1px]" />Araşdırılır…</> : "Araşdır"}
         </button>}>
         Seçilmiş gün: <span className="num">{day.date}</span>
@@ -32,7 +32,7 @@ export default function DayPanel({ day, days, running, onRun }: { day?: Day; day
             <div key={t.label} className="rounded-[10px] border border-line bg-ink/5 p-4">
               <div className="label">{t.label}</div>
               <div className="disp mt-2 text-5xl font-semibold">{t.fmt(t.v)}</div>
-              <div className={`num mt-1 text-xs ${worse ? "text-fg font-medium" : "text-dim"}`}>
+              <div className={`num mt-1 text-[13px] ${worse ? "text-fg font-medium" : "text-dim"}`}>
                 {t.rel ? `normalın ${(t.v / (t.base || 1)).toFixed(1)}×` : `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(1)} p.p.`} <span className="text-dim">{t.rel ? "" : "bazaya nisbətən"}</span>
               </div>
             </div>

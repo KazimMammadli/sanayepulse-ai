@@ -14,7 +14,7 @@ export default function Header({ ov, selected, onPick }: { ov: Overview | null; 
   const shown = more ? all : all.slice(0, 6);
   function chip(d: string, cls: string, label: string) { return (
     <button key={label + d} onClick={() => onPick(d)} aria-pressed={selected === d}
-      className={`num whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors hover:bg-ink/5 ${cls} ${selected === d ? "!border-ink !bg-lime !text-ink ring-2 ring-lime-2" : ""}`}>
+      className={`num whitespace-nowrap rounded-full border px-3 py-1 text-[13px] transition-colors hover:bg-ink/5 ${cls} ${selected === d ? "!border-ink !bg-lime !text-ink ring-2 ring-lime-2" : ""}`}>
       {label}
     </button>
   ); }
@@ -28,10 +28,10 @@ export default function Header({ ov, selected, onPick }: { ov: Overview | null; 
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="mr-2 label mr-0 text-dim">Aktiv xəbərdarlıqlar</span>
-        {!ov && <span className="text-xs text-dim">Yüklənir…</span>}
+        {!ov && <span className="text-[13px] text-dim">Yüklənir…</span>}
         {shown}
         {all.length > 6 && (
-          <button onClick={() => setMore(!more)} className="num rounded-full border border-line px-3 py-1 text-xs text-dim hover:bg-ink/5">
+          <button onClick={() => setMore(!more)} className="num rounded-full border border-line px-3 py-1 text-[13px] text-dim hover:bg-ink/5">
             {more ? "gizlət" : `+${all.length - 6}`}
           </button>
         )}

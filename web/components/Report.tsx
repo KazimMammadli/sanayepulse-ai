@@ -12,7 +12,7 @@ function markdown(date: string, r: Result) {
   ].join("\n");
 }
 
-const WAIT = <p className="text-sm text-dim">Araşdırma başlayanda nəticə burada görünəcək.</p>;
+const WAIT = <p className="rounded-[10px] border border-dashed border-line-2 p-4 text-[15px] text-dim">Araşdırma başlayanda nəticə burada görünəcək.</p>;
 
 export default function Report({ date, r }: { date: string; r: Result | null }) {
   const download = () => {
@@ -24,21 +24,21 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
     URL.revokeObjectURL(a.href);
   };
   return (
-    <div className="space-y-4">
-      <section className="card p-5">
+    <div className="space-y-5">
+      <section className="card p-6">
         <Title>1. Nə baş verdi?</Title>
-        {r ? <p className="text-base leading-relaxed">{r.what_happened}</p> : WAIT}
+        {r ? <p className="max-w-[70ch] leading-normal">{r.what_happened}</p> : WAIT}
       </section>
-      <section className="card p-5">
+      <section className="card p-6">
         <Title>2. Mümkün səbəb nədir?</Title>
         {!r && WAIT}
-        {r && !r.causes.length && <p className="text-sm text-dim">Səbəb müəyyən etmək üçün məlumat kifayət deyil.</p>}
+        {r && !r.causes.length && <p className="text-[15px] text-dim">Səbəb müəyyən etmək üçün məlumat kifayət deyil.</p>}
         <div className="space-y-4">
           {r?.causes.map((c, i) => (
             <article key={i} className={`border-l-2 pl-4 ${c.status === "təsdiqləndi" ? "border-ok" : c.status === "rədd edildi" ? "border-line opacity-70" : "border-data"}`}>
-              <h3 className="font-medium">{ICON[c.status]} {c.title} <span className="text-xs font-normal text-dim">({c.status})</span></h3>
-              <p className="mt-1 text-sm leading-relaxed text-fg">{c.reasoning}</p>
-              <div className="mt-2 flex flex-wrap gap-2 text-xs">
+              <h3 className="flex flex-wrap items-center gap-2 font-semibold">{c.title}<span className={`label rounded-full border px-2.5 py-0.5 ${c.status === "təsdiqləndi" ? "!border-run !text-run" : ""}`}>{ICON[c.status]} {c.status}</span></h3>
+              <p className="mt-2 max-w-[70ch] text-[15px] leading-normal text-fg">{c.reasoning}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
                 {c.audit != null && <span className="num inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-lime"><i className="h-1.5 w-1.5 rounded-full bg-lime" />Müstəqil yoxlama (HAL-X): {Math.round(c.audit * 100)}%</span>}
                 {c.audit_disagrees && <span className="rounded-full border border-warn px-2.5 py-0.5 text-warn">⚠ auditor razı deyil</span>}
               </div>
@@ -47,18 +47,18 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
           ))}
         </div>
       </section>
-      <section className="card p-5">
-        <Title right={<button onClick={download} disabled={!r} className="rounded-full border border-line-2 px-3 py-1 text-xs hover:bg-lime disabled:opacity-40">Yüklə (.md)</button>}>
+      <section className="card p-6">
+        <Title right={<button onClick={download} disabled={!r} className="rounded-full border border-line-2 px-3 py-1 text-[13px] hover:bg-lime disabled:opacity-40">Yüklə (.md)</button>}>
           3. Nəyi yoxlamaq lazımdır?
         </Title>
         {!r && WAIT}
-        {r && <><ul className="space-y-2 text-sm">
-          {r.checklist.map((c, i) => <li key={i} className="flex gap-2"><span className="text-dim">☐</span>{c}</li>)}
+        {r && <><ul className="space-y-2.5">
+          {r.checklist.map((c, i) => <li key={i} className="flex items-start gap-2.5"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-ink" aria-label={c} /><span>{c}</span></li>)}
           {!r.checklist.length && <li className="text-dim">Yoxlama tələb olunmur.</li>}
         </ul>
-        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3 text-sm">
+        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
           <span>Məsul: <b className="font-medium">{r.responsible}</b></span>
-          <span className={`rounded-full border px-3 py-0.5 text-xs ${PRIO[r.priority] ?? PRIO["Müşahidə"]}`}>{r.priority}</span>
+          <span className={`rounded-full border px-3 py-0.5 text-[13px] ${PRIO[r.priority] ?? PRIO["Müşahidə"]}`}>{r.priority}</span>
         </div></>}
       </section>
     </div>

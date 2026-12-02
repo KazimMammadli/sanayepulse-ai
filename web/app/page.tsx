@@ -49,30 +49,30 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-[1360px] px-5 py-6 lg:px-8">
       <Header ov={ov} selected={sel} onPick={pick} />
-      {err && <div className="mb-4"><ErrorBox>{err}</ErrorBox></div>}
+      {err && <div className="mb-5"><ErrorBox>{err}</ErrorBox></div>}
       {selDay?.red && selDay.lead && (
-        <div className="step-in mb-4 flex flex-wrap items-center justify-between gap-6 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(203,239,79,.25)]">
+        <div className="step-in mb-5 flex flex-wrap items-center justify-between gap-6 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(203,239,79,.25)]">
           <div>
             <div className="label !text-on-ink">Erkən xəbərdarlıq</div>
             <div className="disp mt-3 text-7xl font-semibold text-lime md:text-8xl">{selDay.lead.days} gün</div>
-            <p className="mt-3 max-w-xl text-xl text-on-ink">əvvəl <span className="num text-paper">{selDay.lead.date}</span> tarixində <span className="num text-paper">{selDay.lead.location}</span> siqnalı verildi, <span className="num text-paper">{sel}</span> tarixində qəza oldu.</p>
+            <p className="mt-3 max-w-xl text-xl text-on-ink">əvvəl <span className="num whitespace-nowrap text-paper">{selDay.lead.date}</span> tarixində <span className="num whitespace-nowrap text-paper">{selDay.lead.location}</span> siqnalı verildi, <span className="num whitespace-nowrap text-paper">{sel}</span> tarixində qəza oldu.</p>
           </div>
-          <div className="num flex items-center gap-3 text-sm text-on-ink" aria-hidden>
+          <div className="num flex items-center gap-3 text-[15px] text-on-ink" aria-hidden>
             {selDay.lead.date.slice(5)} <i className="h-2.5 w-2.5 rounded-full bg-warn" /><i className="h-px w-24 bg-lime/60" /><i className="h-2.5 w-2.5 rounded-full bg-bad" /> {sel.slice(5)}
           </div>
         </div>
       )}
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-8">{ov && <OeeChart days={ov.days} onsets={ov.onsets} selected={sel} onPick={pick} />}</div>
         <div className="lg:col-span-4"><Brief asOf={briefDay(sel)} /></div>
         <div className="lg:col-span-12">{ov && <DayPanel day={ov.days.find((d) => d.date === sel)} days={ov.days} running={running} onRun={run} />}</div>
         <div className="self-start lg:sticky lg:top-4 lg:col-span-5"><Trace steps={steps} running={running} /></div>
-        <div className="space-y-4 lg:col-span-7">
+        <div className="space-y-5 lg:col-span-7">
           <Report date={sel} r={result} />
         </div>
         <div className="lg:col-span-12">{result && <Chat date={sel} />}</div>
       </div>
-      <footer className="mt-10 border-t border-line pt-4 text-xs text-dim">{ov?.source ?? CREDIT}</footer>
+      <footer className="mt-10 border-t border-line pt-4 text-[13px] text-dim">{ov?.source ?? CREDIT}</footer>
     </main>
   );
 }
