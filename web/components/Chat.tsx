@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { chat } from "@/lib/api";
 import type { Step } from "@/lib/types";
-import { Evidence, ErrorBox } from "./ui";
+import { clean, Evidence, ErrorBox } from "./ui";
 
 type Msg = { role: "user" | "assistant"; text: string; ids?: string[]; error?: boolean };
 
@@ -51,7 +51,7 @@ export default function Chat({ date }: { date: string }) {
             )}
             {msgs.map((m, i) => m.error ? <ErrorBox key={i}>{m.text}</ErrorBox> : (
               <div key={i} className={m.role === "user" ? "ml-auto w-fit max-w-[85%] rounded-[10px] bg-lime px-4 py-2" : "leading-normal"}>
-                {m.text}{m.ids && <Evidence ids={m.ids} />}
+                {m.role === "user" ? m.text : clean(m.text)}{m.ids && <Evidence ids={m.ids} />}
               </div>
             ))}
             {busy && <p className="live label !text-ink">Cavab hazırlanır…</p>}

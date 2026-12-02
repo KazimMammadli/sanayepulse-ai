@@ -1,6 +1,6 @@
 "use client";
 import type { Result } from "@/lib/types";
-import { Evidence, Title } from "./ui";
+import { clean, Evidence, Title } from "./ui";
 
 const ICON = { "təsdiqləndi": "✓", "rədd edildi": "✕", "ehtimal": "?" } as const;
 const PRIO = { "Təcili": "border-ink bg-lime text-ink font-semibold", "Planlı": "border-data text-data", "Müşahidə": "border-line text-dim" } as const;
@@ -11,8 +11,6 @@ function markdown(date: string, r: Result) {
     "## Nə baş verdi?", r.what_happened, "", "## Yoxlama siyahısı", ...r.checklist.map((c) => `- [ ] ${c}`), "",
   ].join("\n");
 }
-
-const clean = (t: string) => t.replace(/EVT-\d+/g, "jurnal qeydi").replace(/find_recurring_signals/gi, "təkrar problem axtarışı");
 
 const WAIT = <p className="rounded-[10px] border border-dashed border-line-2 p-4 text-[15px] text-dim">Araşdırma başlayanda nəticə burada görünəcək.</p>;
 

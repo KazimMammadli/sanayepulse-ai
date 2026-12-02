@@ -48,7 +48,7 @@ export default function Home() {
   const selDay = ov?.days.find((d) => d.date === sel);
   return (
     <main className="mx-auto w-full max-w-[1360px] px-5 py-6 lg:px-8">
-      <Header ov={ov} selected={sel} onPick={pick} />
+      <Header />
       {err && <div className="mb-5"><ErrorBox>{err}</ErrorBox></div>}
       {selDay?.red && selDay.lead && (
         <div className="step-in mb-5 flex flex-wrap items-center justify-between gap-6 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(203,239,79,.25)]">
