@@ -9,12 +9,24 @@ import Report from "@/components/Report";
 import Trace from "@/components/Trace";
 import { ErrorBox } from "@/components/ui";
 import { getOverview, investigate } from "@/lib/api";
-import type { Overview, Result, Step } from "@/lib/types";
+import type { Onset, Overview, Result, Step } from "@/lib/types";
 
 const CREDIT = "Data: P. Ntoas, University of Cyprus / Kakoyiannis Bricks Ltd — zenodo.org/records/17855209 (CC BY 4.0)";
 
-const MON = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avq", "sen", "okt", "noy", "dek"];
-const short = (d: string) => `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`;
+function Risk({ ov, sel }: { ov: Overview | null; sel: string }) {
+  if (!ov || !sel) return null;
+  const from = new Date(new Date(sel + "T12:00:00Z").getTime() - 6 * 864e5).toISOString().slice(0, 10);
+  const o = ov.onsets.filter((x) => x.date >= from && x.date <= sel).sort((a, b) => b.date.localeCompare(a.date))[0] as (Onset & { ratio?: number }) | undefined;
+  if (!o) return <p className="mb-4 rounded-[10px] border border-line px-4 py-3 text-[15px] text-dim">Aktiv qəza riski yoxdur</p>;
+  return (
+    <div className="mb-4 rounded-[10px] border border-warn bg-warn/10 px-4 py-3 text-[15px]">
+      <div className="font-semibold">⚠ Qəza riski proqnozu · {o.location} · Yüksək</div>
+      <p className="mt-1 leading-normal">Təkrarlanan kiçik dayanmalar normadan {o.ratio ? <b>{o.ratio}× </b> : ""}çoxdur — yaxın günlərdə böyük dayanma ehtimalı var.</p>
+      <p className="mt-1 text-dim">Tövsiyə: profilaktik yoxlama planlaşdırın.</p>
+    </div>
+  );
+}
+
 
 // selected day + 1 working day (skips weekend)
 const briefDay = (d: string) => {
@@ -53,32 +65,20 @@ export default function Home() {
     <main className="mx-auto w-full max-w-[1360px] px-5 py-6 lg:px-8">
       <Header />
       {err && <div className="mb-5"><ErrorBox>{err}</ErrorBox></div>}
-      {selDay?.red && selDay.lead && (
-        <div className="step-in mb-5 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(216,149,26,.35)]">
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <div>
-              <div className="label !text-on-ink">Qəza riski · erkən xəbərdarlıq</div>
-              <div className="disp mt-3 text-7xl font-semibold text-warn md:text-8xl">{selDay.lead.days} gün</div>
-              <div className="label mt-1 !text-on-ink">qabaqcadan</div>
-              <p className="mt-4 max-w-xl text-xl text-on-ink">Sistem <b className="whitespace-nowrap font-medium text-paper">{short(selDay.lead.date)}</b> tarixində <b className="font-medium text-paper">{selDay.lead.location}</b> üzrə qəza riskini aşkarladı{selDay.lead.ratio ? <> — təkrarlanan kiçik dayanmalar normadan <b className="font-medium text-paper">{selDay.lead.ratio}×</b> çox idi.</> : "."} Böyük qəza <b className="whitespace-nowrap font-medium text-paper">{short(sel)}</b> tarixində baş verdi.</p>
-            </div>
-            <div className="num flex items-start gap-3 text-[13px] text-on-ink">
-              <div className="text-center"><i className="mx-auto block h-3 w-3 rounded-full bg-warn" /><div className="mt-2 text-paper">{short(selDay.lead.date)}</div><div>Risk aşkarlandı</div></div>
-              <i className="mt-1.5 h-0.5 w-24 bg-gradient-to-r from-warn to-bad" />
-              <div className="text-center"><i className="mx-auto block h-3 w-3 rounded-full bg-bad" /><div className="mt-2 text-paper">{short(sel)}</div><div>Qəza</div></div>
-            </div>
-          </div>
-          <p className="mt-5 text-[12px] text-on-ink">Keçmiş zavod datası üzərində sınaq (backtest)</p>
-        </div>
-      )}
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-8">{ov && <OeeChart days={ov.days} onsets={ov.onsets} selected={sel} onPick={pick} />}</div>
-        <div className="lg:col-span-4"><Brief asOf={briefDay(sel)} /></div>
-        <div className="lg:col-span-12">{ov && <DayPanel day={ov.days.find((d) => d.date === sel)} days={ov.days} running={running} onRun={run} />}</div>
-        <div className="self-start lg:sticky lg:top-4 lg:col-span-5"><Trace steps={steps} running={running} /></div>
-        <div className="space-y-5 lg:col-span-7">
-          <Report date={sel} r={result} />
+        <div className="min-w-0 space-y-5 lg:col-span-8">
+          {ov && <OeeChart days={ov.days} onsets={ov.onsets} selected={sel} onPick={pick} />}
+          {ov && <DayPanel day={selDay} days={ov.days} running={running} onRun={run} />}
+          <div className="pt-3">
+            <h2 className="disp text-3xl font-semibold">Dərin araşdırma: {sel} niyə pisləşdi?</h2>
+            <p className="label mt-2">Seçilmiş gün üzrə Sİ araşdırması</p>
+          </div>
+          <div className="grid items-start gap-5 xl:grid-cols-5">
+            <div className="xl:col-span-2"><Trace steps={steps} running={running} /></div>
+            <div className="xl:col-span-3"><Report date={sel} r={result} /></div>
+          </div>
         </div>
+        <div className="lg:col-span-4"><Brief asOf={briefDay(sel)} risk={<Risk ov={ov} sel={sel} />} /></div>
         <Chat date={sel} />
       </div>
       <footer className="mt-10 border-t border-line pt-4 text-[13px] text-dim">{ov?.source ?? CREDIT}</footer>

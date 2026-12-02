@@ -1,6 +1,7 @@
 "use client";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Day, Onset } from "@/lib/types";
+import Calendar from "./Calendar";
 import { Title } from "./ui";
 
 type P = { cx?: number; cy?: number; payload?: Day & { onset?: string } };
@@ -20,9 +21,10 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
   return (
     <section className="card p-6">
       <Title right={
-        <div className="flex gap-4 text-[13px] text-dim">
-          <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span>
-          <span><i className="mr-1.5 inline-block h-2 w-2 rotate-45 bg-warn" />Erkən siqnal</span>
+        <div className="flex items-center gap-4 text-[13px] text-dim">
+          <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span>
+          <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rotate-45 bg-warn" />Erkən siqnal</span>
+          <Calendar days={days} onsets={onsets} selected={selected} onPick={onPick} />
         </div>}>OEE dinamikası</Title>
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">

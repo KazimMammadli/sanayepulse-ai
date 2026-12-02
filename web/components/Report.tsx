@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import type { Result } from "@/lib/types";
 import { clean, Evidence, Title } from "./ui";
 
@@ -12,9 +13,13 @@ function markdown(date: string, r: Result) {
   ].join("\n");
 }
 
+const Num = ({ n }: { n: number }) => <span className="mr-2.5 inline-grid h-7 w-7 place-items-center rounded-full bg-ink text-sm text-lime">{n}</span>;
+
 const WAIT = <p className="rounded-[10px] border border-dashed border-line-2 p-4 text-[15px] text-dim">Araşdırma başlayanda nəticə burada görünəcək.</p>;
 
 export default function Report({ date, r }: { date: string; r: Result | null }) {
+  const [more, setMore] = useState(false);
+  const text = r ? clean(r.what_happened) : "";
   const download = () => {
     if (!r) return;
     const a = document.createElement("a");
@@ -27,12 +32,12 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
   };
   return (
     <div className="space-y-5">
-      <section className="card p-6">
-        <Title>1. Nə baş verdi?</Title>
-        {r ? <p className="max-w-[70ch] leading-normal">{clean(r.what_happened)}</p> : WAIT}
+      <section className="card !bg-ink/5 p-5">
+        <Title><Num n={1} />Nə baş verdi?</Title>
+        {r ? <><p className={`max-w-[70ch] leading-normal ${more ? "" : "line-clamp-3"}`}>{text}</p>{text.length > 200 && <button onClick={() => setMore(!more)} className="mt-2 text-[13px] font-semibold underline">{more ? "Daha az" : "Ətraflı"}</button>}</> : WAIT}
       </section>
       <section className="card p-6">
-        <Title>2. Mümkün səbəb nədir?</Title>
+        <Title><Num n={2} />Mümkün səbəb nədir?</Title>
         {!r && WAIT}
         {r && !r.causes.length && <p className="text-[15px] text-dim">Səbəb müəyyən etmək üçün məlumat kifayət deyil.</p>}
         <div className="space-y-4">
@@ -49,9 +54,9 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
           ))}
         </div>
       </section>
-      <section className="card p-6">
+      <section className="card !border-2 !border-ink p-6">
         <Title right={<button onClick={download} disabled={!r} className="rounded-full border border-line-2 px-3 py-1 text-[13px] hover:bg-lime disabled:opacity-40">Yüklə (.md)</button>}>
-          3. Nəyi yoxlamaq lazımdır?
+          <Num n={3} />Nəyi yoxlamaq lazımdır?
         </Title>
         {!r && WAIT}
         {r && <><ul className="space-y-2.5">

@@ -15,7 +15,7 @@ function rows(text: string): [string, string][] {
   return [...out].map(([k, v]) => [k, v.join(" · ")]);
 }
 
-export default function Brief({ asOf }: { asOf?: string }) {
+export default function Brief({ asOf, risk }: { asOf?: string; risk?: React.ReactNode }) {
   const [items, setItems] = useState<B | null>(null);
   const [err, setErr] = useState("");
   const load = useCallback(() => {
@@ -24,10 +24,12 @@ export default function Brief({ asOf }: { asOf?: string }) {
   }, [asOf]);
   useEffect(load, [load]);
   return (
-    <section className="card flex h-full flex-col p-5">
+    <section className="card flex flex-col p-6 lg:sticky lg:top-6 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
       <Title right={<button onClick={load} className="rounded-full border border-line-2 px-3 py-1 text-[13px] hover:bg-lime">Yenilə</button>}>
         Səhər brifinqi{items?.as_of ? <> · <span className="num">{items.as_of}</span></> : ""}
       </Title>
+      <p className="-mt-2 mb-4 text-[13px] text-dim">Zavodun ümumi vəziyyəti (gündəlik xülasə)</p>
+      {risk}
       {err ? <ErrorBox>{err}</ErrorBox> : !items ? <p className="text-[15px] text-dim">Yüklənir…</p> : (
         <div className="space-y-3 text-[15px] leading-normal">
           {items.text ? <dl className="max-w-[70ch] divide-y divide-line">{rows(items.text).map(([k, v]) => <div key={k} className="py-2.5 first:pt-0 last:pb-0"><dt className="label">{k}</dt><dd className="mt-1">{v}</dd></div>)}</dl> : (
