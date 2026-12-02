@@ -20,8 +20,10 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([markdown(date, r)], { type: "text/markdown" }));
     a.download = `is-order-${date}.md`;
+    document.body.appendChild(a); // Firefox ignores clicks on detached anchors
     a.click();
-    URL.revokeObjectURL(a.href);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000); // revoking immediately can cancel the download
   };
   return (
     <div className="space-y-5">
