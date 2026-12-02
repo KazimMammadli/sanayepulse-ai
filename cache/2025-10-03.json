@@ -1,16 +1,15 @@
 [
  {
   "type": "tool_call",
-  "name": "get_kpi",
+  "name": "compare_with_baseline",
   "args": {
-   "end_date": "2025-10-03",
-   "start_date": "2025-09-18"
+   "date": "2025-10-03"
   }
  },
  {
   "type": "tool_result",
-  "name": "get_kpi",
-  "summary": "9 günün göstəriciləri"
+  "name": "compare_with_baseline",
+  "summary": "Ən zəif komponent: Availability"
  },
  {
   "type": "tool_call",
@@ -29,7 +28,6 @@
   "name": "find_recurring_signals",
   "args": {
    "before_date": "2025-10-03",
-   "days": 14,
    "location": "HACKING STATION"
   }
  },
@@ -40,54 +38,57 @@
  },
  {
   "type": "tool_call",
-  "name": "compare_with_baseline",
+  "name": "find_recurring_signals",
   "args": {
-   "date": "2025-10-03"
+   "before_date": "2025-10-03",
+   "location": "CUTTER"
   }
  },
  {
   "type": "tool_result",
-  "name": "compare_with_baseline",
-  "summary": "Ən zəif komponent: Availability"
+  "name": "find_recurring_signals",
+  "summary": "6 hadisə, ən böyüyü CUTTER 14.0 dəq"
  },
  {
   "type": "final",
   "result": {
-   "what_happened": "2025-10-03 tarixində OEE 0.338 səviyyəsinə düşdü, ən zəif komponent Availability (0.371) oldu. Ümumi 265.2 dəqiqə plansız dayanmalar qeydə alındı, bunların əsas hissəsi HACKING STATION-də avtomatlaşdırma nasazlıqları (EVT-080, EVT-079) idi. Keçmiş 14 gündə HACKING STATION-də təkrarlanan avtomatika nasazlıqları (məsələn, 2025-09-25 EVT-034, 2025-09-29 EVT-047) erkən xəbərdarlıq kimi qeyd olunur.",
+   "what_happened": "2025-10-03 tarixində OEE 0.338 səviyyəsində düşdü, bazanın median 10 günlük OEE 0.697‑dən kəskin fərqlə. Ən zəif komponent Availability‑dır. Gün ərzində 265 dəqiqəlik plansız dayanmalar baş verdi, əsasən HACKING STATION‑də pnevmatik itələyici nasazlığı, sensor səhvləri və kərpic qırılmaları səbəbindən. HACKING STATION‑də təkrarlanan nasazlıq siqnalları (EVT‑031, EVT‑034 və s.) erkən xəbərdarlıq kimi mövcuddur. CUTTER‑də 4 dəqiqəlik mexaniki nasazlıq da qeydə alındı, lakin ümumi Availability‑yə əhəmiyyətli dərəcədə təsir etmədi.",
    "causes": [
     {
-     "title": "HACKING STATION avtomatlaşdırma nasazlıqları",
-     "reasoning": "İki böyük avtomatika nasazlığı (EVT-080 – 185.8 dəq, EVT-079 – 27 dəq) ümumi plansız dayanmaların 80%-dən çoxunu təşkil edir, bu da Availability-nı kəskin azaldır. Təkrarlanan nasazlıqların tarixi (EVT-034, EVT-047) erkən xəbərdarlıq kimi göstərilib.",
+     "title": "HACKING STATION‑də pnevmatik və sensor nasazlıqları",
+     "reasoning": "HACKING STATION‑də 185.8 min + 27 min + 17.5 min + 5.6 min + 4.4 min + 3.7 min kimi uzun plansız dayanmalar mövcuddur. Təkrarlanan siqnallar (EVT‑031, EVT‑034, EVT‑067 və s.) erkən xəbərdarlıq kimi qeyd olunub, bu da Availability‑nin düşməsinə əsas səbəbdir.",
      "evidence_ids": [
       "EVT-080",
       "EVT-079",
-      "EVT-034",
-      "EVT-047"
-     ],
-     "status": "təsdiqləndi",
-     "audit": null,
-     "audit_disagrees": false
-    },
-    {
-     "title": "Kərpic qırılması və əl ilə idarəetmə",
-     "reasoning": "Qırılmış kərpiclər (EVT-084, EVT-083, EVT-085, EVT-081) yalnız 31 dəqiqəlik dayanmalar yaratdı, bu ümumi plansız dayanmaların 12%-dən azdır və OEE düşüşünə əsas səbəb deyil.",
-     "evidence_ids": [
       "EVT-084",
       "EVT-083",
       "EVT-085",
-      "EVT-081"
+      "EVT-081",
+      "EVT-031",
+      "EVT-034"
+     ],
+     "status": "təsdiqləndi",
+     "audit": 0.9728718762424542,
+     "audit_disagrees": false
+    },
+    {
+     "title": "CUTTER konveyerində mexaniki nasazlıq",
+     "reasoning": "CUTTER‑də yalnız 4 dəqiqəlik dayaq (EVT-076) və bir neçə kiçik mexaniki nasazlıq (EVT-014, EVT-024) qeydə alınıb, bu isə ümumi Availability‑yə 1‑2 %‑dən az təsir göstərir, əsas problem deyil.",
+     "evidence_ids": [
+      "EVT-076",
+      "EVT-014",
+      "EVT-024"
      ],
      "status": "rədd edildi",
-     "audit": null,
+     "audit": 0.9048559474135613,
      "audit_disagrees": false
     }
    ],
    "checklist": [
-    "Mexanik: HACKING STATION sensorlarını təmizlə və mexaniki vəziyyətini yoxla",
-    "Elektrik-avtomatika: HACKING STATION PLC və sürücü parametrlərini analiz et, ehtiyac varsa yenilə",
-    "Texnoloq: Kərpic giriş materialının keyfiyyətini və qırılma səbəbini araşdır",
-    "Növbə rəisi: HACKING STATION üçün təmir planı və ehtiyat hissələri siyahısını hazırla",
-    "Təchizat: Qırılmış sensor və klapan üçün ehtiyat hissələri sifariş et"
+    "Mexanik: HACKING STATION‑də pnevmatik itələyicinin nasazlığını və klapanlarını yoxla",
+    "Elektrik-avtomatika: HACKING STATION sensorlarını (göz sensoru) və idarəetmə sistemini monitorinq et",
+    "Texnoloq: Kərpic qırılmalarının səbəbini analiz et, material tədarükü və yerləşdirmə prosedurlarını gözdən keçir",
+    "Növbə rəisi: HACKING STATION‑də plansız dayanmaların monitorinqini artır, erkən xəbərdarlıq siqnallarını qeydə al"
    ],
    "responsible": "Növbə rəisi",
    "priority": "Təcili"

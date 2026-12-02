@@ -41,9 +41,9 @@ def test_loop_runs_tool_then_final(monkeypatch, tmp_path):
         return msg(json.dumps(GOOD)) if response_format else seq.pop(0)
     monkeypatch.setattr(agent, "chat", fake)
     steps = list(agent.investigate("2025-10-15"))
-    assert [s["type"] for s in steps] == ["tool_call", "tool_result", "final"]
+    assert [s["type"] for s in steps] == ["tool_call", "tool_result", "tool_call", "tool_result", "final"]
     assert "hadisə" in steps[1]["summary"]
-    assert "EVT-999" not in steps[2]["result"]["causes"][0]["evidence_ids"]
+    assert "EVT-999" not in steps[4]["result"]["causes"][0]["evidence_ids"]
     assert (tmp_path / "2025-10-15.json").exists()
 
 

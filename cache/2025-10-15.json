@@ -14,18 +14,6 @@
  },
  {
   "type": "tool_call",
-  "name": "compare_with_baseline",
-  "args": {
-   "date": "2025-10-15"
-  }
- },
- {
-  "type": "tool_result",
-  "name": "compare_with_baseline",
-  "summary": "Ən zəif komponent: Availability"
- },
- {
-  "type": "tool_call",
   "name": "get_downtime_events",
   "args": {
    "date": "2025-10-15"
@@ -52,36 +40,40 @@
  {
   "type": "final",
   "result": {
-   "what_happened": "2025-10-15 tarixində OEE 0.141‑ə düşüb, əsasən Availability‑nin 0.161‑ə enməsi ilə. Gün ərzində 292.9 dəqiqə plansız dayanmalar qeydə alınıb. CUTTER‑də baş verən iki böyük mexaniki nasazlıq (EVT-159 276.8 dəq, EVT-158 3.4 dəq) OEE‑nin çöküşünə əsas səbəb oldu. HACKING STATION‑dəki avtomatika nasazlığı (EVT-157 12.7 dəq) isə OEE‑yə az təsir göstərib. CUTTER‑də 2025‑10‑09 və 2025‑10‑14 tarixlərində təkrarlanan siqnallar (find_recurring_signals) erkən xəbərdarlıq kimi qeyd olunub.",
+   "what_happened": "2025-10-15 tarixində OEE 0.141 səviyyəsinə düşdü, Availability 0.161 oldu və 292.8 dəqiqəlik plansız (unplanned) dayanmalar qeydə alındı. Əsas səbəb CUTTER konveyerindəki mexaniki nasazlıqlar (EVT-159, EVT-158) və HACKING STATION‑dəki avtomatika nasazlığı (EVT-157) idi. CUTTER‑də əvvəlki günlərdə (2025-10-09, 2025-10-14) eyni tipli nasazlıqlar (EVT-151, EVT-121, …) təkrarlanmış, bu da «erkən xəbərdarlıq» kimi qeyd oluna bilər.",
    "causes": [
     {
-     "title": "CUTTER‑də mexaniki nasazlıq",
-     "reasoning": "CUTTER‑dəki iki böyük plansız dayanma (EVT-159, EVT-158) cəmi 280+ dəqiqə tutaraq Availability‑ni dramatik azaltdı və OEE‑nin əsas zəif komponenti oldu",
+     "title": "CUTTER konveyerinin mexaniki nasazlığı",
+     "reasoning": "CUTTER‑də 276.8 dəqiqəlik plansız dayanmalar (EVT-159) baş verdi və əvvəllər də eyni tipli nasazlıqlar (EVT-151, EVT-121, EVT-093, EVT-076) təkrarlanıb, bu OEE‑nin düşməsinə əsas səbəb oldu.",
      "evidence_ids": [
       "EVT-159",
-      "EVT-158"
+      "EVT-158",
+      "EVT-151",
+      "EVT-121",
+      "EVT-093",
+      "EVT-076"
      ],
      "status": "təsdiqləndi",
-     "audit": null,
+     "audit": 0.8819531530869437,
      "audit_disagrees": false
     },
     {
      "title": "HACKING STATION‑də avtomatika nasazlığı",
-     "reasoning": "EVT-157 yalnız 12.7 dəqiqə dayandırma yaratdı, ümumi 292.9 dəqiqə plansız dayanmadan <5 % olduğu üçün OEE‑nin əsas səbəbi deyil",
+     "reasoning": "07:32‑də Qırılmış hava klapanı (EVT-157) səbəbindən 12.7 dəqiqə plansız dayandırma baş verdi, lakin bu nasazlıq OEE‑nin ümumi düşüşünə nisbətən kiçik təsir göstərdi.",
      "evidence_ids": [
       "EVT-157"
      ],
      "status": "rədd edildi",
-     "audit": null,
+     "audit": 0.9584033464433758,
      "audit_disagrees": false
     }
    ],
    "checklist": [
     "Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla",
-    "Elektrik-avtomatika: CUTTER motorunun kontaktor və sensorlarını test et",
-    "Texnoloq: CUTTER kəsim parametrlərini kalibrlə və proqramını yenilə",
-    "Növbə rəisi: CUTTER üçün təmir planını tərtib et və material ehtiyatını yoxla",
-    "Təchizat: Zədələnmiş məftil və konveyer hissələrini ehtiyatla dəyiş"
+    "Elektrik-avtomatika: HACKING STATION‑də hava klapanının sensorlarını və əlaqələrini test et",
+    "Texnoloq: CUTTER‑də məftil (wire) nasazlıqlarının səbəbini araşdır və ehtiyat hissələri ilə dəyiş",
+    "Növbə rəisi: Günlük nasazlıq raportlarını və erkən xəbərdarlıq siqnallarını müzakirə et",
+    "Təchizat: CUTTER konveyeri üçün zəruri yedək hissələri (məsələn, məftil, rulman) sifariş et"
    ],
    "responsible": "Növbə rəisi",
    "priority": "Təcili"

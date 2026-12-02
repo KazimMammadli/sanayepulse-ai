@@ -6,6 +6,7 @@ import pandas as pd
 from pydantic import BaseModel, ValidationError
 
 from detect import lead_time_days, load_events, load_oee, red_days, signal_onsets
+from verifier import audit
 from llm import LLMError, chat
 from tools import TOOL_SPECS, run_tool
 
@@ -66,7 +67,7 @@ def _summary(name: str, res: dict) -> str:
     return f"{len(ev)} hadisə, ən böyüyü {top['location'] or 'naməlum'} {top['minutes']} dəq"
 
 
-def _tool_rounds(messages, seen: set) -> Iterator[dict]:
+def _tool_rounds(messages, seen: dict) -> Iterator[dict]:
     """Run tool calls for up to MAX_ROUNDS; returns the model's tool-free reply, or None if rounds ran out."""
     for _ in range(MAX_ROUNDS):
         m = chat(messages, tools=TOOL_SPECS)
@@ -82,7 +83,7 @@ def _tool_rounds(messages, seen: set) -> Iterator[dict]:
                 args = {}
             yield {"type": "tool_call", "name": name, "args": args}
             res = run_tool(name, args)
-            seen.update(e["id"] for e in res.get("events", []))
+            seen.update({e["id"]: e for e in res.get("events", [])})
             yield {"type": "tool_result", "name": name, "summary": _summary(name, res)}
             messages.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(res, ensure_ascii=False)})
 
@@ -120,7 +121,7 @@ def _replay(date: str) -> Iterator[dict]:
 
 
 def investigate(date: str) -> Iterator[dict]:
-    seen, steps = set(), []
+    seen, steps = {}, []
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": f"{date} tarixində OEE niyə düşdü? Araşdır."}]
     try:
@@ -134,7 +135,12 @@ def investigate(date: str) -> Iterator[dict]:
     if r is None:
         yield {"type": "error", "message": "Model düzgün formatda cavab vermədi. Yenidən cəhd edin."}
         return
-    final = {"type": "final", "result": verify_evidence(r, seen).model_dump()}
+    r = verify_evidence(r, seen)
+    yield {"type": "tool_call", "name": "HAL-X THX-02 audit", "args": {}}
+    r = audit(r, date, run_tool("compare_with_baseline", {"date": date}), seen)
+    n = sum(c.audit_disagrees for c in r.causes)
+    yield {"type": "tool_result", "name": "HAL-X THX-02 audit", "summary": f"{len(r.causes)} səbəb yoxlandı, {n} uyğunsuzluq"}
+    final = {"type": "final", "result": r.model_dump()}
     steps.append(final)
     CACHE.mkdir(exist_ok=True)
     (CACHE / f"{date}.json").write_text(json.dumps(steps, ensure_ascii=False, indent=1))
@@ -149,7 +155,7 @@ def chat_answer(date: str, question: str, history: list[dict]) -> Iterator[dict]
         if fin:
             system += "\nBu günün əvvəlki araşdırma nəticəsi: " + json.dumps(fin[-1]["result"], ensure_ascii=False)
     messages = [{"role": "system", "content": system}, *history, {"role": "user", "content": question}]
-    seen = set()
+    seen = {}
     try:
         m = yield from _tool_rounds(messages, seen)
         m = m or chat(messages + [{"role": "user", "content": "İndi tool çağırmadan cavabı yaz."}])
