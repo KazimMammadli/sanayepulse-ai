@@ -2,7 +2,7 @@
 CONVAYOR PROBLEM,Konveyer problemi
 CONVAYOR REPLACEMENT,Konveyer əvəzlənməsi
 RESET INVERTER,İnverter sıfırlanması
-WIRE FAILURE,Kabel nasazlığı
+WIRE FAILURE,Məftil nasazlığı
 ΑΔΕΙΑΣΜΑ ΑΠΟ ΤΟ ΝΕΡΟ,Su boşaldılması
 ΑΙΣΘΗΤΗΡΑΣ (ΜΑΤΙ),Sensor (göz)
 ΑΙΣΘΗΤΗΡΑΣ (ΜΑΤΙ). ΧΤΥΠΗΣΑΝ ΤΟΥΒΛΑ ΠΑΝΩ,Sensor (göz). Kərpiclər yuxarıda toxundu
@@ -97,7 +97,7 @@ WIRE FAILURE,Kabel nasazlığı
 ΕΞΑΕΡΩΣΗ ΑΝΤΛΙΑΣ BREVINI,BREVINI qabının boşaldılması
 ΕΞΟΔΟΣ ΒΑΓΟΝΙΩΝ ΑΠΟ ΤΟ ΦΟΥΡΝΟ ΓΕΜΑΤΗ Η ΓΡΑΜΜΗ,Tam xəttdə sobadan vaqonların çıxışı
 ΚΑΔΕΝΕΣ,kədenlər
-ΜΠΑΡΑ ΩΘΗΤΗ (ΠΡΙΝ ΤΑ ΡΟΜΠΟΤ),bar itələyici (robt öncəsi)
+ΜΠΑΡΑ ΩΘΗΤΗ (ΠΡΙΝ ΤΑ ΡΟΜΠΟΤ),bar itələyici (robot öncəsi)
 ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 5 (ΧΩΜΑ),konveyerin çıxışı 5-ci sətirdə (xəta) blok oldu
 "ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 5,6 (ΧΩΜΑ)",konveyerin çıxışı 5‑6-cı sətirdə (xəta) blok oldu
 ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 5-6,konveyerin çıxışı 5‑6‑cı sətirdə blok oldu
@@ -105,7 +105,7 @@ WIRE FAILURE,Kabel nasazlığı
 ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΘΕΣΗ 5-6,konveyerin çıxışı 5‑6‑cı mövqedə blok oldu
 ΠΑΤΙΝΑΡΕΙ ΤΟ 2Ο ΚΑΡΕΛΙΝΟ ΣΤΗ ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ (ΣΦΙΞΙΜΟ),2‑ci diyircək diyircək sətirində (sıxışma) blok oldu
 ΠΕΣΜΕΝΑ ΤΟΥΒΛΑ ΣΕ ΒΑΓΟΝΙ ΣΤΗΝ ΕΞΟΔΟ ΤΟΥ ΦΟΥΡΝΟΥ,kərpiclər vagonun içində sobanın çıxışına düşdü
-ΠΛΕΥΜΑΤΙΚΗ ΒΛΑΒΗ ΣΤΗΝ ΠΙΣΩ ΜΠΑΡΑ ΩΘΗΤΗ (ΑΛΛΑΧΘΗΚΕ ΚΑΡΤΑ ΚΑΙ ΒΑΛΒΙΔΑ),arxa bar itələyicidə mexaniki nasazlıq (kart və klapan dəyişdirildi)
+ΠΛΕΥΜΑΤΙΚΗ ΒΛΑΒΗ ΣΤΗΝ ΠΙΣΩ ΜΠΑΡΑ ΩΘΗΤΗ (ΑΛΛΑΧΘΗΚΕ ΚΑΡΤΑ ΚΑΙ ΒΑΛΒΙΔΑ),arxa bar itələyicidə pnevmatik nasazlıq (kart və klapan dəyişdirildi)
 ΠΡΟΒΛΉΜΑΤΙΚΟ ΤΕΛΕΡΟ ΔΕΝ ΤΟ ΠΗΡΕ ΣΩΣΤΑ ΤΟ ΑΣΑΝΣΕΡ,problemli ekstruder pres sensoru düzgün almadı
 ΠΡΟΒΛΉΜΑΤΙΚΟ ΤΕΛΕΡΟ ΔΕΝ ΤΟ ΠΗΡΕ ΣΩΣΤΑ ΤΟ ΑΣΑΝΣΕΡ ΕΣΠΑΣΕ ΡΟΛΟ,"problemli ekstruder pres sensoru düzgün almadı, rol qırıldı"
 ΠΡΟΒΛΉΜΑΤΙΚΟ ΤΕΛΕΡΟ ΕΚΑΝΕ ΖΗΜΙΑ ΣΕ ΡΟΛΟ,problemli ekstruder pres rolda zərər verdi
