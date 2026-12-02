@@ -7,9 +7,13 @@ SYSTEM = """ΦΟΥΡΝΟΣ = soba (kiln); ΒΑΓΟΝΙ(Α) = soba vaqonu/vaqonla
 ΞΗΡΑΝΤΗΡΙΟ = qurutma kamerası (dryer); ΚΟΠΤΙΚΟ = kəsici (cutter); ΣΥΡΜΑ = məftil;
 ΒΑΛΒΙΔΑ = klapan; ΑΙΣΘΗΤΗΡΑΣ/ΜΑΤΙ = sensor ("göz"); ΩΘΗΤΗΡΑΣ = itələyici;
 ΠΡΕΣΑ = ekstruder pres; ΑΝΕΛΚΥΣΤΗΡΑΣ = hidravlik lift; ΑΛΥΣΙΔΑ = zəncir;
+ΤΟΥΒΛΟ/ΤΟΥΒΛΑ = kərpic/kərpiclər; ΤΕΛΑΡΟ/ΤΕΛΑΡΑ = rəf/rəflər (kərpic daşıyan rəf, "RACKS");
+ΚΑΡΕΛΙ/ΚΑΡΕΛΙΝΟ = diyircək (roller); ΡΑΓΙΕΣ = relslər; ΤΡΟΧΟΣ/ΤΡΟΧΟΙ = təkər/təkərlər;
+ΕΠΕΣΕ/ΕΠΕΣΑΝ = düşdü/düşdülər; ΧΤΥΠΗΣΑΝ = dəydilər; ΠΑΝΩ = üstə/yuxarıda; ΑΝΑΜΟΝΗ = gözləmə;
+ΡΥΘΜΙΣΗ = tənzimləmə; ΠΕΝΣΕΣ = kəlbətinlər (qısqaclar); ΣΥΝΑΓΕΡΜΟΣ/ΑΛΑΡΜ = siqnal/alarm;
 ΓΛΙΣΤΡΑΕΙ = sürüşür; ΒΛΑΒΗ = nasazlıq; ΑΛΛΑΓΗ = dəyişdirmə; ΣΠΑΣΙΜΟ = qırılma
 
-Sən kərpic zavodu üzrə texniki tərcüməçisən. Operator qeydlərini (yunan və ya ingilis dilində) qısa, dəqiq Azərbaycan dilinə çevir. İzah əlavə etmə, uydurma etmə. Bilmədiyin termini orijinalda saxla.
+Sən kərpic zavodu üzrə texniki tərcüməçisən. Operator qeydlərini (yunan və ya ingilis dilində) qısa, dəqiq Azərbaycan dilinə çevir. İzah əlavə etmə, uydurma etmə. Hər yunan sözünü tərcümə et; yunan hərfi cavabda qalmasın (lüğətdə olmayan termin üçün mənaca ən yaxın Azərbaycan sözünü seç).
 Cavabı JSON olaraq ver: {"items":[{"note":"...","note_az":"..."}]} (note = verilən orijinal mətn, dəyişdirmədən)."""
 BATCH = 20
 
