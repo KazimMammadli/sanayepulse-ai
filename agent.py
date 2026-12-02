@@ -17,7 +17,7 @@ SYSTEM = (
     "Özün qərar ver hansı aləti çağırasan. Ən azı iki hipotez qur və ən azı birini alətlə yoxlayıb rədd et. "
     "Rəqəm hesablamırsan, rəqəmləri yalnız alət nəticələrindən götür. `note_az` sahəsini işlət, tərcümə etmə. "
     "Planlı dayanmalar (`type`) səbəb deyil, kontekstdir. Sübut kimi yalnız alətdən gələn EVT- identifikatorlarını göstər. "
-    "Yekun nəticədə checklist 3-5 konkret fiziki iş olsun, adlı avadanlıq üzərində, hər biri rol ilə başlasın, məsələn «Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla»; analiz və ya monitorinq tapşırığı yazma. responsible zavod rolu olsun: Mexanik, Elektrik-avtomatika, Texnoloq, Növbə rəisi və ya Təchizat. find_recurring_signals həmin günə qədər erkən siqnal tarixləri və ya təkrarlanan dayanmalar göstərirsə, onları «erkən xəbərdarlıq» kimi what_happened-də və ya təsdiqlənmiş səbəbin izahında qeyd et (tarixi və təkrar sayını alətdən götür). «unplanned» əvəzinə «plansız» yaz. Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
+    "Yekun nəticədə checklist 3-5 konkret fiziki iş olsun, adlı avadanlıq üzərində, hər biri rol ilə başlasın, məsələn «Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla»; analiz və ya monitorinq tapşırığı yazma. responsible zavod rolu olsun: Mexanik, Elektrik-avtomatika, Texnoloq, Növbə rəisi və ya Təchizat. find_recurring_signals həmin günə qədər erkən siqnal tarixləri və ya təkrarlanan dayanmalar göstərirsə, onları «erkən xəbərdarlıq» kimi what_happened-də və ya təsdiqlənmiş səbəbin izahında qeyd et (tarixi və təkrar sayını alətdən götür). what_happened QISA olsun: 2-3 qısa cümlə, ən çox ~45 söz, ən çox 2 EVT identifikatoru, ingilis sözü və alət adı olmadan; təfərrüatı səbəbin reasoning sahəsinə yaz. «unplanned» əvəzinə «plansız» yaz. Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
 
 
 class Cause(BaseModel):
@@ -136,6 +136,7 @@ def investigate(date: str) -> Iterator[dict]:
         yield {"type": "error", "message": "Model düzgün formatda cavab vermədi. Yenidən cəhd edin."}
         return
     r = verify_evidence(r, seen)
+    r.what_happened = re.sub(r"(?i)unplan\w*", "plansız", r.what_happened)  # model ignores the prompt rule
     yield {"type": "tool_call", "name": "HAL-X THX-02 audit", "args": {}}
     r = audit(r, date, run_tool("compare_with_baseline", {"date": date}), seen)
     n = sum(c.audit_disagrees for c in r.causes)
@@ -181,9 +182,26 @@ def morning_brief(as_of: str) -> dict:
     for _, r in on[(on.date >= lo) & (on.date <= end)].iterrows():
         alerts.append({"kind": "signal", "date": r.date.strftime("%Y-%m-%d"), "location": r.location, "last7": r.last7})
     alerts.sort(key=lambda a: a["date"])
-    out = {"as_of": as_of, "alerts": alerts, "text": None}
-    prompt = ("Aşağıdakı JSON-a əsasən səhər xülasəsi yaz: 4-6 qısa Azərbaycan dilində bənd, hər biri ayrı sətirdə. "
-              "Yalnız JSON-dakı faktlardan istifadə et, rəqəm hesablama. erken_xeberdarliq_gun: qırmızı gündən neçə gün əvvəl avadanlıqda erkən siqnal yaranıb.\n" + json.dumps(out, ensure_ascii=False, default=str))
+    k = run_tool("compare_with_baseline", {"date": as_of})
+    stops = [e for e in run_tool("get_downtime_events", {"date": as_of}).get("events", []) if e["type"] == "Unplanned"][:2]
+    reds = red_days(oee).date
+    sig = []
+    for _, r in on[(on.date >= lo) & (on.date <= end)].iterrows():
+        nxt = reds[(reds > r.date) & (reds <= end)]
+        sig.append({"date": r.date.strftime("%Y-%m-%d"), "location": r.location,
+                    "lead_days": int((nxt.min() - r.date).days) if len(nxt) else None})
+    facts = {"red_day": bool((reds == end).any()), "oee": k["today"]["OEE"], "baseline_oee": k["baseline_median_10d"]["OEE"],
+             "weakest_component": k["weakest_component"],
+             "top_stops": [{"location": e["location"], "minutes": e["minutes"], "note_az": e["note_az"]} for e in stops],
+             "signals": sig}
+    out = {"as_of": as_of, "alerts": alerts, "facts": facts, "text": None}
+    prompt = ("Zavod rəhbəri üçün səhər xülasəsi yaz: 3-5 qısa Azərbaycan dilində bənd, hər biri ayrı sətirdə: "
+              "dünən nə baş verdi (OEE bazadan nə qədər aşağı/yuxarı, ən zəif komponent, ən böyük 2 plansız dayanma yer, dəqiqə və qeydlə), "
+              "əsas risk (aktiv erkən siqnallar və qırmızı günə qədər neçə gün qaldığı), və rolla başlayan bir tövsiyə olunan addım. "
+              "Yalnız JSON faktlarından istifadə et, rəqəm hesablama. İngilis sözləri işlətmə. Meta cümlələr və sahə adları yazma "
+              "(məsələn «siqnal tipindədir», «məlumat yenilənib», red_day, lead_days). Son bəndi zavod rolu ilə başlat "
+              "(Mexanik, Elektrik-avtomatika, Texnoloq və ya Növbə rəisi), «rol:» sözünü yazma. Gün haqqında «dünən» de. "
+              "lead_days null-dursa qırmızı gün gözlənilmir; sayı varsa siqnaldan həmin qədər gün sonra qırmızı gün qeydə alınıb (keçmişdə, gələcək zaman işlətmə).\n" + json.dumps(facts, ensure_ascii=False))
     try:
         out["text"] = chat([{"role": "user", "content": prompt}]).get("content")
     except LLMError:

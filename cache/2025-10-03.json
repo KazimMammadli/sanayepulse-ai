@@ -1,6 +1,19 @@
 [
  {
   "type": "tool_call",
+  "name": "get_kpi",
+  "args": {
+   "end_date": "2025-10-03",
+   "start_date": "2025-10-03"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_kpi",
+  "summary": "1 günün göstəriciləri"
+ },
+ {
+  "type": "tool_call",
   "name": "compare_with_baseline",
   "args": {
    "date": "2025-10-03"
@@ -37,58 +50,47 @@
   "summary": "25 hadisə, ən böyüyü HACKING STATION 46.0 dəq"
  },
  {
-  "type": "tool_call",
-  "name": "find_recurring_signals",
-  "args": {
-   "before_date": "2025-10-03",
-   "location": "CUTTER"
-  }
- },
- {
-  "type": "tool_result",
-  "name": "find_recurring_signals",
-  "summary": "6 hadisə, ən böyüyü CUTTER 14.0 dəq"
- },
- {
   "type": "final",
   "result": {
-   "what_happened": "2025-10-03 tarixində OEE 0.338 səviyyəsində düşdü, bazanın median 10 günlük OEE 0.697‑dən kəskin fərqlə. Ən zəif komponent Availability‑dır. Gün ərzində 265 dəqiqəlik plansız dayanmalar baş verdi, əsasən HACKING STATION‑də pnevmatik itələyici nasazlığı, sensor səhvləri və kərpic qırılmaları səbəbindən. HACKING STATION‑də təkrarlanan nasazlıq siqnalları (EVT‑031, EVT‑034 və s.) erkən xəbərdarlıq kimi mövcuddur. CUTTER‑də 4 dəqiqəlik mexaniki nasazlıq da qeydə alındı, lakin ümumi Availability‑yə əhəmiyyətli dərəcədə təsir etmədi.",
+   "what_happened": "HACKING STATION-də arxa itələyici pnevmatik nasazlığı (EVT-080) 185 dəqiqə plansız dayanmağa səbəb oldu, bu da Availability-ni kəskin azaltdı. Eyni zamanda kərpic qırılması hadisələri (EVT-079, EVT-084) təkrarlanır.",
    "causes": [
     {
-     "title": "HACKING STATION‑də pnevmatik və sensor nasazlıqları",
-     "reasoning": "HACKING STATION‑də 185.8 min + 27 min + 17.5 min + 5.6 min + 4.4 min + 3.7 min kimi uzun plansız dayanmalar mövcuddur. Təkrarlanan siqnallar (EVT‑031, EVT‑034, EVT‑067 və s.) erkən xəbərdarlıq kimi qeyd olunub, bu da Availability‑nin düşməsinə əsas səbəbdir.",
+     "title": "Pnevmatik nasazlıq arxa itələyicidə",
+     "reasoning": "EVT-080 185.8 dəqiqə plansız dayanma, ən uzun unplanned, Availability-ni aşağı saldı.",
      "evidence_ids": [
-      "EVT-080",
-      "EVT-079",
-      "EVT-084",
-      "EVT-083",
-      "EVT-085",
-      "EVT-081",
-      "EVT-031",
-      "EVT-034"
+      "EVT-080"
      ],
      "status": "təsdiqləndi",
-     "audit": 0.9728718762424542,
+     "audit": 0.8900742066612881,
      "audit_disagrees": false
     },
     {
-     "title": "CUTTER konveyerində mexaniki nasazlıq",
-     "reasoning": "CUTTER‑də yalnız 4 dəqiqəlik dayaq (EVT-076) və bir neçə kiçik mexaniki nasazlıq (EVT-014, EVT-024) qeydə alınıb, bu isə ümumi Availability‑yə 1‑2 %‑dən az təsir göstərir, əsas problem deyil.",
+     "title": "Material changeover planlı dayanıqlar",
+     "reasoning": "Planlı dəyişikliklər (EVT-077) cəmi 20.5 dəq, OEE düşüşünə təsiri azdır; unplanned dayanmalara nisbətən kiçik.",
      "evidence_ids": [
-      "EVT-076",
-      "EVT-014",
-      "EVT-024"
+      "EVT-077"
      ],
      "status": "rədd edildi",
      "audit": null,
      "audit_disagrees": false
+    },
+    {
+     "title": "Kərpic qırılması",
+     "reasoning": "EVT-079, EVT-084 kimi kərpic qırılması hadisələri bir neçə dəqiqəlik plansız dayanmalara səbəb olur, təsiri orta səviyyədədir.",
+     "evidence_ids": [
+      "EVT-079",
+      "EVT-084"
+     ],
+     "status": "ehtimal",
+     "audit": 0.9824002523720147,
+     "audit_disagrees": false
     }
    ],
    "checklist": [
-    "Mexanik: HACKING STATION‑də pnevmatik itələyicinin nasazlığını və klapanlarını yoxla",
-    "Elektrik-avtomatika: HACKING STATION sensorlarını (göz sensoru) və idarəetmə sistemini monitorinq et",
-    "Texnoloq: Kərpic qırılmalarının səbəbini analiz et, material tədarükü və yerləşdirmə prosedurlarını gözdən keçir",
-    "Növbə rəisi: HACKING STATION‑də plansız dayanmaların monitorinqini artır, erkən xəbərdarlıq siqnallarını qeydə al"
+    "Meksanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla",
+    "Elektrik-avtomatika: HACKING STATION arxa itələyici pnevmatik sistemini təftiş et",
+    "Növbə rəisi: HACKING STATION-də kərpic qırılması halları üçün operatora təlimat ver",
+    "Texnoloq: DRYER konveyer girişinin yüklənmə səviyyəsini kalibrlə"
    ],
    "responsible": "Növbə rəisi",
    "priority": "Təcili"

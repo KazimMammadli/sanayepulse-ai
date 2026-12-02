@@ -1,0 +1,94 @@
+[
+ {
+  "type": "tool_call",
+  "name": "get_kpi",
+  "args": {
+   "end_date": "2025-10-16",
+   "start_date": "2025-10-16"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_kpi",
+  "summary": "1 günün göstəriciləri"
+ },
+ {
+  "type": "tool_call",
+  "name": "get_downtime_events",
+  "args": {
+   "date": "2025-10-16"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_downtime_events",
+  "summary": "10 hadisə, ən böyüyü HACKING STATION 22.7 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "find_recurring_signals",
+  "args": {
+   "before_date": "2025-10-16",
+   "location": "HACKING STATION"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "find_recurring_signals",
+  "summary": "18 hadisə, ən böyüyü HACKING STATION 185.8 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "compare_with_baseline",
+  "args": {
+   "date": "2025-10-16"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "compare_with_baseline",
+  "summary": "Ən zəif komponent: Availability"
+ },
+ {
+  "type": "final",
+  "result": {
+   "what_happened": "HACKING STANSİYASINDA (EVT-171) kərpic qırılması və əl idarəetmə 42 dəqiqə, dryer‑də (EVT-170) limit açarı nasazlığı 13 dəqiqə dayandırma yaratdı.",
+   "causes": [
+    {
+     "title": "Kırılmış kərpiclərin əl ilə idarə edilməsi",
+     "reasoning": "HACKING STANSİYASINDA 42 dəqiqəlik plansız dayanma qırılmış kərpiclərin təkrar yaranması ilə bağlıdır; find_recurring_signals vasitəsilə əvvəlki günlərdə də eyni problem görülüb. EVT-171, EVT-163, EVT-164, EVT-166 kimi identifikatorlar bu dayanmaları sübut edir.",
+     "evidence_ids": [
+      "EVT-171",
+      "EVT-163",
+      "EVT-164",
+      "EVT-166"
+     ],
+     "status": "təsdiqləndi",
+     "audit": 0.8387648338263507,
+     "audit_disagrees": false
+    },
+    {
+     "title": "Dryer limit açarının nasazlığı",
+     "reasoning": "Dryer‑də limit açarının qırılması 30 dəqiqəlik plansız dayanma yaradır, lakin bu, ümumi Availability‑nin zəif komponenti kimi əsas səbəb deyil; compare_with_baseline‑da Availability ən zəif komponent kimi göstərilib, dryer‑nin təsiri nisbi azdır.",
+     "evidence_ids": [
+      "EVT-170",
+      "EVT-167",
+      "EVT-169"
+     ],
+     "status": "rədd edildi",
+     "audit": null,
+     "audit_disagrees": false
+    }
+   ],
+   "checklist": [
+    "Mexanik: HACKING STANSİYASI konveyerinin kərpic tutma mexanizmini yoxla",
+    "Elektrik-avtomatika: DRYER xəttinin limit açarını dəyiş",
+    "Texnoloq: Kırılmış kərpiclərin keyfiyyətini ölç və təchizatçıya bildiriş göndər",
+    "Növbə rəisi: Günlük plansız dayanma qeydlərini yenilə",
+    "Təchizat: Qırılmış kərpic ehtiyatlarını artırmaq üçün sifariş ver"
+   ],
+   "responsible": "Növbə rəisi",
+   "priority": "Təcili"
+  }
+ }
+]

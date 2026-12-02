@@ -90,3 +90,20 @@ def test_brief_without_llm_keeps_alerts(monkeypatch):
     b = agent.morning_brief("2025-10-16")
     assert b["text"] is None and b["as_of"] == "2025-10-16"
     assert any(a["date"] == "2025-10-15" for a in b["alerts"])
+
+
+def test_brief_facts_for_crash_day(monkeypatch):
+    monkeypatch.setattr(agent, "chat", lambda *a, **k: (_ for _ in ()).throw(LLMError("x")))
+    f = agent.morning_brief("2025-10-15")["facts"]
+    assert f["red_day"] is True and f["weakest_component"] in ("Availability", "Performance", "Quality")
+    assert f["oee"] < f["baseline_oee"]
+    assert len(f["top_stops"]) == 2 and f["top_stops"][0]["minutes"] >= f["top_stops"][1]["minutes"]
+    assert all({"location", "minutes", "note_az"} <= set(s) for s in f["top_stops"])
+    assert all({"date", "location", "lead_days"} <= set(s) for s in f["signals"])
+
+
+def test_what_happened_has_no_unplanned(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path)
+    good = {**GOOD, "what_happened": "unplanned dayanma"}
+    monkeypatch.setattr(agent, "chat", lambda m, tools=None, response_format=None, timeout=30: msg(json.dumps(good)))
+    assert list(agent.investigate("2025-10-15"))[-1]["result"]["what_happened"] == "plansız dayanma"

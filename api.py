@@ -73,7 +73,7 @@ def chat(b: ChatIn):
 @app.get("/api/brief")
 def brief(as_of: str | None = None):
     try:
-        return agent.morning_brief(as_of or load_oee().date.max().strftime("%Y-%m-%d"))
+        return agent.morning_brief(as_of or "2025-10-16")
     except Exception:
         return {"as_of": as_of, "alerts": [], "text": None}
 

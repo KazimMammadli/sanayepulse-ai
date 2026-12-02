@@ -1,0 +1,100 @@
+[
+ {
+  "type": "tool_call",
+  "name": "get_kpi",
+  "args": {
+   "end_date": "2025-09-30",
+   "start_date": "2025-09-15"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_kpi",
+  "summary": "7 günün göstəriciləri"
+ },
+ {
+  "type": "tool_call",
+  "name": "get_downtime_events",
+  "args": {
+   "date": "2025-09-30"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_downtime_events",
+  "summary": "11 hadisə, ən böyüyü DRYER 78.0 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "find_recurring_signals",
+  "args": {
+   "before_date": "2025-09-30",
+   "days": 14,
+   "location": "HYDRAULIC ELEVATOR (UNLOADING)"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "find_recurring_signals",
+  "summary": "Hadisə tapılmadı"
+ },
+ {
+  "type": "tool_call",
+  "name": "find_recurring_signals",
+  "args": {
+   "before_date": "2025-09-30",
+   "days": 14,
+   "location": "DRYER"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "find_recurring_signals",
+  "summary": "2 hadisə, ən böyüyü DRYER 10.9 dəq"
+ },
+ {
+  "type": "final",
+  "result": {
+   "what_happened": "Müxtəlif mexaniki nasazlıqlar və zəncir qırılmaları səbəbilə planlanmamış dayanmalar 200 dəqiqəyə yaxın artdı; bu, mövcud avadanlıqların aşınması və ya quraşdırma problemlərinə işarə edir.",
+   "causes": [
+    {
+     "title": "Giriş konveyerinin baza qırılması və digər mexaniki nasazlıqlar",
+     "reasoning": "DRYER və HYDRAULIC ELEVATOR bölmələrində birdən çox mexaniki nasazlıq (baza qırılması, zəncir qırılması, rəf freninin qırılması) qeydə alındı. Bu nasazlıqlar OEE-nin Availability göstəricisini kəskin şəkildə azaltdı və unplanned_stop_min‑i 199.6 dəqiqəyə yüksəltdi.",
+     "evidence_ids": [
+      "EVT-059",
+      "EVT-058",
+      "EVT-065",
+      "EVT-064",
+      "EVT-063",
+      "EVT-062"
+     ],
+     "status": "təsdiqləndi",
+     "audit": 0.7697028403028423,
+     "audit_disagrees": false
+    },
+    {
+     "title": "Hidravlik liftin zəncirində təkrarlanan nasazlıqlar",
+     "reasoning": "Eyni gün ərzində HYDRAULIC ELEVATOR (UNLOADING) bölməsində dörd ayrı zəncir nasazlığı (EVT-066, EVT-063, EVT-064, EVT-062) baş verdi; lakin son 14 gündə təkrarlanan siqnallar aşkar edilmədi, buna görə bu problem yeni yaranmış ola bilər və hələ təsdiqlənməyib.",
+     "evidence_ids": [
+      "EVT-066",
+      "EVT-063",
+      "EVT-064",
+      "EVT-062"
+     ],
+     "status": "rədd edildi",
+     "audit": null,
+     "audit_disagrees": false
+    }
+   ],
+   "checklist": [
+    "Mexanik: DRYER bölməsində konveyer bazasını və rəf frenini yoxla",
+    "Elektrik-avtomatika: HYDRAULIC ELEVATOR (UNLOADING) zəncirinin gərginliyini ölç və sensor bağlantılarını test et",
+    "Texnoloq: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla",
+    "Növbə rəisi: Gün ərzində baş verən unplanned dayanmaları qeyd et və təkrarlanan hadisələri izləmək üçün monitorinq planı hazırlayın",
+    "Təchizat: Zəncir və konveyer komponentləri üçün ehtiyat hissələri və spares siyahısını yenilə"
+   ],
+   "responsible": "Növbə rəisi",
+   "priority": "Planlı"
+  }
+ }
+]

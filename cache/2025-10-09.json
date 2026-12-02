@@ -1,0 +1,104 @@
+[
+ {
+  "type": "tool_call",
+  "name": "get_kpi",
+  "args": {
+   "end_date": "2025-10-09",
+   "start_date": "2025-09-24"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_kpi",
+  "summary": "11 günün göstəriciləri"
+ },
+ {
+  "type": "tool_call",
+  "name": "get_downtime_events",
+  "args": {
+   "date": "2025-10-09"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_downtime_events",
+  "summary": "14 hadisə, ən böyüyü EXTRUDER PRESS 49.3 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "find_recurring_signals",
+  "args": {
+   "before_date": "2025-10-09",
+   "location": "CUTTER"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "find_recurring_signals",
+  "summary": "5 hadisə, ən böyüyü CUTTER 18.2 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "find_recurring_signals",
+  "args": {
+   "before_date": "2025-10-09",
+   "location": "DRYER"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "find_recurring_signals",
+  "summary": "10 hadisə, ən böyüyü DRYER 78.0 dəq"
+ },
+ {
+  "type": "final",
+  "result": {
+   "what_happened": "OEE 2025‑10‑09 tarixində kəskin düşdü; mövcudluq və keyfiyyət azalması iki plansız dayanmanın – cutter‑dəki nasazlıq (EVT-121) və dryer‑dəki mexaniki arıza (EVT-123) – təsiri ilə əlaqəlidir.",
+   "causes": [
+    {
+     "title": "CUTTER‑də mexaniki nasazlıq",
+     "reasoning": "CUTTER‑də birdən‑birə bir neçə plansız dayanmalar (wire nasazlığı, kalibrləmə səhvləri) baş verdi; bu dayanmalar ümumi 30‑dan çox dəqiqə tutaraq mövcudluq və keyfiyyətə mənfi təsir göstərdi.",
+     "evidence_ids": [
+      "EVT-121",
+      "EVT-120",
+      "EVT-119",
+      "EVT-115"
+     ],
+     "status": "təsdiqləndi",
+     "audit": 0.9855601641279161,
+     "audit_disagrees": false
+    },
+    {
+     "title": "Planlaşdırılmış material dəyişmə",
+     "reasoning": "Planlı dəyişmələr (EVT-113, EVT-125, EVT-124) OEE‑yə daxil olub, lakin cəmi 84.6 dəqiqə tutdu; unplanned dayanmalar 102.2 dəqiqə olduğundan bu səbəb OEE‑nin düşməsində əsas rol oynamadı.",
+     "evidence_ids": [
+      "EVT-113",
+      "EVT-125",
+      "EVT-124"
+     ],
+     "status": "rədd edildi",
+     "audit": null,
+     "audit_disagrees": false
+    },
+    {
+     "title": "DRYER‑də mexaniki nasazlıq",
+     "reasoning": "DRYER‑də materialın bloklanması və motorun nasazlığı (EVT-123) 45.8 dəqiqə dayanmaya səbəb oldu; təkrarlanan siqnallar (2025‑10‑06) göstərir ki, bu problem periodikdir, lakin cutter‑dəki nasazlıqlara nisbətən az təsirli idi.",
+     "evidence_ids": [
+      "EVT-123"
+     ],
+     "status": "ehtimal",
+     "audit": 0.9843695108720873,
+     "audit_disagrees": false
+    }
+   ],
+   "checklist": [
+    "Mexanik: CUTTER kəsici kəmərinin gərginliyini və məftil vəziyyətini yoxla",
+    "Elektrik‑avtomatika: DRYER motorunun sensor və təkər əlaqələrini test et",
+    "Texnoloq: EXTRUDER PRESS‑də material dəyişmə prosedurunu sənədləşdir və təkmilləşdir",
+    "Növbə rəisi: Unplanned dayanmaların qeydiyyatını gündəlik hesabatda əks etdir"
+   ],
+   "responsible": "Növbə rəisi",
+   "priority": "Təcili"
+  }
+ }
+]
