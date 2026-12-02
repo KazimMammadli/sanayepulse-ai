@@ -10,17 +10,13 @@ Plan: `PLAN.md`. Əvvəlcə onu oxu.
 ## Mühit
 - Python: `~/miniforge3/envs/aiml/bin/python` (conda `aiml`, Python 3.11).
 - İşə salmaq: `~/miniforge3/envs/aiml/bin/streamlit run app.py`
-- API açarı: `.env` → `GEMINI_API_KEY`. Test: `python test_gemini.py`
+- API açarı: `.env` → `LLM_API_KEYS`, `GROQ_MODEL`. Test: `python -m pytest -q tests`
 
 ## Backend qaydaları
 - LLM HEÇ VAXT rəqəm hesablamır (OEE, dəqiqə, faiz, AZN). Bütün hesablama `pandas` ilə, alət funksiyalarında.
 - Agent yalnız `tools.py`-dakı read-only funksiyaları çağırır. `exec()`, `eval()`, LLM-in yazdığı SQL/kod qadağandır.
 - Agentin göstərdiyi hər sübut ID-si (`EVT-xxx`) alətlərin qaytardığı ID-lər arasında olmalıdır — Python yoxlayır.
-- SDK: `google-genai` Interactions API, model `gemini-4-hydrogen`:
-  - Alət çağırışı: `client.interactions.create(model=..., input=..., tools=[...])` → `step.type == "function_call"` (`name`, `arguments`, `id`).
-  - Nəticəni qaytarmaq: `input=[{"type": "function_result", "name", "call_id", "result": [{"type": "text", "text": json}]}]`, `previous_interaction_id=r.id`, `tools` hər dəfə yenidən göndərilir.
-  - Yekun JSON: `response_format={"type": "text", "mime_type": "application/json", "schema": Model.model_json_schema()}` → `Model.model_validate_json(r.output_text)`.
-  - İşlək nümunə: `test_gemini.py`.
+- LLM: Groq, model `openai/gpt-oss-120b`; yalnız `llm.chat(messages, tools=None, response_format=None)` (`llm.py`, açarlar `.env` → `LLM_API_KEYS`, 429/5xx-də növbəti açara keçir). Cavab `message` dict-dir (`content`, `tool_calls`).
 - API xətası səhifəni çökdürməməlidir: demo ssenariləri üçün cache-lənmiş cavab (`cache/*.json`) oynadılır.
 
 ## UI qaydaları (Streamlit)

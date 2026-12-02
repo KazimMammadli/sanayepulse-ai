@@ -1,0 +1,159 @@
+﻿note,note_az
+CONVAYOR PROBLEM,konveyer problemi
+CONVAYOR REPLACEMENT,konveyer dəyişdirmə
+RESET INVERTER,inverter sıfırlama
+WIRE FAILURE,tel nasazlığı
+ΑΔΕΙΑΣΜΑ ΑΠΟ ΤΟ ΝΕΡΟ,su sızması
+ΑΙΣΘΗΤΗΡΑΣ (ΜΑΤΙ),sensor (göz)
+ΑΙΣΘΗΤΗΡΑΣ (ΜΑΤΙ). ΧΤΥΠΗΣΑΝ ΤΟΥΒΛΑ ΠΑΝΩ,sensor (göz). tufla yuxarıda
+ΑΙΣΘΗΤΗΡΑΣ ΡΥΘΜΙΣΗ (ΕΠΕΣΑΝ ΤΟΥΒΛΑ ΠΑΝΩ),sensor tənzimləmə (tufla yuxarıda)
+ΑΚΙΝΗΤΟΠΟΙΗΣΗ ΤΟΥ ROBOT (ΛΥΣΗ: ΔΕΙΧΝΩ ΓΕΜΑΤΟ ΒΑΓΟΝΙ ΚΑΙ ΤΟ ΔΙΩΧΝΩ),robotun dayandırılması (həll: dolu vaqon göstərin və bağlayın)
+ΑΛΛΑΓΗ ΚΑΣΤΑΝΙΑ ΤΟΥ ΠΙΣΩ ΣΥΡΜΑΤΟΣ (ΔΟΚΙΜΗ),arxa zəncir kəməri dəyişdirmə (test)
+ΑΛΛΑΓΗ ΞΥΣΤΡΑΣ,ΞΥΣΤΡΑ dəyişdirmə
+ΑΛΛΑΓΗ ΞΥΣΤΡΑΣ ΣΤΟ PAN MIL ΚΑΙ LIMIT SWITCH ΣΤΟ ΞΥΡΑΝΤΗΡΙ,ΞΥΣΤΡΑ dəyişdirmə PAN MIL-də və limit switch qurutma kamerasında
+ΑΛΛΑΓΗ ΤΑΚΩΝ ΣΤΟ ΚΑΛΟΥΠΙ,TAKON dəyişdirmə
+ΑΝΑΖΗΤΗΣΗ SN,SN axtarışı
+ΑΝΑΜΟΝΗ,gözləmə
+ΑΝΑΜΟΝΗ (ΠΑΛΙΟ ΔΕΤΙΚΟ),gözləmə (köhnə detik)
+ΑΝΑΜΟΝΗ ΒΑΓΟΝΙΩΝ,vaqonların gözləməsi
+ΑΝΑΜΟΝΗ ΤΕΛΑΡΩΝ,ΤΕΛΑΡΩΝ gözləməsi
+ΑΝΑΜΟΝΗ ΤΕΛΑΡΩΝ ΛΟΓΟ ΛΑΘΟΥΣ ΚΩΔΙΚΟΥ ΣΤΗ ΓΡΑΜΜΗ ΤΩΝ ΚΑΡΕΛΙΝΩΝ,ΤΕΛΑΡΩΝ gözləməsi kod səhvi karelin sətirində
+ΑΝΑΜΟΝΗ ΤΕΛΑΡΩΝ ΛΟΓΩ ΠΡΟΗΓΟΥΜΕΝΗΣ ΒΛΑΒΗΣ,ΤΕΛΑΡΩΝ gözləməsi əvvəlki nasazlıq səbəbindən
+ΑΝΑΜΟΝΗ(ΠΑΛΙΟ ΔΕΤΙΚΟ),Dayanma (köhnə dəlik)
+ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΔΟΧΕΙΟΥ ΠΙΕΣΕΩΣ ΣΤΙΣ ΑΝΤΛΙΕΣ ΝΕΡΟΥ,Su alınmasında təzyiq qabının dəyişdirilməsi
+ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΡΟΛΟΓΙΟΥ ΠΙΕΣΕΩΣ ΛΑΔΙΟΥ,Buz təzyiq rulunun dəyişdirilməsi
+ΑΠΩΛΕΙΑ ΣΗΜΑΤΟΣ,Siqnal itkisi
+ΑΡΚΕΤΗ ΥΓΡΑΣΙΑ ΣΤΟ ΞΥΡΑΝΤΗΡΙΟ,Qurutma kamerasında artıq rütubət
+ΒΛΑΒΗ ΣΤΟΝ ANIXNEYTH METAΛΛΩΝ,Nasazlıq ANIXNEYTH METALLON
+ΒΡΟΧΙΝΟ ΝΕΡΟ ΣΤΗΝ ΕΙΣΟΔΟ ΤΟΥ ΞΥΡΑΝΤΗΡΙΟΥ,Qurutma kamerasının girişində su sızması
+ΓΕΜΙΣΕ ΧΩΜΑ Η ΤΑΙΝΙΑ 3 ΤΩΝ ΣΚΑΡΤΩΝ ΚΑΙ ΜΠΛΟΚΑΡΕ,3 karf və blokun lentini torpaqla doldur
+ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ 2ο ΚΑΡΕΛΙΝΟ ΣΦΙΧΤΟ  ΤΕΛΑΡΟ,Konveyer xətti 2-ci konveyer rul şaftı
+ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ ΕΣΠΑΣΕ Η ΚΑΔΕΝΑ ΤΟΥ 2ου,Konveyer xətti 2-ci konveyerin zənciri qırıldı
+ΔΕΝ ΕΚΟΒΕ ΣΩΣΤΑ ΤΟ 2ο ΣΥΡΜΑ (ΡΥΘΜΙΣΗ),2-ci məftil düzgün kəsilmir (tənzimləmə)
+ΔΕΝ ΕΠΙΑΝΕ ΤΟ ΒΑΓΟΝΙ Ο ΩΘΗΤΗΡΑΣ,Itələyici soba vaqonunu tutmur
+ΔΕΝ ΕΦΕΡΕ ΒΑΓΟΝΙ ΤΟ ΚΑΡΕΛΙΝΟ,Karusel soba vaqonunu gətirmir
+ΔΕΝ ΞΕΚΙΝΟΥΣΑΝ ΤΑ ΕΜΒΟΛΑ,Embolalar işə düşmür
+ΔΕΝ ΞΕΦΟΡΤΩΣΕ ΤΕΛΛΑΡΟ Ο ΜΕΤΑΦ. ΕΙΣΟΔΟΥ,Giriş konveyeri tela yükləmir
+"ΕΛΕΓΧΟΣ ΡΕΟΥΛΩΝ ΚΑΙ ΑΛΛΑΓΗ ΑΡΙΣΤΕΡΗ 11,5 ΔΕΞΙΑ 12,0","Rulonların yoxlanması və sol 11,5, sağ 12,0 dəyişdirilməsi"
+ΕΛΛΕΙΨΗ ΧΩΜΑΤΟΣ (ΒΡΕΓΜΕΝΟ ΜΠΛΟΚΑΡΕ Ο ΜΑΤΣΟΜΥΛΛΟΣ),Torpaq çatışmazlığı (ΒΡΕΓΜΕΝΟ ΜΠΛΟΚΑΡΕ Ο ΜΑΤΣΟΜΥΛΛΟΣ)
+ΕΝΕΡΓΕΙΕΣ ΓΙΑ ΝΑ ΑΛΛΑΞΕΙ ΤΟ ΚΑΤΩΤΑΤΟ ΟΡΙΟ ΧΩΜΑΤΟΣ ΣΤΟ ΣΙΛΟ,Silon üzrə torpaq aşağı həddini dəyişmək üçün işlər
+ΕΞΑΕΡΩΣΗ ΑΝΤΛΙΑΣ BREVINI,BREVINI qabının boşaldılması
+ΕΞΟΔΟΣ ΒΑΓΟΝΙΩΝ ΑΠΟ ΤΟ ΦΟΥΡΝΟ ΓΕΜΑΤΗ Η ΓΡΑΜΜΗ,ΦΟΥΡΝΟ-dan dolu xəttdə vagonların çıxışı
+ΕΞΟΔΟΣ ΤΕΛΑΡΩΝ ΛΟΓΟ ΤΡΟΧΩΝ,Çatlamalar səbəbindən kərpiclərin çıxışı
+ΕΠΑΝΑΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ ΤΟΥ ΜΕΤΑΦ. ΕΙΣΟΔΟΥ (ΕΒΓΑΛΕ ΑΛΑΡΜ ΣΕ ΛΑΘΟΣ ΓΡΑΜΜΗ),ΜΕΤΑΦ. girişinin yenidən proqramlaşdırılması (səhv xəttdə alarmlə çıxış)
+ΕΠΕΣΕ ΤΕΛΑΡΟ ΑΠΟ ΤΙΣ ΡΑΓΙΕΣ,Kərpic çatlaqlardan düşdü
+ΕΠΕΣΕ ΤΕΛΑΡΟ ΣΤΗΝ ΕΙΣΟΔΟ ΤΟΥ ΞΥΡΑΝ.,ΞΥΡΑΝ girişində kərpic düşdü
+ΕΠΙΣΚΕΥΗ ΜΑΓΝΗΤΗ ΠΡΙΝ ΤΟ ΖΥΜΩΤΗΡΙ,Qarışdırıcıdan əvvəl sobanın yoxlanması
+ΕΣΚΙΖΑΝ ΤΟΥΒΛΑ,Qablın qazılması
+ΕΣΚΙΖΕ ΤΟ ΦΙΛΜ,Filmi qaz
+ΕΣΠΑΣΕ ΒΑΣΗ ΑΠΟ ΠΙΑΣΤΡΑ,Plitədən baza qırıldı
+ΕΣΠΑΣΕ ΓΡΑΝΑΖΙ ΣΤΟ ΡΟΛΟ ΕΙΣΟΔΟΥ,Giriş rolundakı granulu qırıldı
+ΗΛΕΚΤΡΟΛΟΓΙΚΗ,Elektrik
+ΘΕΡΜΙΚΟ ΑΝΤΛΙΑΣ ΚΕΝΟΥ,Boş istilik qabı
+ΚΑΔΕΝΑ,Zəncir
+ΚΑΔΕΝΕΣ,Zəncirlər
+ΚΑΔΕΝΕΣ ΜΕΤΑΦΟΡΑΣ ΤΟΥΒΛΩΝ,kərpic konveyerinin zənciri
+ΚΑΘΑΡΙΣΜΑ,təmizləmə
+ΚΑΛΟΥΠΙ,kərpic kalıbı
+ΚΑΛΩΔΙΟ PDP,PDP kabineti
+ΚΑΛΩΔΙΟ PDP/TO ΒΑΓΟΝΙ ΠΟΥ ΦΟΡΤΩΝΕΙ ΔΕΝ ΠΗΓΕ ΣΤΗ ΘΕΣΗ ΤΟΥ,PDP kabineti / yükləyən vaqon yerinə getmir
+ΚΑΡΕΛΙΝΟ,karusel
+ΚΟΜΜΕΝΟ ΚΑΛΩΔΙΟ ΣΤΗΝ ΕΡΠΥΣΤΡΙΑ PDP,PDP otağında qırılmış kabinet
+ΚΟΠΗ ΤΗΣ ΚΑΔΕΝΑΣ ΚΑΤΑ ΕΝΑ ΜΑΤΙ,sensor yaxınlığında zəncir kəsildi
+ΚΟΠΗΚΕ Η ΚΑΔΕΝΑ ΤΟΥ ΩΘΗΤΗΡΑ ΤΟΥ ΜΕΤΑΦ. ΕΞΟΔΟΥ,çıxış konveyerinin itələyicisinin zənciri qırıldı
+ΛΑΘΟΣ ΧΕΙΡΙΣΤΗ,səhv tutacaq
+ΛΙΓΟ ΧΩΜΑ,az çökək
+ΜΕΤΑ ΑΠΌ ΑΛΛΑΓΗ ΠΕΝΣΩΝ ΑΛΑΡΜ: attended signal from cutting machine,dəyişdirmədən sonra alarm: kəsici maşının siqnalı alındı
+ΜΕΤΡΗΜΑ ΓΙΑ ΝΕΟ ΣΥΣΤΗΜΑ ΕΚΦΟΡΤΩΣΗΣ (ΚΡΚ),yeni çıxış sistemi üçün ölçmə (KRC)
+ΜΗ ΣΩΣΤΗ ΦΟΡΤΩΣΗ ΤΕΛΑΡΟΥ ΣΤΟ ΜΕΤΑΦ.ΕΙΣΟΔΟΥ,giriş konveyerində kərpici düzgün yüklənmədi
+ΜΟΤΕΡ 3ο ΚΑΡΕΛΙΝΟΥ ΠΡΙΝ ΤΗΝ ΕΙΔΟΔΟ ΞΥΡΑΝΤΗΡΙΟΥ ΕΚΟΨΕ ΤΗΝ ΚΑΔΕΝΑ,qurutma kamerasının sensorundan əvvəl karusel motoru 3 zənciri kəsdi
+ΜΠΑΡΑ ΩΘΗΤΗ (ΠΡΙΝ ΤΑ ΡΟΜΠΟΤ),rampadan əvvəl bar itələyicisi
+ΜΠΗΚΕ ΤΟ 33ΑΡΙ ΚΑΛΟΥΠΙ ΠΑΝΩ ΣΤΟ ΑΛΛΟ ΣΤΟΜΙΟ,33-cü kalıp digər tərəfdə ilişdi
+ΞΑΦΝΙΚΟ ΑΛΑΡΜ ΚΑΙ ΣΤΑΜΑΤΗΜΑ (ΕΠΑΝΑΦΟΡΑ ΡΕΥΜΑΤΟΣ ΓΙΑ ΕΠΙΛΥΣΗ),təcili alarm və dayanma (həll üçün axının yenidən təyin edilməsi)
+ΞΕΚΡΕΜΑΣΤΗΚΕ ΕΝΑ ΑΠΟ ΤΑ ΠΛΑΣΤΙΚΑ ΑΠΟ ΚΑΤΩ,aşağıdan bir plastik parça qırıldı
+ΞΥΣΤΡΑ,ΞΥΣΤΡΑ
+Ο ΩΘΗΤΗΡΑΣ ΤΟΥ ΜΕΤΑΦ. ΕΞΟΔΟΥ ΔΕΝ ΕΠΙΑΣΕ ΤΟ ΤΕΛΑΡΟ ΚΑΤΑ ΤΗΝ ΦΟΡΤΩΣΗ,Konveyer çıxışının itələyicisi yükləmə zamanı kəsiciyə yapışmadı
+ΟΧΙ ΠΙΣΩ ΩΘΗΤΗΡΑΣ ΜΕΤΑΦ. ΕΞΟΔΟΥ,Konveyer çıxışının arxa itələyicisi yoxdur
+ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΙΣΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 6,Konveyer girişi 6-cı xəttdə sıxılır
+ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 5 (ΧΩΜΑ),Konveyer çıxışı 5-ci xəttdə (yer) sıxılır
+"ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 5,6 (ΧΩΜΑ)",Konveyer çıxışı 5-6-cı xəttdə (yer) sıxılır
+ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 5-6,Konveyer çıxışı 5-6-cı xəttdə sıxılır
+ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΓΡΑΜΜΗ 6 (ΧΩΜΑ),Konveyer çıxışı 6-cı xəttdə (yer) sıxılır
+ΠΑΤΙΝΑΡΕΙ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΣΤΗ ΘΕΣΗ 5-6,Konveyer çıxışı 5-6 mövqesində sıxılır
+ΠΑΤΙΝΑΡΕΙ ΤΟ 2Ο ΚΑΡΕΛΙΝΟ ΣΤΗ ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ (ΣΦΙΞΙΜΟ),2-ci karelin karelin xəttində (sıxılma)
+ΠΕΣΜΕΝΑ ΤΟΥΒΛΑ ΣΕ ΒΑΓΟΝΙ ΣΤΗΝ ΕΞΟΔΟ ΤΟΥ ΦΟΥΡΝΟΥ,Soba çıxışında vəqonda düşmüş kərpic
+ΠΛΕΥΜΑΤΙΚΗ ΒΛΑΒΗ ΣΤΗΝ ΠΙΣΩ ΜΠΑΡΑ ΩΘΗΤΗ (ΑΛΛΑΧΘΗΚΕ ΚΑΡΤΑ ΚΑΙ ΒΑΛΒΙΔΑ),Arxa çubuq itələyicidə pnevmatik nasazlıq (kart və klapan dəyişdirildi)
+ΠΡΟΒΛΉΜΑΤΙΚΟ ΤΕΛΕΡΟ ΔΕΝ ΤΟ ΠΗΡΕ ΣΩΣΤΑ ΤΟ ΑΣΑΝΣΕΡ,"Kəsicidə problem, sensoru düzgün almadı"
+ΠΡΟΒΛΉΜΑΤΙΚΟ ΤΕΛΕΡΟ ΔΕΝ ΤΟ ΠΗΡΕ ΣΩΣΤΑ ΤΟ ΑΣΑΝΣΕΡ ΕΣΠΑΣΕ ΡΟΛΟ,"Kəsicidə problem, sensoru düzgün almadı, rulon qırıldı"
+ΠΡΟΒΛΉΜΑΤΙΚΟ ΤΕΛΕΡΟ ΕΚΑΝΕ ΖΗΜΙΑ ΣΕ ΡΟΛΟ,"Kəsicidə problem, rulona zərər verdi"
+ΠΡΟΒΛΉΜΑΤΙΚΟ ΤΕΛΕΡΟ ΕΚΑΝΕ ΖΗΜΙΑ ΣΕ ΡΟΛΟ. ΑΛΛΑΓΗ ΓΩΝΙΑΣ,"Kəsicidə problem, rulona zərər verdi, bucaq dəyişikliyi"
+ΡΟΛΑ,Rulon
+ΡΟΛΟ ΕΚΤΟΣ ΛΕΙΤΟΥΡΓΙΑΣ,Rulon işləmədiyi halda
+ΡΟΛΟ ΤΑΠΕΤΟΥ,Rulon ΤΑΠΕΤΟΥ
+ΡΥΘΜΙΣΗ ΚΑΔΕΝΑΣ,Zəncir tənzimləməsi
+ΡΥΘΜΙΣΗ ΞΥΣΤΡΑΣ,ΞΥΣΤΡΑΣ tənzimləməsi
+ΡΥΘΜΙΣΗ ΣΥΝΤΕΤΑΓΜΕΝΩΝ ΡΟΜΠΟΤ ΓΙΑ 9ΚΚ30,9ΚΚ30 üçün ΣΥΝΤΕΤΑΓΜΕΝΩΝ ΡΟΜΠΟΤ tənzimləməsi
+ΡΥΘΜΙΣΗ ΤΟΥ ΙΜΑΝΤΑ Νο 4 ΛΟΓΟ ΜΕΤΑΚΙΝΗΣΗΣ,ΙΜΑΝΤΑ №4 köçürmə səbəbi tənzimləməsi
+ΣΠΑΣΜΕΝΑ,qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ,ΤΟΥΒΛΑ qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ (13KK33),ΤΟΥΒΛΑ (13KK33) qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ (7KK25),ΤΟΥΒΛΑ (7KK25) qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ (9KK25H),ΤΟΥΒΛΑ (9KK25H) qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ (9ΚΚ25),ΤΟΥΒΛΑ (9ΚΚ25) qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ (9ΚΚ30),ΤΟΥΒΛΑ (9ΚΚ30) qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ (ΚΚ200-1),ΤΟΥΒΛΑ (ΚΚ200-1) qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ (ΚΚ250),ΤΟΥΒΛΑ (ΚΚ250) qırılmış
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ/ΑΛΛΑΓΗ ΕΜΒΟΛΟΥ ΣΤΟΝ ΚΟΦΤΗ,ΤΟΥΒΛΑ/ΑΛΛΑΓΗ ΕΜΒΟΛΟΥ ΣΤΟΝ ΚΟΦΤΙ dəyişdirməsi
+ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ/ΕΣΚΙΖΕ ΣΤΗ ΠΡΕΣΑ,ΠΡΕΣΑ-da qırılmış ΤΟΥΒΛΑ
+ΣΠΑΣΜΕΝΟ ΛΑΣΤΙΧΟ ΑΕΡΑ,ΛΑΣΤΙΧΟ ΑΕΡΑ qırılmış
+ΣΠΑΣΜΕΝΟ ΛΑΣΤΙΧΟ ΛΑΔΙΟΥ (ΜΑΡΚΟΥΤΣΙ),ΛΑΣΤΙΧΟ ΛΑΔΙΟΥ (ΜΑΡΚΟΥΤΣΙ) qırılmış
+ΣΠΑΣΜΕΝΟ ΡΟΛΛΟ ΣΤΟ ΑΣΑΝΣΕΡ ΕΚΦΟΡΤΩΣΗΣ,ΡΟΛΛΟ ΣΤΟ ΑΣΑΝΣΕΡ ΕΚΦΟΡΤΩΣΗΣ qırılmış
+ΣΠΑΣΜΕΝΟ ΣΩΛΗΝΑΚΙ ΤΟΥ ΑΕΡΑ,ΣΩΛΗΝΑΚΙ ΤΟΥ ΑΕΡΑ qırılmış
+ΣΠΑΣΜΕΝΟ ΤΟΥΒΛΑ,ΤΟΥΒΛΑ qırılmış
+ΣΠΑΣΜΕΝΟ ΦΡΕΝΟ ΤΕΛΑΡΟΥ ΣΤΟΝ ΜΕΤΑΦ. ΕΞΟΔΟΥ,ΦΡΕΝΟ ΤΕΛΑΡΟΥ ΣΤΟΝ ΜΕΤΑΦ. ΕΞΟΔΟΥ qırılmış
+ΣΤΡΑΒΟ ΡΑΦΙ ΣΕ ΤΕΛΑΡΟ ΕΚΑΝΕ ΖΗΜΙΑ ΣΕ ΡΟΛΟ,ΣΤΡΑΒΟ ΡΑΦΙ sobada zərər verdi rolla
+ΣΤΡΑΒΟ ΤΕΛΑΡΟ,ΣΤΡΑΒΟ soba
+ΣΤΡΑΒΩΜΕΝΟ ΤΕΛΑΡΟ,ΣΤΡΑΒΩΜENΟ soba
+ΣΥΣΦΙΞΗ ΚΑΔΕΝΑΣ ΣΤΑ 4 ΡΟΛΛΑ,Zəncir 4 rolla sıxışdırıldı
+ΣΩΛΗΝΑΚΙ ΤΟΥ ΑΕΡΑ,Hava fanı
+ΤΑ ΚΑΡΕΛΙΝΑ ΔΕΝ ΕΦΕΡΑΝ ΒΑΓΟΝΙ,Karusel vaqonu gətirmədi
+ΤΑ ΚΑΡΕΛΙΝΑ ΔΕΝ ΕΦΕΡΑΝ ΒΑΓΟΝΙ/ΤΕΛΑΡΟ ΔΕΝ ΦΟΡΤΩΘΗΚΕ ΣΩΣΤΑ ΣΤΟ ΑΣΑΝΣΕΡ ΕΚΦΟΡΤΩΣΗΣ,Karusel vaqonu gətirmədi; soba çıxış asansöründə düzgün yüklənmədi
+ΤΕΛΑΡΟ ΕΚΤΟΣ ΤΗΣ ΓΡΑΜΜΗΣ 4,Soba xətt 4-ün xaricində
+ΤΕΛΕΥΤΑΙΟ ΚΑΡΕΛΙΝΟ,Son karusel
+ΤΕΛΟΣ ΑΔΕΙΩΝ ΒΑΓΟΝΙΩΝ,Boş vaqonların sonu
+ΤΟΥΒΛΑ ΕΣΠΑΖΑΝ,ΤΟΥΒΛΑ qırıldı
+ΤΡΟΧΟΣ ΜΕΤΑΦΟΡΕΑ ΕΙΣΟΔΟΥ (ΕΣΠΑΣΕ Η ΒΑΣΗ),Giriş konveyerinin sürüşü (baza qırıldı)
+ΤΡΟΧΟΣ ΤΕΛΑΡΟΥ ΕΠΕΣΕ (ΣΗΚΩΘΗΚΕ ΜΕ ΓΡΥΛΟ),Soba sürüşü düşdü (ΓΡΥΛΟ ilə qaldırıldı)
+ΧΑΜΗΛΗ ΣΤΑΘΜΗ ΠΥΛΟΥ,Aşağı mərhələ qapı
+ΧΑΜΗΛΗ ΣΤΑΘΜΗ ΣΙΛΟ,Aşağı mərhələ sil
+ΧΑΜΗΛΗ ΣΤΑΘΜΗ ΧΩΜΑΤΟΣ,Aşağı mərhələ çömək
+ΩΘΗΤΗΡΑΣ,İtələyici
+ΩΘΗΤΗΡΑΣ ΑΔΕΙΩΝ ΒΑΓΟΝΙΩΝ,Boş vaqonların itələyicisi
+ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ 2ο ΚΑΡΕΛΙΝΟ ΕΣΠΑΣΕ Η ΚΑΔΕΝΑ ΑΠΟ ΠΡΟΒΛΗΜΑΤΙΚΟ ΤΕΛΑΡΟ,Kovyer xətti 2-ci konveyer problemli telaradan səbəbən zənciri qırdı
+ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ ΜΠΗΚΑΝ 2 ΤΕΛΑΡΑ ΜΕΣΑ,Kovyer xəttində iki telara orta hissədə qırıldı
+ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ ΠΡΟΒΛΗΜΑΤΙΚΟ ΤΕΛΑΡΟ ΣΤΟΥΣ ΤΡΟΧΟΥΣ,Kovyer xəttində rulqlarda problemli telara
+ΓΩΝΙΑ,Bucaq
+ΓΩΝΙΑ ΡΟΛΟΥ,Roller bucağı
+ΓΩΝΙΕΣ ΡΟΛΛΩΝ,Roller bucaqları
+ΔΕΝ ΕΙΧΕ ΞΕΡΑ ΤΟΥΒΛΑ,Quru kərpic yoxdur
+ΔΕΝ ΕΚΚΙΝΟΥΣΑΝ ΤΑ ΕΜΒΟΛΑ,Embolları işə salmadı
+ΔΕΝ ΕΚΚΙΝΟΥΣΕ ΤΟ ΣΙΛΟ (ΕΜΒΟΛΑ),Silo (embola) işə salmadı
+ΔΕΝ ΠΗΓΑΙΝΕΙ ΣΤΗ ΘΕΣΗ ΤΟΥ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ ΤΟΥ ΦΟΥΡΝΟΥ,Soba konveyerinin çıxış mövqeyinə getmir
+ΔΕΝ ΠΙΑΝΕΙ ΒΑΓΟΝΙ Ο ΩΘΗΤΗΡΑΣ,Itələyici vaqonu almir
+ΔΕΝ ΦΟΡΤΩΘΗΚΕ ΚΑΛΑ ΤΟ ΤΕΛΑΡΟ ΣΤΟ ΜΕΤΑΦ. ΕΙΣΟΔΟΥ,Telara konveyer girişinə düzgün yüklənmədi
+ΔΕΝ ΦΟΡΤΩΘΗΚΕ ΣΩΣΤΑ ΤΟ ΤΕΛΑΡΟ ΣΤΟ ΜΕΤΑΦ. ΕΙΣΟΔΟΥ/ ΣΠΑΣΜΕΝΑ ΤΟΥΒΛΑ ΣΤΟ ΠΑΚΕΤΑΔΟΡΟ,Telara konveyer girişində düzgün yüklənmədi / paketçidə qırıq kərpiclər
+ΔΕΝ ΦΟΡΤΩΘΗΚΕ ΣΩΣΤΑ ΤΟ ΤΕΛΑΡΟ ΣΤΟ ΜΕΤΑΦ. ΕΞΟΔΟΥ,Telara konveyer çıxışına düzgün yüklənmədi
+ΔΕΝ ΦΟΡΤΩΣΕ ΣΩΣΤΑ ΤΟ ΤΕΛΑΡΟ Ο ΜΕΤΑΦΟΡΕΑΣ,Konveyer telarayı düzgün yükləmədi
+ΔΕΝ ΦΟΡΤΩΣΕ ΤΕΛΛΑΡΟ Ο ΜΕΤΑΦ. ΕΙΣΟΔΟΥ,Giriş konveyeri telarayı yükləmədi
+ΔΕΝ ΦΟΡΤΩΣΕ ΤΟ ΤΕΛΑΡΟ Ο ΜΕΤΑΦ. ΕΞΟΔΟΥ,Çıxış konveyeri telarayı yükləmədi
+ΔΙΑΔΙΚΑΣΙΑ ΚΑΘΑΡΙΣΜΑΤΟΣ,Təmizləmə prosesi
+ΕΙΣΟΔΟ ΞΥΡΑΝΤ. ΔΕΝ ΦΟΡΤΩΣΕ ΤΕΛΑΡΟ,Qurutma kamerasına giriş. Kərpic yüklənmədi
+ΕΙΣΟΔΟ ΞΥΡΑΝΤΗΡΙΟΥ ΤΕΛΑΡΟ ΠΑΝΩ ΣΤΗ ΠΟΡΤΑ,Qurutma kamerasına giriş. Kərpic qapının üstündə
+ΕΙΣΟΔΟΣ ΤΟΥ ΝΕΟΥ ΣΥΣΤΗΜΑΤΟΣ ΕΚΦΟΡΤΩΣΗΣ (ΚΩΣΤΑΚΗ),Yeni ekstruder sisteminə giriş (Kostaki)
+ΕΛΕΓΧΟΣ ΚΑΛΟΥΠΙΟΥ,Klapanın yoxlanması
+ΕΛΕΓΧΟΣ ΠΕΙΡΩΝ ΠΡΕΣΑΣ,Press pistonu yoxlanması
+ΕΛΕΓΧΟΣ ΤΟΥ ΚΟΦΤΗ ΑΠΟ ΤΕΧΝΙΚΟ ΤΗΣ SABO,SABO texniki tərəfindən liftin yoxlanması
+ΕΞΑΓΩΓΗ ΤΕΛΑΡΩΝ ΑΠΟ ΠΑΚΑΤΑΔΟΡΟ,Paketlayıcıdan kərpiclərin çıxarılması
+ΠΡΟΒΛΗΜΑΤΙΚΟ ΤΕΛΑΡΟ,Problemli kərpic
+ΓΡΑΜΜΗ ΚΑΡΕΛΙΝΩΝ ΚΟΛΗΜΜΕΝΟ LIMIT SWITCH,"Kərəlinin xətti bloklanıb, limit switch"
+ΔΕΝ ΦΟΡΤΩΘΗΚΕ ΤΕΛΑΡΟ ΣΤΟ ΜΕΤΑΦ. ΕΙΣΟΔΟΥ,Giriş konveyerinə yük yerləşdirilmədi

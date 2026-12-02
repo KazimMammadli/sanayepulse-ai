@@ -1,5 +1,6 @@
-google-genai>=3.6
 streamlit>=1.67
 pandas
 python-dotenv
 openpyxl
+pydantic
+pytest
