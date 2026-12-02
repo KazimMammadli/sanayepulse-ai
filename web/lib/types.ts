@@ -2,7 +2,7 @@ export type Day = {
   date: string; OEE: number; Availability: number; Performance: number; Quality: number;
   lost_bricks: number; red: boolean;
   // Task 5 must add this to /api/overview per red day (null/absent when no early signal)
-  lead?: { days: number; location: string; date: string } | null;
+  lead?: { days: number; location: string; date: string; ratio?: number } | null;
 };
 export type Onset = { date: string; location: string; last7: number };
 export type Overview = { days: Day[]; red_days: string[]; onsets: Onset[]; source: string };

@@ -13,6 +13,9 @@ import type { Overview, Result, Step } from "@/lib/types";
 
 const CREDIT = "Data: P. Ntoas, University of Cyprus / Kakoyiannis Bricks Ltd — zenodo.org/records/17855209 (CC BY 4.0)";
 
+const MON = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avq", "sen", "okt", "noy", "dek"];
+const short = (d: string) => `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`;
+
 // selected day + 1 working day (skips weekend)
 const briefDay = (d: string) => {
   if (!d) return undefined;
@@ -51,15 +54,21 @@ export default function Home() {
       <Header />
       {err && <div className="mb-5"><ErrorBox>{err}</ErrorBox></div>}
       {selDay?.red && selDay.lead && (
-        <div className="step-in mb-5 flex flex-wrap items-center justify-between gap-6 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(203,239,79,.25)]">
-          <div>
-            <div className="label !text-on-ink">Erkən xəbərdarlıq</div>
-            <div className="disp mt-3 text-7xl font-semibold text-lime md:text-8xl">{selDay.lead.days} gün</div>
-            <p className="mt-3 max-w-xl text-xl text-on-ink">əvvəl <span className="num whitespace-nowrap text-paper">{selDay.lead.date}</span> tarixində <span className="num whitespace-nowrap text-paper">{selDay.lead.location}</span> siqnalı verildi, <span className="num whitespace-nowrap text-paper">{sel}</span> tarixində qəza oldu.</p>
+        <div className="step-in mb-5 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(203,239,79,.25)]">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <div>
+              <div className="label !text-on-ink">Qəza riski · erkən xəbərdarlıq</div>
+              <div className="disp mt-3 text-7xl font-semibold text-lime md:text-8xl">{selDay.lead.days} gün</div>
+              <div className="label mt-1 !text-on-ink">qabaqcadan</div>
+              <p className="mt-4 max-w-xl text-xl text-on-ink">Sistem <b className="whitespace-nowrap font-medium text-paper">{short(selDay.lead.date)}</b> tarixində <b className="font-medium text-paper">{selDay.lead.location}</b> üzrə qəza riskini aşkarladı{selDay.lead.ratio ? <> — təkrarlanan kiçik dayanmalar normadan <b className="font-medium text-paper">{selDay.lead.ratio}×</b> çox idi.</> : "."} Böyük qəza <b className="whitespace-nowrap font-medium text-paper">{short(sel)}</b> tarixində baş verdi.</p>
+            </div>
+            <div className="num flex items-start gap-3 text-[13px] text-on-ink">
+              <div className="text-center"><i className="mx-auto block h-3 w-3 rounded-full bg-warn" /><div className="mt-2 text-paper">{short(selDay.lead.date)}</div><div>Risk aşkarlandı</div></div>
+              <i className="mt-1.5 h-px w-24 bg-lime/60" />
+              <div className="text-center"><i className="mx-auto block h-3 w-3 rounded-full bg-bad" /><div className="mt-2 text-paper">{short(sel)}</div><div>Qəza</div></div>
+            </div>
           </div>
-          <div className="num flex items-center gap-3 text-[15px] text-on-ink" aria-hidden>
-            {selDay.lead.date.slice(5)} <i className="h-2.5 w-2.5 rounded-full bg-warn" /><i className="h-px w-24 bg-lime/60" /><i className="h-2.5 w-2.5 rounded-full bg-bad" /> {sel.slice(5)}
-          </div>
+          <p className="mt-5 text-[12px] text-on-ink">Keçmiş zavod datası üzərində sınaq (backtest)</p>
         </div>
       )}
       <div className="grid gap-5 lg:grid-cols-12">
