@@ -20,13 +20,13 @@ export default function Brief({ asOf }: { asOf?: string }) {
         <div className="space-y-3 text-sm leading-relaxed">
           {items.text ? <ul className="space-y-2">{items.text.split("\n").map((l) => l.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean).map((l, i) => <li key={i} className="flex gap-2"><span className="text-dim">•</span><span>{l}</span></li>)}</ul> : (
             <ul className="space-y-2">
-              {items.alerts.map((a, i) => (
+              {(items.alerts ?? []).map((a, i) => (
                 <li key={i} className="flex gap-2">
                   <span className={`mt-2 h-2 w-2 shrink-0 ${a.kind === "red_day" ? "rounded-full bg-bad" : "rotate-45 bg-warn"}`} />
                   <span className="num">{String(a.date)} {a.kind === "red_day" ? `qırmızı gün, OEE ${Math.round(Number(a.oee) * 100)}%` : `erkən siqnal ${a.location}`}</span>
                 </li>
               ))}
-              {!items.alerts.length && <li className="text-dim">Son 7 gündə xəbərdarlıq yoxdur.</li>}
+              {!items.alerts?.length && <li className="text-dim">Son 7 gündə xəbərdarlıq yoxdur.</li>}
             </ul>
           )}
         </div>
