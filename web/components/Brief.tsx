@@ -3,22 +3,22 @@ import { useCallback, useEffect, useState } from "react";
 import { getBrief, type Brief as B } from "@/lib/api";
 import { ErrorBox, Title } from "./ui";
 
-export default function Brief() {
+export default function Brief({ asOf }: { asOf?: string }) {
   const [items, setItems] = useState<B | null>(null);
   const [err, setErr] = useState("");
   const load = useCallback(() => {
     setItems(null); setErr("");
-    getBrief().then(setItems).catch((e) => setErr(e.message || "Brifinq yüklənmədi"));
-  }, []);
+    getBrief(asOf).then(setItems).catch((e) => setErr(e.message || "Brifinq yüklənmədi"));
+  }, [asOf]);
   useEffect(load, [load]);
   return (
     <section className="card flex h-full flex-col p-5">
       <Title right={<button onClick={load} className="rounded border border-line px-3 py-1 text-xs text-accent hover:bg-bg">Yenilə</button>}>
-        Səhər brifinqi
+        Səhər brifinqi{items?.as_of ? <> · <span className="num">{items.as_of}</span></> : ""}
       </Title>
       {err ? <ErrorBox>{err}</ErrorBox> : !items ? <p className="text-sm text-dim">Yüklənir…</p> : (
         <div className="space-y-3 text-sm leading-relaxed">
-          {items.text ? <p className="whitespace-pre-line">{items.text.replace(/^[-*] /gm, "• ")}</p> : (
+          {items.text ? <ul className="space-y-2">{items.text.split("\n").map((l) => l.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean).map((l, i) => <li key={i} className="flex gap-2"><span className="text-dim">•</span><span>{l}</span></li>)}</ul> : (
             <ul className="space-y-2">
               {items.alerts.map((a, i) => (
                 <li key={i} className="flex gap-2">

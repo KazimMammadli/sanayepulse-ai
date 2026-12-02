@@ -40,7 +40,7 @@ export default function Report({ date, r }: { date: string; r: Result | null }) 
               <p className="mt-1 text-sm leading-relaxed text-fg">{c.reasoning}</p>
               <div className="mt-2 flex flex-wrap gap-2 text-xs">
                 {c.audit != null && <span className="num rounded border border-audit px-2 py-0.5 text-audit">Müstəqil yoxlama (HAL-X): {Math.round(c.audit * 100)}%</span>}
-                {c.audit_disagrees && <span className="rounded border border-audit px-2 py-0.5 text-audit">⚠ auditor razı deyil</span>}
+                {c.audit_disagrees && <span className="rounded border border-warn px-2 py-0.5 text-warn">⚠ auditor razı deyil</span>}
               </div>
               <Evidence ids={c.evidence_ids} />
             </article>

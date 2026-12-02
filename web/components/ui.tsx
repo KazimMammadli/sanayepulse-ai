@@ -47,7 +47,7 @@ export function Evidence({ ids }: { ids: string[] }) {
             {e && <span>· {e.minutes} dəq</span>}
             {e && !empty(e.note) && (
               <span className="font-sans text-fg">
-                · {showAz ? <>🇬🇷 {e.note} → 🇦🇿 {e.note_az}</> : e.note}
+                {showAz ? <>· <span className="text-dim">Orijinal:</span> {e.note} <span className="text-dim">· AZ:</span> {e.note_az}</> : <>· <span className="text-dim">AZ:</span> {e.note_az && !empty(e.note_az) ? e.note_az : e.note}</>}
               </span>
             )}
           </li>

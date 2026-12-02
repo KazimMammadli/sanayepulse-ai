@@ -13,6 +13,14 @@ import type { Overview, Result, Step } from "@/lib/types";
 
 const CREDIT = "Data: P. Ntoas, University of Cyprus / Kakoyiannis Bricks Ltd — zenodo.org/records/17855209 (CC BY 4.0)";
 
+// selected day + 1 working day (skips weekend)
+const briefDay = (d: string) => {
+  if (!d) return undefined;
+  const t = new Date(d + "T12:00:00Z");
+  do t.setUTCDate(t.getUTCDate() + 1); while ([0, 6].includes(t.getUTCDay()));
+  return t.toISOString().slice(0, 10);
+};
+
 export default function Home() {
   const [ov, setOv] = useState<Overview | null>(null);
   const [err, setErr] = useState("");
@@ -49,9 +57,9 @@ export default function Home() {
       )}
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="lg:col-span-8">{ov && <OeeChart days={ov.days} onsets={ov.onsets} selected={sel} onPick={pick} />}</div>
-        <div className="lg:col-span-4"><Brief /></div>
+        <div className="lg:col-span-4"><Brief asOf={briefDay(sel)} /></div>
         <div className="lg:col-span-12">{ov && <DayPanel day={ov.days.find((d) => d.date === sel)} days={ov.days} running={running} onRun={run} />}</div>
-        <div className="lg:col-span-5"><Trace steps={steps} running={running} /></div>
+        <div className="self-start lg:sticky lg:top-4 lg:col-span-5"><Trace steps={steps} running={running} /></div>
         <div className="space-y-4 lg:col-span-7">
           <Report date={sel} r={result} />
         </div>
