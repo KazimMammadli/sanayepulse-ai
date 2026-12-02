@@ -37,8 +37,8 @@ def load_events():
     })
     e["note_az"] = e.note
     if os.path.exists(NOTES_AZ):
-        az = pd.read_csv(NOTES_AZ, encoding="utf-8-sig", dtype=str).set_index("id").iloc[:, 0]
-        e["note_az"] = e.id.map(az).fillna(e.note)
+        az = pd.read_csv(NOTES_AZ, encoding="utf-8-sig", dtype=str).set_index("note").note_az
+        e["note_az"] = e.note.map(az).fillna(e.note)
     return e
 
 

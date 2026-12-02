@@ -28,3 +28,18 @@ def test_lead_time_cutter():
     on = signal_onsets(load_events(), load_oee())
     assert lead_time_days(on, "CUTTER", pd.Timestamp("2025-10-15")) == 5
     assert lead_time_days(on, "KILN", pd.Timestamp("2025-10-15")) is None
+
+def test_note_az_mapped_by_note(tmp_path, monkeypatch):
+    import detect
+    p = tmp_path / "n.csv"
+    p.write_text("note,note_az\nWIRE FAILURE,Məftil nasazlığı\n", encoding="utf-8-sig")
+    monkeypatch.setattr(detect, "NOTES_AZ", str(p))
+    detect.load_events.cache_clear()
+    try:
+        e = detect.load_events()
+        assert (e[e.note == "WIRE FAILURE"].note_az == "Məftil nasazlığı").all()
+        other = e[(e.note != "WIRE FAILURE") & (e.note != "")]
+        assert (other.note_az == other.note).all()
+        assert (e[e.note == ""].note_az == "").all()
+    finally:
+        detect.load_events.cache_clear()
