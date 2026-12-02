@@ -1,6 +1,6 @@
 import pandas as pd
 
-from detect import load_oee, load_events, signal_onsets
+from detect import load_oee, load_events, signal_onsets, LOCATION_AZ
 
 KPIS = ["OEE", "Availability", "Performance", "Quality"]
 MAX_EVT = 25
@@ -54,11 +54,24 @@ def compare_with_baseline(date):
     return {"date": date, "today": today, "baseline_median_10d": base, "weakest_component": weakest}
 
 
+def _key(x):
+    return str(x).strip().casefold().replace("i̇", "i")
+
+
+def _canon(location):
+    """Map whatever the LLM wrote (any case, spaces, original English name) to the Azerbaijani location name."""
+    k = _key(location)
+    for en, az in LOCATION_AZ.items():
+        if k in (_key(en), _key(az)):
+            return az
+    return str(location).strip()
+
+
 def get_downtime_events(date, location=None):
     e = load_events()
     e = e[(e.date == date) & (e.type != "Planned - Not included in OEE")]
     if location:
-        e = e[e.location == location]
+        e = e[e.location == _canon(location)]
     un = e[e.type == "Unplanned"].minutes.sum()
     return {"events": _evts(e.sort_values("minutes", ascending=False).head(MAX_EVT)),
             "total_unplanned_min": round(float(un), 1),
@@ -66,6 +79,7 @@ def get_downtime_events(date, location=None):
 
 
 def find_recurring_signals(location, before_date, days=14):
+    location = _canon(location)
     e = load_events()
     b = pd.Timestamp(before_date)
     lo = b - pd.Timedelta(days=days)
@@ -77,7 +91,7 @@ def find_recurring_signals(location, before_date, days=14):
 
 
 _D = {"type": "string", "description": "Tarix, YYYY-MM-DD formatında"}
-_L = {"type": "string", "description": "Avadanlıq yeri, məsələn CUTTER"}
+_L = {"type": "string", "description": "Avadanlıq adı, məsələn Kəsici"}
 
 
 def _spec(name, desc, props, req):

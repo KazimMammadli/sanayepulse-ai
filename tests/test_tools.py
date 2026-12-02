@@ -1,4 +1,4 @@
-from tools import TOOL_SPECS, run_tool
+from tools import TOOL_SPECS, run_tool, find_recurring_signals, get_downtime_events
 
 
 def test_top_event_15_oct_and_planned_included():
@@ -47,3 +47,10 @@ def test_lost_bricks_includes_availability_loss():
     row = load_oee().set_index("date").loc["2025-10-15"]
     assert r["today"]["lost_bricks"] == round(row.good_qty * (1 - row.OEE) / row.OEE)
     assert r["today"]["lost_bricks"] > r["baseline_median_10d"]["lost_bricks"]
+
+
+def test_location_matching_is_forgiving():
+    # the LLM may write the name in any case, with spaces, or in the original English
+    for name in ["Kəsici", "kəsici", "KƏSİCİ", " Kəsici ", "CUTTER", "cutter"]:
+        assert find_recurring_signals(name, "2025-10-15")["count"] == 10, name
+    assert get_downtime_events("2025-10-15", "cutter")["events"]
