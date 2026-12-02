@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.11 (conda `aiml`), pandas, pydantic, streamlit 1.67, pytest, Groq OpenAI-compatible REST via stdlib `urllib` (no new deps).
 
-**Spec:** `PLAN.md` (v2) + decisions from the 2 Dec session (Groq instead of Gemini, pre-translated notes, lead-time metric, HAL-X out of scope).
+**Spec:** `PLAN.md` (v2) + decisions from the 2 Dec session (Groq instead of Gemini, pre-translated notes, lead-time metric, HAL-X THX-02 as independent auditor (Task 4b)).
 
 ## Global Constraints
 
@@ -206,6 +206,27 @@ Loop: system prompt (Azerbaijani) = PLAN.md §4 prompt + "Əvvəl `compare_with_
 
 ---
 
+### Task 4b: Independent auditor — HAL-X THX-02 (`verifier.py`)
+
+Role: the LLM investigates and proposes causes; THX-02 (Azerbaijani decision model, free API, no key) independently scores each cause against the tool evidence. Tested 2 Dec on 15 Oct evidence: true causes 0.83 / 0.98, false causes 0.005 / 0.015 (THX-01 was much worse, do not use).
+
+**Files:**
+- Create: `verifier.py`, `tests/test_verifier.py`
+- Modify: `agent.py` (Cause model + call after `verify_evidence`), `app.py` badge (Task 5)
+
+**Interfaces:**
+- `Cause` gains two fields excluded from the LLM schema (set by Python only): `audit: float | None = None`, `audit_disagrees: bool = False`. Use `Field(default=None, exclude=False)` and build the LLM schema from a separate `CauseLLM`/`ResultLLM` (same fields minus audit) so the model never fills them.
+- `score_claim(claim: str, evidence: str, timeout: float = 8) -> float | None` — POST `https://api.hal-x.ai/v1/systemone`, body `{"model":"thx-02","state": evidence,"questions":{"h":{"type":"noul","question":"Does the evidence support this statement? " + claim}}}`, header `User-Agent: sanayepulse/1.0`; returns `answers.h.noul`; any error/timeout → `None`.
+- `audit(result: Result, evidence: str) -> Result` — for each cause sets `audit = score_claim(cause.title + ". " + cause.reasoning, evidence)`; if status `"təsdiqləndi"` and `audit is not None and audit < 0.5` → status `"ehtimal"`, `audit_disagrees = True`. Evidence string = JSON of all tool results of the run, truncated to 6000 chars. If every call returns None, result unchanged (demo continues without badges).
+- `agent.investigate` calls `audit` right after `verify_evidence`, before caching; yields `{"type":"tool_call","name":"HAL-X THX-02 audit","args":{}}` then a `tool_result` summary like `"3 səbəb yoxlandı, 1 uyğunsuzluq"` so the audit shows in the live trace.
+
+- [ ] **Step 1: Failing tests** (monkeypatch `verifier._post`): `test_downgrades_on_disagreement` (confirmed cause, score 0.2 → `"ehtimal"`, `audit_disagrees`); `test_keeps_on_agreement` (0.83 → stays `"təsdiqləndi"`, `audit == 0.83`); `test_api_down_leaves_result` (`_post` raises → audit None, status unchanged); `test_rejected_cause_not_upgraded` ("rədd edildi" with 0.9 stays rejected).
+- [ ] **Step 2: Run, expect FAIL.** **Step 3: Implement.** **Step 4: Run, expect PASS.**
+- [ ] **Step 5: Live check** — `python -c "from verifier import score_claim; print(score_claim('The OEE drop was caused by a raw material shortage.', 'Unplanned stops: CUTTER conveyor replacement 277 min. No material shortage events.'))"` → value < 0.1.
+- [ ] **Step 6: Commit** — `git add verifier.py tests/test_verifier.py agent.py && git commit -m "feat: HAL-X THX-02 independent audit of causes"`
+
+---
+
 ### Task 5: Streamlit UI (`app.py`)
 
 **Files:**
@@ -219,7 +240,7 @@ Layout (one page, dark theme already configured):
 2. OEE line chart (Plotly is not installed → use `st.altair_chart`, Altair ships with Streamlit): OEE line, red points on `red_days`, yellow ticks on `signal_onsets` dates (tooltip: location).
 3. Day selector `st.selectbox` listing red days first (label `"🔴 2025-10-15 — OEE 14%"`), then all days. Under it, if a signal onset at the dominant location precedes the red day: banner `"⏱ Sistem bu problemi {N} gün əvvəl görərdi ({location}, {onset date})"` via `lead_time_days`.
 4. Button "Araşdır" → `st.status("Agent araşdırır…")` streams each step (`🔧 get_downtime_events(2025-10-15)` / `→ summary`); a `cache` badge when `cached`.
-5. Three blocks with exact headings "1. Nə baş verdi?", "2. Mümkün səbəb nədir?", "3. Nəyi yoxlamaq lazımdır?". Causes shown with ✅/❌/❓ by status and evidence IDs as chips; under each cause, cited events are shown inline (not in an expander): id, location, minutes, and for non-empty notes `🇬🇷 <original> → 🇦🇿 <note_az>` (show only the original when it is already English). Block 3 = checklist + "Məsul: …" + priority badge (this is the Work Order).
+5. Three blocks with exact headings "1. Nə baş verdi?", "2. Mümkün səbəb nədir?", "3. Nəyi yoxlamaq lazımdır?". Causes shown with ✅/❌/❓ by status, a badge `Müstəqil yoxlama (HAL-X): 83%` when `audit` is set, and `⚠ auditor razı deyil` when `audit_disagrees` and evidence IDs as chips; under each cause, cited events are shown inline (not in an expander): id, location, minutes, and for non-empty notes `🇬🇷 <original> → 🇦🇿 <note_az>` (show only the original when it is already English). Block 3 = checklist + "Məsul: …" + priority badge (this is the Work Order).
 6. Footer: data source credit from Global Constraints.
 
 `error` steps render `st.error` with the message; nothing raises to the page.
@@ -235,5 +256,5 @@ Layout (one page, dark theme already configured):
 - [ ] Run the full suite: `python -m pytest -q` → all pass.
 - [ ] Cache fresh runs for `2025-10-15` and `2025-10-03`; optional `2025-12-01`.
 - [ ] Record a 60–90 s screen video of the 2025-10-15 flow as backup.
-- [ ] 4–5 slides per PLAN.md §7. Slide numbers come only from the app: OEE 14%, "5 gün əvvəl", 7 red days / 14 early-signal onsets over 62 days. Data credit on the last slide. One line on next steps: HAL-X THX for indexing large logs locally.
+- [ ] 4–5 slides per PLAN.md §7. Slide numbers come only from the app: OEE 14%, "5 gün əvvəl", 7 red days / 14 early-signal onsets over 62 days. Data credit on the last slide. One slide line: "LLM araşdırır, yerli HAL-X THX-02 müstəqil yoxlayır."
 - [ ] Commit, zip or push per HackathonHost rules, upload by 16:45.
