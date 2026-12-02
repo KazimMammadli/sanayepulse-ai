@@ -4,7 +4,7 @@ from tools import TOOL_SPECS, run_tool
 def test_top_event_15_oct_and_planned_included():
     r = run_tool("get_downtime_events", {"date": "2025-10-15"})
     ev = r["events"]
-    assert ev[0]["location"] == "CUTTER" and all(e["id"].startswith("EVT-") for e in ev)
+    assert ev[0]["location"] == "Kəsici" and all(e["id"].startswith("EVT-") for e in ev)
     # data has Planned-Included events on 15 Oct; Not-included must be absent
     assert any(e["type"] == "Planned - Included in OEE" for e in ev)
     assert not any(e["type"] == "Planned - Not included in OEE" for e in ev)
@@ -16,7 +16,7 @@ def test_weakest_component():
 
 
 def test_recurring_cutter():
-    r = run_tool("find_recurring_signals", {"location": "CUTTER", "before_date": "2025-10-15"})
+    r = run_tool("find_recurring_signals", {"location": "Kəsici", "before_date": "2025-10-15"})
     assert r["count"] >= 5 and "2025-10-09" in r["signal_onsets"]
 
 

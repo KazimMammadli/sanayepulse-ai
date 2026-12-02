@@ -114,7 +114,7 @@ def test_brief_lines_preformatted(monkeypatch):
     f = agent.morning_brief("2025-10-16")["facts"]
     assert f["oee_line"] == "OEE 34.3% (normal 65.7%, \u221231.4 p.p.)"
     assert f["day_line"] == "Qırmızı gün: bəli"
-    assert "CUTTER: erkən xəbərdarlıq 2025-10-14 → qırmızı gün 2025-10-15 (1 gün" in f["signal_lines"][0]
+    assert "Kəsici: diqqət siqnalı 2025-10-14" in f["signal_lines"][0] and "× çox" in f["signal_lines"][0] and "proqnoz" not in f["signal_lines"][0]
 
 
 def test_plain_strips_markdown_and_keys():
@@ -125,3 +125,14 @@ def test_plain_strips_markdown_and_keys():
 def test_brief_facts_translated():
     f = agent.morning_brief("2025-10-16")["facts"]
     assert f["weakest_component"] == "Mövcudluq" and f["stops_line"].startswith("Ən böyük plansız")
+
+
+def test_clean_prose():
+    s = "Kəsici dayandı (EVT-080, EVT-084), unplanned Availability‑ni azaltdı. EVT-081 və find_recurring_signals gördü."
+    out = agent._clean(s)
+    assert "EVT" not in out and "find_" not in out and "Availability" not in out and "unplanned" not in out
+    assert out.startswith("Kəsici dayandı, plansız Mövcudluq azaltdı.")
+
+
+def test_prompt_separates_outputs():
+    assert "səbəb və tövsiyə YOXDUR" in agent.SYSTEM and "heç bir mətn sahəsində" in agent.SYSTEM

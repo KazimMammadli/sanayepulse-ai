@@ -21,6 +21,18 @@ def load_oee():
     return out.sort_values("date").reset_index(drop=True)
 
 
+LOCATION_AZ = {
+    "CUTTER": "Kəsici", "HACKING STATION": "Kərpic yığma stansiyası", "EXTRUDER PRESS": "Ekstruder pres",
+    "DRYER": "Qurutma kamerası", "KILN": "Soba", "HYDRAULIC ELEVATOR (LOADING)": "Hidravlik lift (yükləmə)",
+    "HYDRAULIC ELEVATOR (UNLOADING)": "Hidravlik lift (boşaltma)", "SILO": "Silos", "PACKAGING": "Qablaşdırma",
+    "LINE 52": "Xətt 52", "ROBOT (HACKING STATION)": "Robot (yığma stansiyası)", "ROBOT (EXTRUDER PRESS)": "Robot (ekstruder)",
+    "PAN MILL": "Diskli dəyirman", "ROLLER MILL A": "Valslı dəyirman A", "ROLLER MILL B": "Valslı dəyirman B",
+    "ROLLER MILL C": "Valslı dəyirman C", "CONVAYOR BELTS": "Konveyer lentləri", "BOX FEEDERS": "Qutu qidalandırıcıları",
+    "SCREEN FEEDER": "Ələkli qidalandırıcı", "MIDDLE RACK TRANSPORTER": "Orta rəf daşıyıcısı",
+    "EMPTY RACK TRANSPORTER": "Boş rəf daşıyıcısı",
+}
+
+
 @cache
 def load_events():
     d = pd.read_csv(EVT_CSV, encoding="utf-8-sig", dtype=str)
@@ -32,10 +44,11 @@ def load_events():
         "id": [f"EVT-{i + 1:03d}" for i in range(len(d))],
         "date": pd.to_datetime(d.Date, format="%m/%d/%y"),
         "product": d.Productcode, "group": d.StopGroup, "stop": d.Stop, "type": d.StopType,
-        "location": clean(d.StopLocation), "note": clean(d.ExtraText),
+        "location_orig": clean(d.StopLocation), "note": clean(d.ExtraText),
         "start": pd.to_datetime(d.StopStartTime), "end": pd.to_datetime(d.StopEndTime),
         "minutes": d["StopDuration(min)"].astype(float),
     })
+    e["location"] = e.location_orig.map(LOCATION_AZ).fillna(e.location_orig)
     e["note_az"] = e.note
     if os.path.exists(NOTES_AZ):
         az = pd.read_csv(NOTES_AZ, encoding="utf-8-sig", dtype=str).set_index("note").note_az

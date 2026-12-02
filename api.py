@@ -34,7 +34,14 @@ def _lead(r, ev, on):
         return None
     loc = un.groupby("location").minutes.sum().idxmax()
     d = lead_time_days(on, loc, r.date)
-    return None if d is None else {"days": d, "location": loc, "date": (r.date - pd.Timedelta(days=d)).strftime("%Y-%m-%d")}
+    if d is None:
+        return None
+    day = r.date - pd.Timedelta(days=d)
+    o = on[(on.location == loc) & (on.date == day)].iloc[0]
+    out = {"days": d, "location": loc, "date": day.strftime("%Y-%m-%d")}
+    if o.baseline_weekly > 0:
+        out["ratio"] = round(float(o.last7 / o.baseline_weekly), 1)
+    return out
 
 
 @app.get("/api/overview")
@@ -55,8 +62,8 @@ def overview():
 
 
 @app.get("/api/investigate")
-def investigate(date: str):
-    return _sse(agent.investigate(date))
+def investigate(date: str, mode: str = "replay"):
+    return _sse((mode == "replay" and agent.replay_cached(date)) or agent.investigate(date))
 
 
 class ChatIn(BaseModel):

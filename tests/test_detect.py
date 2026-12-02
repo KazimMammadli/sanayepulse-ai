@@ -20,15 +20,15 @@ def test_red_days_exact():
 def test_signal_onsets_cutter_and_noise():
     on = signal_onsets(load_events(), load_oee())
     assert len(on) == 15
-    cutter = on[on.location == "CUTTER"].date.dt.strftime("%Y-%m-%d").tolist()
+    cutter = on[on.location == "Kəsici"].date.dt.strftime("%Y-%m-%d").tolist()
     assert "2025-10-09" in cutter
     assert "" not in set(on.location)
     assert on.date.min() >= pd.Timestamp("2025-10-06")  # 14-day warm-up
 
 def test_lead_time_cutter():
     on = signal_onsets(load_events(), load_oee())
-    assert lead_time_days(on, "CUTTER", pd.Timestamp("2025-10-15")) == 6
-    assert lead_time_days(on, "KILN", pd.Timestamp("2025-10-15")) is None
+    assert lead_time_days(on, "Kəsici", pd.Timestamp("2025-10-15")) == 6
+    assert lead_time_days(on, "Soba", pd.Timestamp("2025-10-15")) is None
 
 def test_note_az_mapped_by_note(tmp_path, monkeypatch):
     import detect

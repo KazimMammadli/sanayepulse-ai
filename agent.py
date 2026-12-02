@@ -1,4 +1,4 @@
-import json, re
+import json, re, time
 from pathlib import Path
 from typing import Iterator, Literal
 
@@ -12,12 +12,14 @@ from tools import TOOL_SPECS, run_tool
 
 CACHE = Path("cache")
 MAX_ROUNDS = 4
+DELAYS = {"tool_call": 0.7, "tool_result": 0.5, "audit": 0.9, "final": 0.6}  # replay pacing, seconds
+COMP = {"Availability": "Mövcudluq", "Performance": "Performans", "Quality": "Keyfiyyət"}
 SYSTEM = (
     "Sən zavodun OEE göstəricisinin niyə düşdüyünü araşdıran analitiksən. Yalnız oxumaq üçün alətlərin var. "
     "Özün qərar ver hansı aləti çağırasan. Ən azı iki hipotez qur və ən azı birini alətlə yoxlayıb rədd et. "
     "Rəqəm hesablamırsan, rəqəmləri yalnız alət nəticələrindən götür. `note_az` sahəsini işlət, tərcümə etmə. "
-    "Planlı dayanmalar (`type`) səbəb deyil, kontekstdir. Sübut kimi yalnız alətdən gələn EVT- identifikatorlarını göstər. "
-    "Yekun nəticədə checklist 3-5 konkret fiziki iş olsun, adlı avadanlıq üzərində, hər biri rol ilə başlasın, məsələn «Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla»; analiz və ya monitorinq tapşırığı yazma. responsible zavod rolu olsun: Mexanik, Elektrik-avtomatika, Texnoloq, Növbə rəisi və ya Təchizat. find_recurring_signals həmin günə qədər erkən siqnal tarixləri və ya təkrarlanan dayanmalar göstərirsə, onları «erkən xəbərdarlıq» kimi what_happened-də və ya təsdiqlənmiş səbəbin izahında qeyd et (tarixi və təkrar sayını alətdən götür). what_happened QISA olsun: 2-3 qısa cümlə, ən çox ~45 söz, ən çox 2 EVT identifikatoru, ingilis sözü və alət adı olmadan; təfərrüatı səbəbin reasoning sahəsinə yaz. «unplanned» əvəzinə «plansız» yaz. Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
+    "Planlı dayanmalar (`type`) səbəb deyil, kontekstdir. Sübut identifikatorlarını (EVT-...) yalnız evidence_ids sahəsində göstər, heç bir mətn sahəsində (what_happened, title, reasoning) EVT- yazma; avadanlıq adlarını alət nəticəsindəki kimi (Azərbaycanca) yaz. "
+    "Yekun nəticədə checklist 3-5 konkret fiziki iş olsun, adlı avadanlıq üzərində, hər biri rol ilə başlasın, məsələn «Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla»; analiz və ya monitorinq tapşırığı yazma. responsible zavod rolu olsun: Mexanik, Elektrik-avtomatika, Texnoloq, Növbə rəisi və ya Təchizat. erkən siqnal alətı həmin günə qədər erkən siqnal tarixləri və ya təkrarlanan dayanmalar göstərirsə, onları «diqqət siqnalı» kimi what_happened-də və ya təsdiqlənmiş səbəbin izahında qeyd et (tarixi və təkrar sayını alətdən götür). Üç çıxış üst-üstə düşməsin: what_happened yalnız günün faktlarıdır (hansı göstərici normaldan nə qədər düşüb, ən böyük dayanma harada və neçə dəqiqə), səbəb və tövsiyə YOXDUR, ən çox 2 qısa cümlə; səbəbin reasoning sahəsi yalnız niyə (sübuta əsaslanan izah), hərəkət tövsiyəsi YOXDUR; checklist yalnız işlərdir. what_happened ən çox ~45 söz, ingilis sözü olmadan; heç bir mətndə (reasoning daxil) alət adı (get_..., find_..., compare_...) yazma; komponentləri Mövcudluq, Performans, Keyfiyyət adlandır (Availability/Performance/Quality yazma); təfərrüatı səbəbin reasoning sahəsinə yaz. «unplanned» əvəzinə «plansız» yaz. Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
 
 
 class Cause(BaseModel):
@@ -53,13 +55,23 @@ def verify_evidence(result: Result, seen_ids) -> Result:
     return r
 
 
+def _clean(t: str) -> str:
+    """Model ignores prose rules: strip EVT ids and tool names, map English KPI words."""
+    t = re.sub(r"\s*\(\s*EVT-\d+(?:\s*(?:,|;|və)\s*EVT-\d+)*\s*\)", "", t)
+    t = re.sub(r"\s*EVT-\d+", "", t)
+    t = re.sub(r"\b(?:get|find|compare)_\w+", "", t)
+    t = re.sub(r"(?i)unplan\w*", "plansız", t)
+    t = re.sub(r"(Availability|Performance|Quality)(?:[\u2010-\u2015-]\w+)?", lambda m: COMP[m[1]], t)
+    return re.sub(r"\s+([,.;:])", r"\1", re.sub(r"[ \t]{2,}", " ", t)).strip()
+
+
 def _summary(name: str, res: dict) -> str:
     if "error" in res:
         return "Alət xəta qaytardı"
     if name == "get_kpi":
         return f"{len(res['days'])} günün göstəriciləri"
     if name == "compare_with_baseline":
-        return f"Ən zəif komponent: {res['weakest_component']}"
+        return f"Ən zəif komponent: {COMP.get(res['weakest_component'], res['weakest_component'])}"
     ev = res["events"]
     if not ev:
         return "Hadisə tapılmadı"
@@ -120,6 +132,19 @@ def _replay(date: str) -> Iterator[dict]:
         yield {"type": "error", "message": "Qiymətləndirmə xidməti hazırda əlçatmazdır və bu tarix üçün saxlanmış nəticə yoxdur."}
 
 
+def replay_cached(date: str) -> Iterator[dict] | None:
+    """Cached run streamed as if live; None when no cache exists."""
+    f = CACHE / f"{date}.json"
+    if not f.exists():
+        return None
+
+    def gen():
+        for s in json.loads(f.read_text()):
+            time.sleep(DELAYS["audit" if s.get("name") == "HAL-X THX-02 audit" and s["type"] == "tool_call" else s["type"]])
+            yield s
+    return gen()
+
+
 def investigate(date: str) -> Iterator[dict]:
     seen, steps = {}, []
     messages = [{"role": "system", "content": SYSTEM},
@@ -136,11 +161,16 @@ def investigate(date: str) -> Iterator[dict]:
         yield {"type": "error", "message": "Model düzgün formatda cavab vermədi. Yenidən cəhd edin."}
         return
     r = verify_evidence(r, seen)
-    r.what_happened = re.sub(r"(?i)unplan\w*", "plansız", r.what_happened)  # model ignores the prompt rule
+    r.what_happened = _clean(r.what_happened)
+    for c in r.causes:
+        c.title, c.reasoning = _clean(c.title), _clean(c.reasoning)
+    r.checklist = [_clean(x) for x in r.checklist]
     yield {"type": "tool_call", "name": "HAL-X THX-02 audit", "args": {}}
+    steps.append({"type": "tool_call", "name": "HAL-X THX-02 audit", "args": {}})
     r = audit(r, date, run_tool("compare_with_baseline", {"date": date}), seen)
     n = sum(c.audit_disagrees for c in r.causes)
-    yield {"type": "tool_result", "name": "HAL-X THX-02 audit", "summary": f"{len(r.causes)} səbəb yoxlandı, {n} uyğunsuzluq"}
+    steps.append({"type": "tool_result", "name": "HAL-X THX-02 audit", "summary": f"{len(r.causes)} səbəb yoxlandı, {n} uyğunsuzluq"})
+    yield steps[-1]
     final = {"type": "final", "result": r.model_dump()}
     steps.append(final)
     CACHE.mkdir(exist_ok=True)
@@ -155,7 +185,7 @@ def _plain(text: str) -> str:
 
 
 def chat_answer(date: str, question: str, history: list[dict]) -> Iterator[dict]:
-    system = SYSTEM + f" İstifadəçi {date} tarixi haqqında soruşur. Cavab 2-4 cümlədən ibarət sadə Azərbaycan nəsri olsun: markdown, ulduz, siyahı, JSON və sahə adları (what_happened, evidence_ids və s.) olmasın. Sübut üçün EVT- identifikatorlarını mətndə yaza bilərsən."
+    system = SYSTEM + f" İstifadəçi {date} tarixi haqqında soruşur. Cavab 2-4 cümlədən ibarət sadə Azərbaycan nəsri olsun: markdown, ulduz, siyahı, JSON və sahə adları (what_happened, evidence_ids və s.) olmasın."
     f = CACHE / f"{date}.json"
     if f.exists():
         fin = [s for s in json.loads(f.read_text()) if s["type"] == "final"]
@@ -170,8 +200,8 @@ def chat_answer(date: str, question: str, history: list[dict]) -> Iterator[dict]
         yield {"type": "error", "message": "Cavab hazırda əlçatmazdır, bir az sonra yenidən cəhd edin."}
         return
     text = re.sub("[\u2010-\u2015]", "-", m.get("content") or "")  # model emits non-ASCII hyphens in ids
-    text = _plain(text)
-    yield {"type": "answer", "text": text, "evidence_ids": [i for i in dict.fromkeys(re.findall(r"EVT-\d+", text)) if i in seen]}
+    ids = [i for i in dict.fromkeys(re.findall(r"EVT-\d+", text)) if i in seen]
+    yield {"type": "answer", "text": _clean(_plain(text)), "evidence_ids": ids}
 
 
 def morning_brief(as_of: str) -> dict:
@@ -196,7 +226,8 @@ def morning_brief(as_of: str) -> dict:
     for _, r in on[(on.date >= lo) & (on.date <= end)].iterrows():
         nxt = reds[(reds > r.date) & (reds <= end)]
         sig.append({"date": r.date.strftime("%Y-%m-%d"), "location": r.location,
-                    "lead_days": int((nxt.min() - r.date).days) if len(nxt) else None})
+                    "lead_days": int((nxt.min() - r.date).days) if len(nxt) else None,
+                    "ratio": round(float(r.last7 / r.baseline_weekly), 1) if r.baseline_weekly > 0 else None})
     facts = {"red_day": bool((reds == end).any()), "oee": k["today"]["OEE"], "baseline_oee": k["baseline_median_10d"]["OEE"],
              "weakest_component": {"Availability": "Mövcudluq", "Performance": "Performans", "Quality": "Keyfiyyət"}[k["weakest_component"]],
              "top_stops": [{"location": e["location"], "minutes": e["minutes"], "note_az": e["note_az"]} for e in stops],
@@ -206,13 +237,14 @@ def morning_brief(as_of: str) -> dict:
     facts["stops_line"] = "Ən böyük plansız dayanmalar: " + "; ".join(
         f"{e['location']} {e['minutes']} dəq ({e['note_az']})" for e in facts["top_stops"])
     facts["day_line"] = "Qırmızı gün: bəli" if facts["red_day"] else "Qırmızı gün: xeyr"
-    facts["signal_lines"] = [f"{s['location']}: erkən xəbərdarlıq {s['date']}" + (
-        f" → qırmızı gün {(pd.Timestamp(s['date']) + pd.Timedelta(days=s['lead_days'])).strftime('%Y-%m-%d')} ({s['lead_days']} gün sonra, artıq baş verib)"
-        if s["lead_days"] is not None else " (qırmızı gün olmayıb)") for s in sig]
+    facts["signal_lines"] = [f"{s['location']}: diqqət siqnalı {s['date']}" + (
+        f" (son 7 gündə kiçik dayanmalar normadan {s['ratio']}× çox)" if s["ratio"] else "") + (
+        f"; sonra qırmızı gün: {(pd.Timestamp(s['date']) + pd.Timedelta(days=s['lead_days'])).strftime('%Y-%m-%d')}"
+        if s["lead_days"] is not None else "") for s in sig]
     out = {"as_of": as_of, "alerts": alerts, "facts": facts, "text": None}
-    prompt = ("Zavod rəhbəri üçün səhər xülasəsi yaz: 3-5 qısa Azərbaycan dilində ayrı bənd, hər biri ayrı sətirdə «- » ilə: "
+    prompt = ("Zavod rəhbəri üçün səhər xülasəsi yaz (ümumi vəziyyətin qısa icmalı, kök səbəb analizi yox): 3-5 qısa Azərbaycan dilində ayrı bənd, hər biri ayrı sətirdə «- » ilə: "
               "1) oee_line və day_line-ı olduğu kimi köçür; 2) ən zəif komponenti (weakest_component) yaz; 3) stops_line-ı köçür; "
-              "4) əsas risk: signal_lines sətirlərini keçmiş zamanda köçür; "
+              "4) signal_lines sətirlərini olduğu kimi köçür; «proqnoz», «qəza riski», «erkən xəbərdarlıq» sözlərini işlətmə; "
               "5) bir konkret fiziki iş, rolla başlasın (Mexanik, Elektrik-avtomatika, Texnoloq və ya Növbə rəisi), adlı avadanlıq üzərində, "
               "dayanma qeydlərinə əsaslanaraq, məsələn «Mexanik: HACKING STATION-də soba çıxışı konveyerinin itələyicisini yoxla»; analiz/plan yazma. "
               "Rəqəmləri yalnız bu hazır sətirlərdən köçür, heç vaxt hesablama və ya yenidən ifadə etmə; faizlər % ilə qalsın. "
