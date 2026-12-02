@@ -1,0 +1,87 @@
+import json
+
+import agent
+from llm import LLMError
+
+GOOD = {"what_happened": "OEE düşdü", "checklist": ["Bıçağı yoxla"], "responsible": "Texniki xidmət",
+        "priority": "Təcili",
+        "causes": [{"title": "Kəsici", "reasoning": "təkrar dayanma", "evidence_ids": ["EVT-1", "EVT-999"],
+                    "status": "təsdiqləndi"}]}
+
+
+def msg(content):
+    return {"role": "assistant", "content": content}
+
+
+def tool_msg(name, args):
+    return {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}
+
+
+def test_verify_evidence_drops_unseen():
+    r = agent.Result(**{**GOOD, "causes": GOOD["causes"] + [
+        {"title": "x", "reasoning": "y", "evidence_ids": ["EVT-999"], "status": "təsdiqləndi"},
+        {"title": "z", "reasoning": "y", "evidence_ids": [], "status": "rədd edildi"}]})
+    v = agent.verify_evidence(r, {"EVT-1"})
+    assert v.causes[0].evidence_ids == ["EVT-1"] and v.causes[0].status == "təsdiqləndi"
+    assert v.causes[1].evidence_ids == [] and v.causes[1].status == "ehtimal"
+    assert v.causes[2].status == "rədd edildi"
+
+
+def test_loop_runs_tool_then_final(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path)
+    seq = [tool_msg("get_downtime_events", {"date": "2025-10-15"}), msg("hazır")]
+
+    def fake(messages, tools=None, response_format=None, timeout=30):
+        return msg(json.dumps(GOOD)) if response_format else seq.pop(0)
+    monkeypatch.setattr(agent, "chat", fake)
+    steps = list(agent.investigate("2025-10-15"))
+    assert [s["type"] for s in steps] == ["tool_call", "tool_result", "final"]
+    assert "hadisə" in steps[1]["summary"]
+    assert "EVT-999" not in steps[2]["result"]["causes"][0]["evidence_ids"]
+    assert (tmp_path / "2025-10-15.json").exists()
+
+
+def test_bad_json_falls_back_then_errors(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path)
+    calls = []
+
+    def fake(messages, tools=None, response_format=None, timeout=30):
+        calls.append(response_format)
+        return msg("bu json deyil")
+    monkeypatch.setattr(agent, "chat", fake)
+    steps = list(agent.investigate("2025-10-15"))
+    assert steps[-1]["type"] == "error"
+    assert [c["type"] for c in calls if c] == ["json_schema", "json_object"]
+
+
+def test_llm_error_uses_cache(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path)
+    saved = [{"type": "tool_call", "name": "a", "args": {}}, {"type": "final", "result": GOOD}]
+    (tmp_path / "2025-10-15.json").write_text(json.dumps(saved))
+
+    def boom(*a, **k):
+        raise LLMError("x")
+    monkeypatch.setattr(agent, "chat", boom)
+    steps = list(agent.investigate("2025-10-15"))
+    assert len(steps) == 2 and all(s["cached"] for s in steps)
+    monkeypatch.setattr(agent, "CACHE", tmp_path / "none")
+    assert list(agent.investigate("2025-10-15"))[-1]["type"] == "error"
+
+
+def test_chat_answer_returns_text(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "CACHE", tmp_path)
+    seq = [tool_msg("get_downtime_events", {"date": "2025-10-15"}), msg("Bəli, EVT\u2011159 və EVT-99999 bax.")]
+    monkeypatch.setattr(agent, "chat", lambda *a, **k: seq.pop(0))
+    steps = list(agent.chat_answer("2025-10-15", "Sual?", []))
+    a = steps[-1]
+    assert a["type"] == "answer" and a["evidence_ids"] == ["EVT-159"] and "Bəli" in a["text"] and "EVT-99999" not in a["evidence_ids"]
+
+
+def test_brief_without_llm_keeps_alerts(monkeypatch):
+    def boom(*a, **k):
+        raise LLMError("x")
+    monkeypatch.setattr(agent, "chat", boom)
+    b = agent.morning_brief("2025-10-16")
+    assert b["text"] is None and b["as_of"] == "2025-10-16"
+    assert any(a["date"] == "2025-10-15" for a in b["alerts"])

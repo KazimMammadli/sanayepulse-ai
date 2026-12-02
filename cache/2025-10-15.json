@@ -1,0 +1,62 @@
+[
+ {
+  "type": "tool_call",
+  "name": "get_downtime_events",
+  "args": {
+   "date": "2025-10-15",
+   "location": "CUTTER"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "get_downtime_events",
+  "summary": "2 hadisə, ən böyüyü CUTTER 276.8 dəq"
+ },
+ {
+  "type": "tool_call",
+  "name": "compare_with_baseline",
+  "args": {
+   "date": "2025-10-15"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "compare_with_baseline",
+  "summary": "Ən zəif komponent: Availability"
+ },
+ {
+  "type": "final",
+  "result": {
+   "what_happened": "2025-10-15 tarixində OEE 0.141 səviyyəsinə düşdü. Analiz göstərdi ki, bu, əsasən planlanmamış dayanma vaxtının (EVT-159, EVT-158) 280 dəqiqəyə yüksəlməsi ilə əlaqədardır, bu da mövcudluq (Availability) göstəricisinin kəskin azalmasına səbəb oldu.",
+   "causes": [
+    {
+     "title": "Artıq planlanmamış dayanmalar",
+     "reasoning": "CUTTER bölməsində 2025-10-15 tarixində qeydə alınan iki planlanmamış dayanma hadisəsi (EVT-159, EVT-158) ümumilikdə 280.2 dəqiqə dayanma yaradır. Bu, bazal median (65 dəq) ilə müqayisədə çox yüksəkdir və mövcudluq (Availability) göstəricisinin aşağı düşməsinə, nəticədə OEE-nin azalmasına gətirib çıxarır.",
+     "evidence_ids": [
+      "EVT-159",
+      "EVT-158"
+     ],
+     "status": "təsdiqləndi",
+     "audit": null,
+     "audit_disagrees": false
+    },
+    {
+     "title": "Keyfiyyət problemi",
+     "reasoning": "Keyfiyyət göstəricisi (Quality) 0.993 olaraq qalır və bazal median ilə eyni səviyyədədir, buna görə də itirilən kərpic sayı və keyfiyyətlə bağlı digər faktorlarda artım müşahidə olunmadı. Bu səbəbdən keyfiyyət problemi OEE düşüşünə təsir etməyib.",
+     "evidence_ids": [],
+     "status": "rədd edildi",
+     "audit": null,
+     "audit_disagrees": false
+    }
+   ],
+   "checklist": [
+    "Konveyer (CUTTER) dayanmalarının kök səbəblərini araşdır və düzəlt",
+    "Planlanmamış dayanma riskini azaltmaq üçün preventive baxım planını yenilə",
+    "Mövcudluq göstəricilərini gündəlik izləmək üçün monitorinq sistemini gücləndir",
+    "Keyfiyyət göstəricilərini eyni səviyyədə saxlamaq üçün mövcud keyfiyyət monitorinqini davam etdir"
+   ],
+   "responsible": "İstehsalat üzrə menecer",
+   "priority": "Təcili"
+  }
+ }
+]

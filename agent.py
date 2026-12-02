@@ -1,0 +1,185 @@
+import json, re
+from pathlib import Path
+from typing import Iterator, Literal
+
+import pandas as pd
+from pydantic import BaseModel, ValidationError
+
+from detect import lead_time_days, load_events, load_oee, red_days, signal_onsets
+from llm import LLMError, chat
+from tools import TOOL_SPECS, run_tool
+
+CACHE = Path("cache")
+MAX_ROUNDS = 4
+SYSTEM = (
+    "Sən zavodun OEE göstəricisinin niyə düşdüyünü araşdıran analitiksən. Yalnız oxumaq üçün alətlərin var. "
+    "Özün qərar ver hansı aləti çağırasan. Ən azı iki hipotez qur və ən azı birini alətlə yoxlayıb rədd et. "
+    "Rəqəm hesablamırsan, rəqəmləri yalnız alət nəticələrindən götür. `note_az` sahəsini işlət, tərcümə etmə. "
+    "Planlı dayanmalar (`type`) səbəb deyil, kontekstdir. Sübut kimi yalnız alətdən gələn EVT- identifikatorlarını göstər. "
+    "Bütün cavab təbii Azərbaycan dilində olsun. Məlumat çatışmırsa, bunu açıq de.")
+
+
+class Cause(BaseModel):
+    title: str
+    reasoning: str
+    evidence_ids: list[str]
+    status: Literal["təsdiqləndi", "rədd edildi", "ehtimal"]
+    audit: float | None = None
+    audit_disagrees: bool = False
+
+
+class Result(BaseModel):
+    what_happened: str
+    causes: list[Cause]
+    checklist: list[str]
+    responsible: str
+    priority: Literal["Təcili", "Planlı", "Müşahidə"]
+
+
+def _schema() -> dict:
+    s = Result.model_json_schema()
+    for k in ("audit", "audit_disagrees"):
+        s["$defs"]["Cause"]["properties"].pop(k)
+    return s
+
+
+def verify_evidence(result: Result, seen_ids) -> Result:
+    r = result.model_copy(deep=True)
+    for c in r.causes:
+        c.evidence_ids = [i for i in c.evidence_ids if i in seen_ids]
+        if not c.evidence_ids and c.status != "rədd edildi":
+            c.status = "ehtimal"
+    return r
+
+
+def _summary(name: str, res: dict) -> str:
+    if "error" in res:
+        return "Alət xəta qaytardı"
+    if name == "get_kpi":
+        return f"{len(res['days'])} günün göstəriciləri"
+    if name == "compare_with_baseline":
+        return f"Ən zəif komponent: {res['weakest_component']}"
+    ev = res["events"]
+    if not ev:
+        return "Hadisə tapılmadı"
+    top = max(ev, key=lambda e: e["minutes"])
+    return f"{len(ev)} hadisə, ən böyüyü {top['location'] or 'naməlum'} {top['minutes']} dəq"
+
+
+def _tool_rounds(messages, seen: set) -> Iterator[dict]:
+    """Run tool calls for up to MAX_ROUNDS; returns the model's tool-free reply, or None if rounds ran out."""
+    for _ in range(MAX_ROUNDS):
+        m = chat(messages, tools=TOOL_SPECS)
+        calls = m.get("tool_calls")
+        if not calls:
+            return m
+        messages.append(m)
+        for c in calls:
+            name, raw = c["function"]["name"], c["function"]["arguments"]
+            try:
+                args = json.loads(raw or "{}")
+            except json.JSONDecodeError:
+                args = {}
+            yield {"type": "tool_call", "name": name, "args": args}
+            res = run_tool(name, args)
+            seen.update(e["id"] for e in res.get("events", []))
+            yield {"type": "tool_result", "name": name, "summary": _summary(name, res)}
+            messages.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(res, ensure_ascii=False)})
+
+
+def _parse(m) -> Result | None:
+    try:
+        return Result.model_validate_json(m.get("content") or "")
+    except ValidationError:
+        return None
+
+
+def _final(messages) -> Result | None:
+    schema = _schema()
+    ask = {"role": "user", "content": "İndi yekun nəticəni verilmiş sxemə uyğun JSON kimi ver."}
+    try:
+        r = _parse(chat(messages + [ask], response_format={
+            "type": "json_schema", "json_schema": {"name": "result", "schema": schema}}))
+    except LLMError as e:
+        if "all API keys" in str(e):
+            raise
+        r = None  # HTTP 400: schema mode unsupported
+    if r:
+        return r
+    ask2 = {"role": "user", "content": "Yekun nəticəni yalnız bu sxemə uyğun JSON kimi ver:\n" + json.dumps(schema)}
+    return _parse(chat(messages + [ask2], response_format={"type": "json_object"}))
+
+
+def _replay(date: str) -> Iterator[dict]:
+    f = CACHE / f"{date}.json"
+    if f.exists():
+        for s in json.loads(f.read_text()):
+            yield {**s, "cached": True}
+    else:
+        yield {"type": "error", "message": "Qiymətləndirmə xidməti hazırda əlçatmazdır və bu tarix üçün saxlanmış nəticə yoxdur."}
+
+
+def investigate(date: str) -> Iterator[dict]:
+    seen, steps = set(), []
+    messages = [{"role": "system", "content": SYSTEM},
+                {"role": "user", "content": f"{date} tarixində OEE niyə düşdü? Araşdır."}]
+    try:
+        for s in _tool_rounds(messages, seen):
+            steps.append(s)
+            yield s
+        r = _final(messages)
+    except LLMError:
+        yield from _replay(date)
+        return
+    if r is None:
+        yield {"type": "error", "message": "Model düzgün formatda cavab vermədi. Yenidən cəhd edin."}
+        return
+    final = {"type": "final", "result": verify_evidence(r, seen).model_dump()}
+    steps.append(final)
+    CACHE.mkdir(exist_ok=True)
+    (CACHE / f"{date}.json").write_text(json.dumps(steps, ensure_ascii=False, indent=1))
+    yield final
+
+
+def chat_answer(date: str, question: str, history: list[dict]) -> Iterator[dict]:
+    system = SYSTEM + f" İstifadəçi {date} tarixi haqqında soruşur. Qısa və dəqiq cavab ver, sübut üçün EVT- identifikatorlarını yaz."
+    f = CACHE / f"{date}.json"
+    if f.exists():
+        fin = [s for s in json.loads(f.read_text()) if s["type"] == "final"]
+        if fin:
+            system += "\nBu günün əvvəlki araşdırma nəticəsi: " + json.dumps(fin[-1]["result"], ensure_ascii=False)
+    messages = [{"role": "system", "content": system}, *history, {"role": "user", "content": question}]
+    seen = set()
+    try:
+        m = yield from _tool_rounds(messages, seen)
+        m = m or chat(messages + [{"role": "user", "content": "İndi tool çağırmadan cavabı yaz."}])
+    except LLMError:
+        yield {"type": "error", "message": "Cavab hazırda əlçatmazdır, bir az sonra yenidən cəhd edin."}
+        return
+    text = re.sub("[\u2010-\u2015]", "-", m.get("content") or "")  # model emits non-ASCII hyphens in ids
+    yield {"type": "answer", "text": text, "evidence_ids": [i for i in dict.fromkeys(re.findall(r"EVT-\d+", text)) if i in seen]}
+
+
+def morning_brief(as_of: str) -> dict:
+    end = pd.Timestamp(as_of)
+    lo = end - pd.Timedelta(days=6)
+    oee, ev = load_oee(), load_events()
+    on = signal_onsets(ev, oee)
+    alerts = []
+    for _, r in red_days(oee).iterrows():
+        if lo <= r.date <= end:
+            leads = {l: lead_time_days(on, l, r.date) for l in on.location.unique()}
+            alerts.append({"kind": "red_day", "date": r.date.strftime("%Y-%m-%d"), "oee": round(float(r.OEE), 3),
+                           "drop": round(float(r["drop"]), 3),
+                           "erken_xeberdarliq_gun": [{"location": l, "days": d} for l, d in leads.items() if d is not None]})
+    for _, r in on[(on.date >= lo) & (on.date <= end)].iterrows():
+        alerts.append({"kind": "signal", "date": r.date.strftime("%Y-%m-%d"), "location": r.location, "last7": r.last7})
+    alerts.sort(key=lambda a: a["date"])
+    out = {"as_of": as_of, "alerts": alerts, "text": None}
+    prompt = ("Aşağıdakı JSON-a əsasən səhər xülasəsi yaz: 4-6 qısa Azərbaycan dilində bənd, hər biri ayrı sətirdə. "
+              "Yalnız JSON-dakı faktlardan istifadə et, rəqəm hesablama. erken_xeberdarliq_gun: qırmızı gündən neçə gün əvvəl avadanlıqda erkən siqnal yaranıb.\n" + json.dumps(out, ensure_ascii=False, default=str))
+    try:
+        out["text"] = chat([{"role": "user", "content": prompt}]).get("content")
+    except LLMError:
+        pass
+    return out
