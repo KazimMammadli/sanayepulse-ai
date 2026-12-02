@@ -54,17 +54,17 @@ export default function Home() {
       <Header />
       {err && <div className="mb-5"><ErrorBox>{err}</ErrorBox></div>}
       {selDay?.red && selDay.lead && (
-        <div className="step-in mb-5 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(203,239,79,.25)]">
+        <div className="step-in mb-5 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(216,149,26,.35)]">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
               <div className="label !text-on-ink">Qəza riski · erkən xəbərdarlıq</div>
-              <div className="disp mt-3 text-7xl font-semibold text-lime md:text-8xl">{selDay.lead.days} gün</div>
+              <div className="disp mt-3 text-7xl font-semibold text-warn md:text-8xl">{selDay.lead.days} gün</div>
               <div className="label mt-1 !text-on-ink">qabaqcadan</div>
               <p className="mt-4 max-w-xl text-xl text-on-ink">Sistem <b className="whitespace-nowrap font-medium text-paper">{short(selDay.lead.date)}</b> tarixində <b className="font-medium text-paper">{selDay.lead.location}</b> üzrə qəza riskini aşkarladı{selDay.lead.ratio ? <> — təkrarlanan kiçik dayanmalar normadan <b className="font-medium text-paper">{selDay.lead.ratio}×</b> çox idi.</> : "."} Böyük qəza <b className="whitespace-nowrap font-medium text-paper">{short(sel)}</b> tarixində baş verdi.</p>
             </div>
             <div className="num flex items-start gap-3 text-[13px] text-on-ink">
               <div className="text-center"><i className="mx-auto block h-3 w-3 rounded-full bg-warn" /><div className="mt-2 text-paper">{short(selDay.lead.date)}</div><div>Risk aşkarlandı</div></div>
-              <i className="mt-1.5 h-px w-24 bg-lime/60" />
+              <i className="mt-1.5 h-0.5 w-24 bg-gradient-to-r from-warn to-bad" />
               <div className="text-center"><i className="mx-auto block h-3 w-3 rounded-full bg-bad" /><div className="mt-2 text-paper">{short(sel)}</div><div>Qəza</div></div>
             </div>
           </div>
