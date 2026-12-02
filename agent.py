@@ -60,6 +60,7 @@ def _clean(t: str) -> str:
     t = re.sub(r"\s*\(\s*EVT-\d+(?:\s*(?:,|;|və)\s*EVT-\d+)*\s*\)", "", t)
     t = re.sub(r"\s*EVT-\d+", "", t)
     t = re.sub(r"\b(?:get|find|compare)_\w+", "", t)
+    t = t.replace("\u04af", "ü")  # qwen emits Cyrillic ү
     t = re.sub(r"(?i)unplan\w*", "plansız", t)
     t = re.sub(r"(Availability|Performance|Quality)(?:[\u2010-\u2015-]\w+)?", lambda m: COMP[m[1]], t)
     return re.sub(r"\s+([,.;:])", r"\1", re.sub(r"[ \t]{2,}", " ", t)).strip()

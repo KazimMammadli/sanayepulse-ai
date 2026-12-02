@@ -132,6 +132,7 @@ def test_clean_prose():
     out = agent._clean(s)
     assert "EVT" not in out and "find_" not in out and "Availability" not in out and "unplanned" not in out
     assert out.startswith("Kəsici dayandı, plansız Mövcudluq azaltdı.")
+    assert agent._clean("düşdү") == "düşdü"  # Cyrillic ү
 
 
 def test_prompt_separates_outputs():
