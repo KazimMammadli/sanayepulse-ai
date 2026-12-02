@@ -1,0 +1,58 @@
+"use client";
+import { useEffect, useState } from "react";
+import { getEvents } from "@/lib/api";
+import type { EventRow } from "@/lib/types";
+
+export const pct = (v: number) => `${(v * 100).toFixed(v < 0.995 ? 1 : 0)}%`;
+
+export function ErrorBox({ children }: { children: React.ReactNode }) {
+  return (
+    <div role="alert" className="rounded-md border border-bad/40 bg-bad/10 px-4 py-3 text-sm text-red-200">
+      <span className="mr-2 font-semibold text-bad">Xəta</span>{children}
+    </div>
+  );
+}
+
+export function Title({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+  return (
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <h2 className="text-[15px] font-semibold tracking-tight">{children}</h2>
+      {right}
+    </div>
+  );
+}
+
+const empty = (s?: string) => !s || ["-", "nan", "none"].includes(s.trim().toLowerCase());
+
+// Evidence rows: id · location · minutes · 🇬🇷 original → 🇦🇿 note_az (original only if no translation)
+export function Evidence({ ids }: { ids: string[] }) {
+  const [rows, setRows] = useState<EventRow[] | null>(null);
+  const key = ids.join(",");
+  useEffect(() => {
+    let live = true;
+    getEvents(ids).then((r) => live && setRows(r)).catch(() => live && setRows([]));
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  if (!ids.length) return null;
+  return (
+    <ul className="mt-2 space-y-1.5">
+      {ids.map((id) => {
+        const e = rows?.find((r) => r.id === id);
+        const showAz = e && !empty(e.note_az) && e.note_az !== e.note;
+        return (
+          <li key={id} className="num flex flex-wrap items-baseline gap-x-2 rounded border border-line bg-black/30 px-2.5 py-1.5 text-xs text-dim">
+            <span className="text-accent">{id}</span>
+            {e && !empty(e.location) && <span>· {e.location}</span>}
+            {e && <span>· {e.minutes} dəq</span>}
+            {e && !empty(e.note) && (
+              <span className="font-sans text-fg/90">
+                · {showAz ? <>🇬🇷 {e.note} → 🇦🇿 {e.note_az}</> : e.note}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

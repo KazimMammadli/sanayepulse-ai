@@ -1,0 +1,47 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { chat } from "@/lib/api";
+import type { Step } from "@/lib/types";
+import { Evidence, ErrorBox, Title } from "./ui";
+
+type Msg = { role: "user" | "assistant"; text: string; ids?: string[]; error?: boolean };
+
+export default function Chat({ date }: { date: string }) {
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [q, setQ] = useState("");
+  const [busy, setBusy] = useState(false);
+  const cancel = useRef<() => void>(() => {});
+  useEffect(() => { setMsgs([]); cancel.current(); setBusy(false); }, [date]);
+  useEffect(() => () => cancel.current(), []);
+
+  const send = (e: React.FormEvent) => {
+    e.preventDefault();
+    const question = q.trim();
+    if (!question || busy) return;
+    const history = msgs.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.text }));
+    setMsgs((m) => [...m, { role: "user", text: question }]); setQ(""); setBusy(true);
+    cancel.current = chat(date, question, history, (s: Step) => {
+      if (s.type === "answer") setMsgs((m) => [...m, { role: "assistant", text: String(s.text ?? s.answer ?? s.content ?? ""), ids: s.evidence_ids ?? [] }]);
+      else if (s.type === "error") setMsgs((m) => [...m, { role: "assistant", text: String(s.message ?? "Naməlum xəta"), error: true }]);
+    }, () => setBusy(false));
+  };
+
+  return (
+    <section className="card p-5">
+      <Title>Sual ver</Title>
+      <div className="mb-3 space-y-3">
+        {msgs.map((m, i) => m.error ? <ErrorBox key={i}>{m.text}</ErrorBox> : (
+          <div key={i} className={m.role === "user" ? "ml-auto max-w-[80%] rounded bg-accent/15 px-3 py-2 text-sm" : "max-w-[90%] text-sm leading-relaxed"}>
+            {m.text}{m.ids && <Evidence ids={m.ids} />}
+          </div>
+        ))}
+        {busy && <p className="live text-xs text-accent">● cavab hazırlanır</p>}
+      </div>
+      <form onSubmit={send} className="flex gap-2">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Məsələn: Niyə bu gün bu qədər kərpic itirildi?"
+          className="min-w-0 flex-1 rounded border border-line bg-black/40 px-3 py-2 text-sm placeholder:text-dim" aria-label="Sual" />
+        <button disabled={busy || !q.trim()} className="rounded bg-accent px-4 py-2 text-sm font-semibold text-black disabled:opacity-40">Göndər</button>
+      </form>
+    </section>
+  );
+}

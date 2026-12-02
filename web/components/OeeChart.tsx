@@ -1,0 +1,52 @@
+"use client";
+import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import type { Day, Onset } from "@/lib/types";
+import { Title } from "./ui";
+
+type P = { cx?: number; cy?: number; payload?: Day & { onset?: string } };
+
+export default function OeeChart({ days, onsets, selected, onPick }: { days: Day[]; onsets: Onset[]; selected: string; onPick: (d: string) => void }) {
+  const onsetBy = Object.fromEntries(onsets.map((o) => [o.date, o.location]));
+  const data = days.map((d) => ({ ...d, onset: onsetBy[d.date] }));
+  const Dot = ({ cx, cy, payload }: P) => {
+    if (cx == null || cy == null || !payload) return <g />;
+    const sel = payload.date === selected;
+    const hit = <circle cx={cx} cy={cy} r={10} fill="transparent" style={{ cursor: "pointer" }} onClick={() => onPick(payload.date)} />;
+    if (payload.onset) return <g>{hit}<path d={`M${cx} ${cy - 7}L${cx + 7} ${cy}L${cx} ${cy + 7}L${cx - 7} ${cy}Z`} fill="#f5b73b" stroke={sel ? "#fff" : "#0a0d0e"} strokeWidth={1.5} pointerEvents="none" /></g>;
+    if (payload.red) return <g>{hit}<circle cx={cx} cy={cy} r={sel ? 6 : 5} fill="#ef4444" stroke={sel ? "#fff" : "#0a0d0e"} strokeWidth={1.5} pointerEvents="none" /></g>;
+    return <g>{hit}<circle cx={cx} cy={cy} r={sel ? 5 : 2} fill={sel ? "#2dd4a7" : "#2dd4a7aa"} pointerEvents="none" /></g>;
+  };
+  return (
+    <section className="card p-5">
+      <Title right={
+        <div className="flex gap-4 text-xs text-dim">
+          <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span>
+          <span><i className="mr-1.5 inline-block h-2 w-2 rotate-45 bg-warn" />Erkən siqnal</span>
+        </div>}>OEE dinamikası</Title>
+      <div className="h-[300px]">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={data} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
+            <CartesianGrid stroke="#1e2a2d" vertical={false} />
+            <XAxis dataKey="date" tick={{ fill: "#8a9a97", fontSize: 11 }} tickFormatter={(d: string) => d.slice(5)} minTickGap={28} stroke="#1e2a2d" />
+            <YAxis domain={[0, 1]} tick={{ fill: "#8a9a97", fontSize: 11 }} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} stroke="#1e2a2d" />
+            <Tooltip cursor={{ stroke: "#2dd4a7", strokeOpacity: 0.3 }} content={({ payload }) => {
+              const d = payload?.[0]?.payload as (Day & { onset?: string }) | undefined;
+              if (!d) return null;
+              return (
+                <div className="num rounded border border-line bg-black/90 px-3 py-2 text-xs">
+                  <div className="text-dim">{d.date}</div>
+                  <div className="text-base text-fg">OEE {(d.OEE * 100).toFixed(1)}%</div>
+                  {d.onset && <div className="text-warn">Erkən siqnal: {d.onset}</div>}
+                  {d.red && <div className="text-bad">Qırmızı gün</div>}
+                </div>
+              );
+            }} />
+            {selected && <ReferenceLine x={selected} stroke="#2dd4a7" strokeDasharray="3 3" />}
+            <Line type="monotone" dataKey="OEE" stroke="#2dd4a7" strokeWidth={1.75} dot={Dot} activeDot={false} isAnimationActive={false} />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="mt-2 text-xs text-dim">Günü seçmək üçün nöqtəyə klikləyin.</p>
+    </section>
+  );
+}
