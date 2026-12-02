@@ -51,12 +51,15 @@ export default function Home() {
       <Header ov={ov} selected={sel} onPick={pick} />
       {err && <div className="mb-4"><ErrorBox>{err}</ErrorBox></div>}
       {selDay?.red && selDay.lead && (
-        <div className="step-in mb-4 flex flex-wrap items-end justify-between gap-6 rounded-[30px] bg-ink px-8 py-7 text-paper">
+        <div className="step-in mb-4 flex flex-wrap items-center justify-between gap-6 rounded-[30px] bg-ink px-8 py-7 text-paper shadow-[inset_0_0_0_1px_rgba(203,239,79,.25)]">
           <div>
             <div className="label !text-on-ink">Erkən xəbərdarlıq</div>
             <div className="disp mt-3 text-7xl font-semibold text-lime md:text-8xl">{selDay.lead.days} gün</div>
+            <p className="mt-3 max-w-xl text-xl text-on-ink">əvvəl <span className="num text-paper">{selDay.lead.date}</span> tarixində <span className="num text-paper">{selDay.lead.location}</span> siqnalı verildi, <span className="num text-paper">{sel}</span> tarixində qəza oldu.</p>
           </div>
-          <p className="max-w-md pb-2 text-lg text-on-ink">əvvəl <span className="num text-paper">{selDay.lead.date}</span> ({selDay.lead.location}) siqnalı verildi → <span className="num text-paper">{sel}</span> qəza</p>
+          <div className="num flex items-center gap-3 text-sm text-on-ink" aria-hidden>
+            {selDay.lead.date.slice(5)} <i className="h-2.5 w-2.5 rounded-full bg-warn" /><i className="h-px w-24 bg-lime/60" /><i className="h-2.5 w-2.5 rounded-full bg-bad" /> {sel.slice(5)}
+          </div>
         </div>
       )}
       <div className="grid gap-4 lg:grid-cols-12">

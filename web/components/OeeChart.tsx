@@ -27,7 +27,7 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
-            <CartesianGrid stroke="var(--line)" vertical={false} />
+            <CartesianGrid stroke="var(--sage)" strokeOpacity={0.25} vertical={false} />
             <XAxis dataKey="date" tick={{ fill: "var(--text-2)", fontSize: 12 }} tickFormatter={(d: string) => d.slice(5)} minTickGap={28} stroke="var(--line)" />
             <YAxis domain={[0, 1]} tick={{ fill: "var(--text-2)", fontSize: 12 }} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} stroke="var(--line)" />
             <Tooltip cursor={{ stroke: "var(--ink)", strokeOpacity: 0.3 }} content={({ payload }) => {
