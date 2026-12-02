@@ -17,12 +17,12 @@ function Risk({ ov, sel }: { ov: Overview | null; sel: string }) {
   if (!ov || !sel) return null;
   const from = new Date(new Date(sel + "T12:00:00Z").getTime() - 6 * 864e5).toISOString().slice(0, 10);
   const o = ov.onsets.filter((x) => x.date >= from && x.date <= sel).sort((a, b) => b.date.localeCompare(a.date))[0] as (Onset & { ratio?: number }) | undefined;
-  if (!o) return <p className="mb-4 rounded-[10px] border border-line px-4 py-3 text-[15px] text-dim">Aktiv qəza riski yoxdur</p>;
+  if (!o) return <p className="mb-4 rounded-[10px] border border-line px-4 py-3 text-[15px] text-dim">Aktiv diqqət siqnalı yoxdur</p>;
   return (
     <div className="mb-4 rounded-[10px] border border-warn bg-warn/10 px-4 py-3 text-[15px]">
-      <div className="font-semibold">⚠ Qəza riski proqnozu · {o.location} · Yüksək</div>
-      <p className="mt-1 leading-normal">Təkrarlanan kiçik dayanmalar normadan {o.ratio ? <b>{o.ratio}× </b> : ""}çoxdur — yaxın günlərdə böyük dayanma ehtimalı var.</p>
-      <p className="mt-1 text-dim">Tövsiyə: profilaktik yoxlama planlaşdırın.</p>
+      <div className="font-semibold">⚠ Diqqət siqnalı · {o.location}</div>
+      <p className="mt-1 leading-normal">Son 7 gündə təkrarlanan kiçik dayanmalar normadan {o.ratio ? <b>{o.ratio}× </b> : ""}çoxdur.</p>
+      <p className="mt-1 text-dim">Tövsiyə: bu avadanlığa ilk növbədə baxış keçirin.</p>
     </div>
   );
 }

@@ -46,7 +46,7 @@ export default function Calendar({ days, onsets, selected, onPick }: { days: Day
                 className={`num rounded-full py-1.5 text-[13px] ${cls} ${selected === date ? "!bg-lime ring-2 ring-ink" : ""}`}>{i + 1}</button>;
             })}
           </div>
-          <div className="mt-3 flex gap-4 text-[12px] text-dim"><span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span><span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-warn" />Erkən siqnal</span></div>
+          <div className="mt-3 flex gap-4 text-[12px] text-dim"><span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span><span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-warn" />Diqqət siqnalı</span></div>
         </div>
       </>}
     </div>

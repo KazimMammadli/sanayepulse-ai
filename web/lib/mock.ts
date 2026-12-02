@@ -49,7 +49,7 @@ export const MOCK_EVENTS: EventRow[] = [
 export const MOCK_RESULT: Result = {
   what_happened: "2025-10-15 tarixində OEE 14%-ə düşüb. Əsas itki CUTTER bölməsində konveyerin dəyişdirilməsi (277 dəq) ilə bağlıdır.",
   causes: [
-    { title: "CUTTER konveyerinin sıradan çıxması", reasoning: "Bir gündə 277 dəqiqəlik plansız dayanma qeydə alınıb; eyni bölmədə 6 gün əvvəl erkən siqnal görünüb.", evidence_ids: ["EVT-214", "EVT-215"], status: "təsdiqləndi", audit: 0.83, audit_disagrees: false },
+    { title: "CUTTER konveyerinin sıradan çıxması", reasoning: "Bir gündə 277 dəqiqəlik plansız dayanma qeydə alınıb; eyni bölmədə 6 gün əvvəl diqqət siqnalı görünüb.", evidence_ids: ["EVT-214", "EVT-215"], status: "təsdiqləndi", audit: 0.83, audit_disagrees: false },
     { title: "Xammal çatışmazlığı", reasoning: "PRESS-də gözləmə qeydi var, lakin müddəti cəmi 22 dəqiqədir və ümumi itkini izah etmir.", evidence_ids: ["EVT-120"], status: "rədd edildi", audit: 0.01, audit_disagrees: false },
     { title: "Kəsmə məftilinin yeyilməsi", reasoning: "Operator qeydi məftilin düz kəsmədiyini göstərir, lakin təkrarlanma məlumatı azdır.", evidence_ids: ["EVT-214"], status: "ehtimal", audit: 0.4, audit_disagrees: true },
   ],

@@ -37,7 +37,7 @@ export default function Brief({ asOf, risk }: { asOf?: string; risk?: React.Reac
               {(items.alerts ?? []).map((a, i) => (
                 <li key={i} className="flex items-center gap-2">
                   <span className={`h-2 w-2 shrink-0 ${a.kind === "red_day" ? "rounded-full bg-bad" : "rotate-45 bg-warn"}`} />
-                  <span className="num">{String(a.date)} {a.kind === "red_day" ? `qırmızı gün, OEE ${Math.round(Number(a.oee) * 100)}%` : `erkən siqnal ${a.location}`}</span>
+                  <span className="num">{String(a.date)} {a.kind === "red_day" ? `qırmızı gün, OEE ${Math.round(Number(a.oee) * 100)}%` : `diqqət siqnalı ${a.location}`}</span>
                 </li>
               ))}
               {!items.alerts?.length && <li className="text-dim">Son 7 gündə xəbərdarlıq yoxdur.</li>}

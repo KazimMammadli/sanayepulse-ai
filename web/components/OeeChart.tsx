@@ -23,7 +23,7 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
       <Title right={
         <div className="flex items-center gap-4 text-[13px] text-dim">
           <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-bad" />Qırmızı gün</span>
-          <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rotate-45 bg-warn" />Erkən siqnal</span>
+          <span className="hidden sm:inline"><i className="mr-1.5 inline-block h-2 w-2 rotate-45 bg-warn" />Diqqət siqnalı</span>
           <Calendar days={days} onsets={onsets} selected={selected} onPick={onPick} />
         </div>}>OEE dinamikası</Title>
       <div className="h-[300px]">
@@ -39,7 +39,7 @@ export default function OeeChart({ days, onsets, selected, onPick }: { days: Day
                 <div className="num rounded-[10px] border border-line bg-paper px-3 py-2 text-[13px]">
                   <div className="text-dim">{d.date}</div>
                   <div className="text-base text-fg">OEE {(d.OEE * 100).toFixed(1)}%</div>
-                  {d.onset && <div className="text-warn">Erkən siqnal: {d.onset}</div>}
+                  {d.onset && <div className="text-warn">Diqqət siqnalı: {d.onset}</div>}
                   {d.red && <div className="text-bad">Qırmızı gün</div>}
                 </div>
               );
