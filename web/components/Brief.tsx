@@ -53,7 +53,7 @@ export default function Brief({ asOf, risk, days = [] }: { asOf?: string; risk?:
       {err ? <ErrorBox>{err}</ErrorBox> : !items ? <p className="text-[15px] text-dim">Yüklənir…</p> : (
         <div className="space-y-3 text-[14px] leading-normal">
           {items.text ? <dl className="max-w-[70ch] divide-y divide-line">{rows(items.text).flatMap(([k, v, full]) => {
-            const r = <div key={k + full} className="py-2.5 first:pt-0 last:pb-0"><dt className="label">{k}</dt><dd className={`mt-1 ${k === "Əsas problem" ? "line-clamp-2" : ""}`} title={k === "Əsas problem" ? full : undefined}>{v}</dd></div>;
+            const r = <div key={k + full} className="py-2.5 first:pt-0 last:pb-0"><dt className="label">{k}</dt><dd className="mt-1">{v}</dd></div>;
             return k !== "Vəziyyət" ? [r] : [r, <div key="good" className="py-2.5"><dt className="label flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--run)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 13l4 4L19 7" /></svg>Yaxşı gedənlər</dt>
               <dd className="mt-1">{ok.length ? ok.map((t) => <div key={t}>{t}</div>) : "Normaya yaxın və ya normadan yüksək göstərici yoxdur"}</dd></div>];
           })}</dl> : (
