@@ -9,7 +9,7 @@
  {
   "type": "tool_result",
   "name": "compare_with_baseline",
-  "summary": "Ən zəif komponent: Availability"
+  "summary": "Ən zəif komponent: Mövcudluq"
  },
  {
   "type": "tool_call",
@@ -21,7 +21,7 @@
  {
   "type": "tool_result",
   "name": "get_downtime_events",
-  "summary": "5 hadisə, ən böyüyü CUTTER 276.8 dəq"
+  "summary": "5 hadisə, ən böyüyü Kəsici 276.8 dəq"
  },
  {
   "type": "tool_call",
@@ -29,22 +29,22 @@
   "args": {
    "before_date": "2025-10-15",
    "days": 14,
-   "location": "CUTTER"
+   "location": "Kəsici"
   }
  },
  {
   "type": "tool_result",
   "name": "find_recurring_signals",
-  "summary": "10 hadisə, ən böyüyü CUTTER 18.2 dəq"
+  "summary": "10 hadisə, ən böyüyü Kəsici 18.2 dəq"
  },
  {
   "type": "final",
   "result": {
-   "what_happened": "CUTTER konveyerində uzun müddətli mexaniki nasazlıq baş verdi, bu da avadanlığın 276 dəqiqə plansız dayanməsinə səbəb oldu. Hacking stansiyasında hava klapanının qırılması da əlavə plansız dayanmaya gətirib.",
+   "what_happened": "Kəsicinin konveyerində uzun müddətli mexaniki nasazlıq baş verdi, bu da avadanlığın 276 dəqiqə plansız dayanmasına səbəb oldu. Kərpic yığma stansiyasında hava klapanının qırılması da əlavə plansız dayanmaya gətirib.",
    "causes": [
     {
-     "title": "CUTTER konveyerinin mexaniki nasazlığı",
-     "reasoning": "EVT-159 ilə qeydə alınan 276.8 dəqiqəlik plansız dayanma OEE-nin Availability komponentini ciddi şəkildə azaltdı. Find_recurring_signals nəticəsində 2025-10-14 və 2025-10-09 tarixlərində oxşar siqnallar erkən xəbərdarlıq kimi qeydə alınıb.",
+     "title": "Kəsicinin konveyerinin mexaniki nasazlığı",
+     "reasoning": "EVT-159 ilə qeydə alınan 276.8 dəqiqəlik plansız dayanma OEE-nin Mövcudluq komponentini ciddi şəkildə azaltdı. Son iki həftənin jurnalı araşdırılarkən 2025-10-14 və 2025-10-09 tarixlərində oxşar siqnallar diqqət siqnalı kimi qeydə alınıb.",
      "evidence_ids": [
       "EVT-159"
      ],
@@ -53,8 +53,8 @@
      "audit_disagrees": false
     },
     {
-     "title": "Hacking station hava klapanının qırılması",
-     "reasoning": "EVT-157 ilə 12.7 dəqiqəlik plansız dayanma baş verdi, bu da kiçik, lakin əlavə olaraq Availability‑ə təsir göstərdi.",
+     "title": "Kərpic yığma stansiyasının hava klapanının qırılması",
+     "reasoning": "EVT-157 ilə 12.7 dəqiqəlik plansız dayanma baş verdi, bu da kiçik, lakin əlavə olaraq Mövcudluğa təsir göstərdi.",
      "evidence_ids": [
       "EVT-157"
      ],
@@ -64,9 +64,9 @@
     }
    ],
    "checklist": [
-    "Mexanik: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla",
-    "Elektrik-avtomatika: Hacking station hava klapanının sensorlarını test et",
-    "Texnoloq: CUTTER konveyerinin rulman və məftil dəyişdirilməsi",
+    "Mexanik: Kəsicinin konveyerinin podşipniklərini və gərginliyini yoxla",
+    "Elektrik-avtomatika: Kərpic yığma stansiyasının hava klapanının sensorlarını test et",
+    "Texnoloq: Kəsicinin konveyerinin rulman və məftil dəyişdirilməsi",
     "Növbə rəisi: Dayanma səbəblərini işçi heyətinə izah et və təmir planı tərtib et",
     "Təchizat: Zəruri ehtiyat hissələri (podşipnik, məftil) sifariş et"
    ],

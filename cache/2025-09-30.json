@@ -22,7 +22,7 @@
  {
   "type": "tool_result",
   "name": "get_downtime_events",
-  "summary": "11 hadisə, ən böyüyü DRYER 78.0 dəq"
+  "summary": "11 hadisə, ən böyüyü Qurutma kamerası 78.0 dəq"
  },
  {
   "type": "tool_call",
@@ -30,7 +30,7 @@
   "args": {
    "before_date": "2025-09-30",
    "days": 14,
-   "location": "HYDRAULIC ELEVATOR (UNLOADING)"
+   "location": "Hidravlik lift (boşaltma)"
   }
  },
  {
@@ -44,13 +44,13 @@
   "args": {
    "before_date": "2025-09-30",
    "days": 14,
-   "location": "DRYER"
+   "location": "Qurutma kamerası"
   }
  },
  {
   "type": "tool_result",
   "name": "find_recurring_signals",
-  "summary": "2 hadisə, ən böyüyü DRYER 10.9 dəq"
+  "summary": "2 hadisə, ən böyüyü Qurutma kamerası 10.9 dəq"
  },
  {
   "type": "final",
@@ -59,7 +59,7 @@
    "causes": [
     {
      "title": "Giriş konveyerinin baza qırılması və digər mexaniki nasazlıqlar",
-     "reasoning": "DRYER və HYDRAULIC ELEVATOR bölmələrində birdən çox mexaniki nasazlıq (baza qırılması, zəncir qırılması, rəf freninin qırılması) qeydə alındı. Bu nasazlıqlar OEE-nin Availability göstəricisini kəskin şəkildə azaltdı və unplanned_stop_min‑i 199.6 dəqiqəyə yüksəltdi.",
+     "reasoning": "Qurutma kamerasında və hidravlik liftdə birdən çox mexaniki nasazlıq (baza qırılması, zəncir qırılması, rəf freninin qırılması) qeydə alındı. Bu nasazlıqlar OEE-nin Mövcudluq göstəricisini kəskin şəkildə azaltdı və plansız dayanma müddətini 199.6 dəqiqəyə yüksəltdi.",
      "evidence_ids": [
       "EVT-059",
       "EVT-058",
@@ -74,7 +74,7 @@
     },
     {
      "title": "Hidravlik liftin zəncirində təkrarlanan nasazlıqlar",
-     "reasoning": "Eyni gün ərzində HYDRAULIC ELEVATOR (UNLOADING) bölməsində dörd ayrı zəncir nasazlığı (EVT-066, EVT-063, EVT-064, EVT-062) baş verdi; lakin son 14 gündə təkrarlanan siqnallar aşkar edilmədi, buna görə bu problem yeni yaranmış ola bilər və hələ təsdiqlənməyib.",
+     "reasoning": "Eyni gün ərzində Hidravlik liftdə (boşaltma) dörd ayrı zəncir nasazlığı (EVT-066, EVT-063, EVT-064, EVT-062) baş verdi; lakin son 14 gündə təkrarlanan siqnallar aşkar edilmədi, buna görə bu problem yeni yaranmış ola bilər və hələ təsdiqlənməyib.",
      "evidence_ids": [
       "EVT-066",
       "EVT-063",
@@ -87,10 +87,10 @@
     }
    ],
    "checklist": [
-    "Mexanik: DRYER bölməsində konveyer bazasını və rəf frenini yoxla",
-    "Elektrik-avtomatika: HYDRAULIC ELEVATOR (UNLOADING) zəncirinin gərginliyini ölç və sensor bağlantılarını test et",
-    "Texnoloq: CUTTER konveyerinin podşipniklərini və gərginliyini yoxla",
-    "Növbə rəisi: Gün ərzində baş verən unplanned dayanmaları qeyd et və təkrarlanan hadisələri izləmək üçün monitorinq planı hazırlayın",
+    "Mexanik: Qurutma kamerasında konveyer bazasını və rəf frenini yoxla",
+    "Elektrik-avtomatika: Hidravlik liftin (boşaltma) zəncirinin gərginliyini ölç və sensor bağlantılarını test et",
+    "Texnoloq: Kəsicinin konveyerinin podşipniklərini və gərginliyini yoxla",
+    "Növbə rəisi: Gün ərzində baş verən plansız dayanmaları qeyd et və təkrarlanan hadisələri izləmək üçün monitorinq planı hazırlayın",
     "Təchizat: Zəncir və konveyer komponentləri üçün ehtiyat hissələri və spares siyahısını yenilə"
    ],
    "responsible": "Növbə rəisi",

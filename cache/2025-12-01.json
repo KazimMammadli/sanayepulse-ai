@@ -22,33 +22,33 @@
  {
   "type": "tool_result",
   "name": "get_downtime_events",
-  "summary": "11 hadisə, ən böyüyü ROBOT (HACKING STATION) 156.1 dəq"
+  "summary": "11 hadisə, ən böyüyü Robot (yığma stansiyası) 156.1 dəq"
  },
  {
   "type": "tool_call",
   "name": "find_recurring_signals",
   "args": {
    "before_date": "2025-12-01",
-   "location": "ROBOT (HACKING STATION)"
+   "location": "Robot (yığma stansiyası)"
   }
  },
  {
   "type": "tool_result",
   "name": "find_recurring_signals",
-  "summary": "1 hadisə, ən böyüyü ROBOT (HACKING STATION) 9.9 dəq"
+  "summary": "1 hadisə, ən böyüyü Robot (yığma stansiyası) 9.9 dəq"
  },
  {
   "type": "tool_call",
   "name": "find_recurring_signals",
   "args": {
    "before_date": "2025-12-01",
-   "location": "HYDRAULIC ELEVATOR (UNLOADING)"
+   "location": "Hidravlik lift (boşaltma)"
   }
  },
  {
   "type": "tool_result",
   "name": "find_recurring_signals",
-  "summary": "4 hadisə, ən böyüyü HYDRAULIC ELEVATOR (UNLOADING) 15.0 dəq"
+  "summary": "4 hadisə, ən böyüyü Hidravlik lift (boşaltma) 15.0 dəq"
  },
  {
   "type": "final",
@@ -57,7 +57,7 @@
    "causes": [
     {
      "title": "Robotun kalibrləmə nasazlığı",
-     "reasoning": "EVT-494 göstərir ki, HACKING STATION robotunda digər kalibrləmə işi 156 dəqiqə davam edib. Bu, OEE‑nin Availability komponentini ciddi şəkildə azaltdı. Find_recurring_signals göstərdi ki, keçmişdə belə uzun kalibrləmə hadisəsi yoxdur, buna görə də bu hadisə xüsusi bir problem kimi qəbul edilir və dərhal həll olunmalıdır.",
+     "reasoning": "EVT-494 göstərir ki, Kərpic yığma stansiyasının robotunda digər kalibrləmə işi 156 dəqiqə davam edib. Bu, OEE‑nin Mövcudluq komponentini ciddi şəkildə azaltdı. Son iki həftənin jurnalı göstərdi ki, keçmişdə belə uzun kalibrləmə hadisəsi yoxdur, buna görə də bu hadisə xüsusi bir problem kimi qəbul edilir və dərhal həll olunmalıdır.",
      "evidence_ids": [
       "EVT-494"
      ],
@@ -67,7 +67,7 @@
     },
     {
      "title": "Hidroloq liftdə təkrarlanan mexaniki nasazlıqlar",
-     "reasoning": "EVT-490, EVT-492, EVT-491 bütünü HYDRAULIC ELEVATOR (UNLOADING) lokasiyasında məhz 'rol' (roller) problemi ilə bağlıdır və cəmi 42 dəqiqə plansız dayanmağa səbəb olub. Find_recurring_signals bu lokasiyada 4 əlavə unplanned hadisəni göstərir, bu da nasazlığın təkrarlanan təbiətini sübut edir.",
+     "reasoning": "EVT-490, EVT-492, EVT-491 bütünü Hidravlik liftdə (boşaltma) məhz 'rol' (roller) problemi ilə bağlıdır və cəmi 42 dəqiqə plansız dayanmağa səbəb olub. Son iki həftənin jurnalı bu avadanlıqda 4 əlavə plansız hadisəni göstərir, bu da nasazlığın təkrarlanan təbiətini sübut edir.",
      "evidence_ids": [
       "EVT-490",
       "EVT-492",
@@ -79,8 +79,8 @@
     }
    ],
    "checklist": [
-    "Mexanik: HYDRAULIC ELEVATOR (UNLOADING) liftdə rollerlərin aşınmasını yoxla",
-    "Elektrik-avtomatika: HACKING STATION robotunun sensor kalibrləməsini yenilə və test et",
+    "Mexanik: Hidravlik liftdə (boşaltma) rollerlərin aşınmasını yoxla",
+    "Elektrik-avtomatika: Kərpic yığma stansiyasının robotunun sensor kalibrləməsini yenilə və test et",
     "Texnoloq: Robotun kalibrləmə proqramını audit et, ehtiyac varsa firmware yenilə",
     "Növbə rəisi: Hidroloq liftdə təkrarlanan nasazlıqları qeydə al və təmir planı tərtib et",
     "Təchizat: Roller və sensor ehtiyat hissələrini stokda saxla"

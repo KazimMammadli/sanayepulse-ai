@@ -9,7 +9,7 @@
  {
   "type": "tool_result",
   "name": "compare_with_baseline",
-  "summary": "Ən zəif komponent: Availability"
+  "summary": "Ən zəif komponent: Mövcudluq"
  },
  {
   "type": "tool_call",
@@ -21,7 +21,7 @@
  {
   "type": "tool_result",
   "name": "get_downtime_events",
-  "summary": "11 hadisə, ən böyüyü HACKING STATION 185.8 dəq"
+  "summary": "11 hadisə, ən böyüyü Kərpic yığma stansiyası 185.8 dəq"
  },
  {
   "type": "tool_call",
@@ -29,22 +29,22 @@
   "args": {
    "before_date": "2025-10-03",
    "days": 14,
-   "location": "HACKING STATION"
+   "location": "Kərpic yığma stansiyası"
   }
  },
  {
   "type": "tool_result",
   "name": "find_recurring_signals",
-  "summary": "25 hadisə, ən böyüyü HACKING STATION 46.0 dəq"
+  "summary": "25 hadisə, ən böyüyü Kərpic yığma stansiyası 46.0 dəq"
  },
  {
   "type": "final",
   "result": {
-   "what_happened": "HACKING STATION‑da arxa bar itələyicisində pnevmatik nasazlıq (EVT-080) 185 dəqiqə davam etdi və eyni zamanda kərpic qırılmaları (EVT-084) çoxlu plansız dayanmalara səbəb oldu.",
+   "what_happened": "Kərpic yığma stansiyasında arxa bar itələyicisində pnevmatik nasazlıq (EVT-080) 185 dəqiqə davam etdi və eyni zamanda kərpic qırılmaları (EVT-084) çoxlu plansız dayanmalara səbəb oldu.",
    "causes": [
     {
      "title": "Pnevmatik nasazlıq",
-     "reasoning": "EVT-080 arxa bar itələyicisində 185.8 dəqiqəlik plansız dayanma yaradır, lakin find_recurring_signals‑də bu tip siqnal əvvəlki 14 gündə təkrarlanmır, yəni izolyasiya olunmuş hadisədir.",
+     "reasoning": "EVT-080 arxa bar itələyicisində 185.8 dəqiqəlik plansız dayanma yaradır, lakin son iki həftənin jurnalında bu tip siqnal əvvəlki 14 gündə təkrarlanmır, yəni izolyasiya olunmuş hadisədir.",
      "evidence_ids": [
       "EVT-080"
      ],
@@ -54,7 +54,7 @@
     },
     {
      "title": "Kərpic qırılmaları",
-     "reasoning": "HACKING STATION‑da bir neçə planlaşdırılmamış dayanma (EVT-084, EVT-083, EVT-085, EVT-081, EVT-015, EVT-009) kərpiclərin qırılması ilə əlaqədardır, bu isə ümumi Availability‑ni aşağı salaraq OEE‑nin düşməsinə təsir edir.",
+     "reasoning": "Kərpic yığma stansiyasında bir neçə planlaşdırılmamış dayanma (EVT-084, EVT-083, EVT-085, EVT-081, EVT-015, EVT-009) kərpiclərin qırılması ilə əlaqədardır, bu isə ümumi Mövcudluq‑ni aşağı salaraq OEE‑nin düşməsinə təsir edir.",
      "evidence_ids": [
       "EVT-084",
       "EVT-083",
@@ -69,8 +69,8 @@
     }
    ],
    "checklist": [
-    "Mexanik: HACKING STATION arxa bar itələyicisini və pnevmatik klapanını yoxla",
-    "Elektrik-avtomatika: HACKING STATION sensor və kontrol panelini diaqnoz et",
+    "Mexanik: Kərpic yığma stansiyasının arxa bar itələyicisini və pnevmatik klapanını yoxla",
+    "Elektrik-avtomatika: Kərpic yığma stansiyasının sensor və kontrol panelini diaqnoz et",
     "Texnoloq: Kərpic keyfiyyətini və daşınma sürətini tənzimlə",
     "Növbə rəisi: Material girişində qırılma riskini izləmək üçün monitorinq planını yenilə",
     "Təchizat: Qırılmış kərpic ehtiyatlarını sürətli təchiz etmək üçün sifariş ver"

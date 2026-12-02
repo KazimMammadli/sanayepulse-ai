@@ -22,20 +22,20 @@
  {
   "type": "tool_result",
   "name": "get_downtime_events",
-  "summary": "10 hadisə, ən böyüyü HACKING STATION 22.7 dəq"
+  "summary": "10 hadisə, ən böyüyü Kərpic yığma stansiyası 22.7 dəq"
  },
  {
   "type": "tool_call",
   "name": "find_recurring_signals",
   "args": {
    "before_date": "2025-10-16",
-   "location": "HACKING STATION"
+   "location": "Kərpic yığma stansiyası"
   }
  },
  {
   "type": "tool_result",
   "name": "find_recurring_signals",
-  "summary": "18 hadisə, ən böyüyü HACKING STATION 185.8 dəq"
+  "summary": "18 hadisə, ən böyüyü Kərpic yığma stansiyası 185.8 dəq"
  },
  {
   "type": "tool_call",
@@ -47,16 +47,16 @@
  {
   "type": "tool_result",
   "name": "compare_with_baseline",
-  "summary": "Ən zəif komponent: Availability"
+  "summary": "Ən zəif komponent: Mövcudluq"
  },
  {
   "type": "final",
   "result": {
-   "what_happened": "HACKING STANSİYASINDA (EVT-171) kərpic qırılması və əl idarəetmə 42 dəqiqə, dryer‑də (EVT-170) limit açarı nasazlığı 13 dəqiqə dayandırma yaratdı.",
+   "what_happened": "Kərpic yığma stansiyasında (EVT-171) kərpic qırılması və əl idarəetmə 42 dəqiqə, qurutma kamerasında (EVT-170) limit açarı nasazlığı 13 dəqiqə dayandırma yaratdı.",
    "causes": [
     {
      "title": "Kırılmış kərpiclərin əl ilə idarə edilməsi",
-     "reasoning": "HACKING STANSİYASINDA 42 dəqiqəlik plansız dayanma qırılmış kərpiclərin təkrar yaranması ilə bağlıdır; find_recurring_signals vasitəsilə əvvəlki günlərdə də eyni problem görülüb. EVT-171, EVT-163, EVT-164, EVT-166 kimi identifikatorlar bu dayanmaları sübut edir.",
+     "reasoning": "Kərpic yığma stansiyasında 42 dəqiqəlik plansız dayanma qırılmış kərpiclərin təkrar yaranması ilə bağlıdır; son iki həftənin jurnalına görə əvvəlki günlərdə də eyni problem görülüb. EVT-171, EVT-163, EVT-164, EVT-166 kimi identifikatorlar bu dayanmaları sübut edir.",
      "evidence_ids": [
       "EVT-171",
       "EVT-163",
@@ -68,8 +68,8 @@
      "audit_disagrees": false
     },
     {
-     "title": "Dryer limit açarının nasazlığı",
-     "reasoning": "Dryer‑də limit açarının qırılması 30 dəqiqəlik plansız dayanma yaradır, lakin bu, ümumi Availability‑nin zəif komponenti kimi əsas səbəb deyil; compare_with_baseline‑da Availability ən zəif komponent kimi göstərilib, dryer‑nin təsiri nisbi azdır.",
+     "title": "Qurutma kamerasının limit açarının nasazlığı",
+     "reasoning": "Qurutma kamerasında limit açarının qırılması 30 dəqiqəlik plansız dayanma yaradır, lakin bu, ümumi Mövcudluğun zəif komponenti kimi əsas səbəb deyil; adi günlərlə müqayisədə Mövcudluq ən zəif komponent kimi göstərilib, qurutma kamerasının təsiri nisbi azdır.",
      "evidence_ids": [
       "EVT-170",
       "EVT-167",
@@ -81,8 +81,8 @@
     }
    ],
    "checklist": [
-    "Mexanik: HACKING STANSİYASI konveyerinin kərpic tutma mexanizmini yoxla",
-    "Elektrik-avtomatika: DRYER xəttinin limit açarını dəyiş",
+    "Mexanik: Kərpic yığma stansiyası konveyerinin kərpic tutma mexanizmini yoxla",
+    "Elektrik-avtomatika: Qurutma kamerasının limit açarını dəyiş",
     "Texnoloq: Kırılmış kərpiclərin keyfiyyətini ölç və təchizatçıya bildiriş göndər",
     "Növbə rəisi: Günlük plansız dayanma qeydlərini yenilə",
     "Təchizat: Qırılmış kərpic ehtiyatlarını artırmaq üçün sifariş ver"

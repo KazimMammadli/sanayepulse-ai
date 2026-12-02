@@ -22,7 +22,7 @@
  {
   "type": "tool_result",
   "name": "compare_with_baseline",
-  "summary": "Ən zəif komponent: Availability"
+  "summary": "Ən zəif komponent: Mövcudluq"
  },
  {
   "type": "tool_call",
@@ -34,7 +34,7 @@
  {
   "type": "tool_result",
   "name": "get_downtime_events",
-  "summary": "11 hadisə, ən böyüyü EXTRUDER PRESS 20.0 dəq"
+  "summary": "11 hadisə, ən böyüyü Ekstruder pres 20.0 dəq"
  },
  {
   "type": "tool_call",
@@ -42,21 +42,21 @@
   "args": {
    "before_date": "2025-10-14",
    "days": 14,
-   "location": "HACKING STATION"
+   "location": "Kərpic yığma stansiyası"
   }
  },
  {
   "type": "tool_result",
   "name": "find_recurring_signals",
-  "summary": "15 hadisə, ən böyüyü HACKING STATION 185.8 dəq"
+  "summary": "15 hadisə, ən böyüyü Kərpic yığma stansiyası 185.8 dəq"
  },
  {
   "type": "final",
   "result": {
-   "what_happened": "Əsasən mövcud avadanlıqdakı məftil nasazlığı və HACKING STATION‑da təkrarlanan kərpic qırılması səbəbilə mövcudluq azalır.",
+   "what_happened": "Əsasən mövcud avadanlıqdakı məftil nasazlığı və Kərpic yığma stansiyasında təkrarlanan kərpic qırılması səbəbilə mövcudluq azalır.",
    "causes": [
     {
-     "title": "CUTTER‑də məftil nasazlığı",
+     "title": "Kəsicidə məftil nasazlığı",
      "reasoning": "EVT-151‑də məftil nasazlığı qeydə alınıb (3.3 dəq). Bu nasazlıq planlaşdırılmamış dayanma yaradır, amma cəmi 3.3 dəqiqədir, OEE‑nin düşməsində əsas rol oynamır.",
      "evidence_ids": [
       "EVT-151"
@@ -66,8 +66,8 @@
      "audit_disagrees": false
     },
     {
-     "title": "HACKING STATION‑da kərpic qırılması və material axını problemləri",
-     "reasoning": "EVT-147, EVT-148, EVT-149, EVT-150, EVT-152, EVT-154 və 2025‑10‑13‑14‑46‑dan 2025‑10‑03‑09‑03‑dək təkrarlanan unplanned hadisələr mövcuddur (cəm 42.1 dəq). Find_recurring_signals‑da HACKING STATION‑da 15‑dən çox oxşar hadisə qeydə alınıb, bu da mövcudluq komponentinin zəifləməsinə əsas verir.",
+     "title": "Kərpic yığma stansiyasında kərpic qırılması və material axını problemləri",
+     "reasoning": "EVT-147, EVT-148, EVT-149, EVT-150, EVT-152, EVT-154 və 2025‑10‑13‑14‑46‑dan 2025‑10‑03‑09‑03‑dək təkrarlanan plansız hadisələr mövcuddur (cəm 42.1 dəq). Son iki həftənin jurnalında Kərpic yığma stansiyasında 15‑dən çox oxşar hadisə qeydə alınıb, bu da mövcudluq komponentinin zəifləməsinə əsas verir.",
      "evidence_ids": [
       "EVT-147",
       "EVT-148",
@@ -82,8 +82,8 @@
     }
    ],
    "checklist": [
-    "Mexanik: HACKING STATION‑ın material tutma mexanizmlərini yoxla",
-    "Elektrik-avtomatika: HACKING STATION‑ın sensor və itələyici sürücülərini test et",
+    "Mexanik: Kərpic yığma stansiyasının material tutma mexanizmlərini yoxla",
+    "Elektrik-avtomatika: Kərpic yığma stansiyasının sensor və itələyici sürücülərini test et",
     "Texnoloq: Kərpic keyfiyyətini və daşınma prosedurlarını gözdən keçir",
     "Növbə rəisi: Gündəlik kərpic qırılması hesabatını təhlil et",
     "Təchizat: Kərpic tədarükçülərinin spesifikasiyasını yenidən qiymətləndir"
